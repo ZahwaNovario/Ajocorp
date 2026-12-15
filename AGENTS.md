@@ -34,6 +34,7 @@
 ### Upcoming
 
 - Build routes, controllers, and form requests for public homebase/portfolio views and inquiry submissions.
+- Set up Filament for admin management of site settings, services, projects, team members, and inquiries.
 - Build Blade layouts, components, and views styled with Tailwind CSS v4 following the dark technical-editorial Ajocorp visual direction.
 - Run feature tests and Vite production build checks (`npm run build` / `php artisan test`) to verify functionality and UI states.
 
