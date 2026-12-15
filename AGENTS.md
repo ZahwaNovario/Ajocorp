@@ -31,11 +31,12 @@
 - Completed `$fillable`, `$casts`, relationships, query scopes, and `SiteSetting` helper methods across all 5 Eloquent models.
 - Refactored `DatabaseSeeder` into dedicated per-table seeders (`SiteSettingSeeder`, `ServiceSeeder`, `ProjectSeeder`, `TeamMemberSeeder`), called centrally via `$this->call([...])` in `DatabaseSeeder`, and verified via `php artisan migrate:fresh --seed`.
 
+- Switched database connection to SQLite and verified `php artisan migrate:fresh --seed` against `database/database.sqlite`.
+- Built routes (`routes/web.php`), `StoreInquiryRequest`, controllers (`HomeController`, `ProjectController`, `InquiryController`), and dark technical-editorial Blade views (`layouts.app`, `pages.home`, `pages.projects.index`, `pages.projects.show`, `pages.inquiries.create`).
+
 ### Upcoming
 
-- Build routes, controllers, and form requests for public homebase/portfolio views and inquiry submissions.
 - Set up Filament for admin management of site settings, services, projects, team members, and inquiries.
-- Build Blade layouts, components, and views styled with Tailwind CSS v4 following the dark technical-editorial Ajocorp visual direction.
 - Run feature tests and Vite production build checks (`npm run build` / `php artisan test`) to verify functionality and UI states.
 
 ## Engineering & Workflow Rules
