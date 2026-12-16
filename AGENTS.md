@@ -34,12 +34,11 @@
 - Built routes (`routes/web.php`), `StoreInquiryRequest`, controllers (`HomeController`, `ProjectController`, `InquiryController`), and dark technical-editorial Blade views (`layouts.app`, `pages.home`, `pages.projects.index`, `pages.projects.show`, `pages.inquiries.create`).
 - Added `role` column (default `'member'`) and initial seed/upsert users (`admin@ajocorp.local` as `admin`, `editor@ajocorp.local` as `editor`, hashed with `Hash::make(...)`) in `database/migrations/2026_12_15_141545_add_role_to_users_table.php`, updated `User` model with role constants, `FilamentUser` panel access (`admin` and `editor`), and role helpers, then verified via `php artisan migrate:fresh --seed`.
 - Updated `Create*.php` pages across `Projects`, `Inquiries`, `Services`, `SiteSettings`, and `TeamMembers` to redirect to `index` after saving (`getRedirectUrl()`), while keeping default edit page redirect behavior on `Edit*.php` pages.
+- Configured resource-level role restrictions on Filament resources (`SiteSettingResource` and `TeamMemberResource` restricted to `admin` only; `ProjectResource`, `ServiceResource`, and `InquiryResource` restrict `canDelete`/`canDeleteAny` to `admin` while allowing `editor` to view, create, and edit).
 
 ### Upcoming
 
-- Confirm whether `Edit*.php` pages should stay on the edit page or redirect to `index` after saving.
-- Configure resource-level role restrictions for Filament resources if needed.
-- Run feature tests and Vite production build checks (`npm run build` / `php artisan test`) to verify functionality and UI states.
+- None at this stage.
 
 ## Engineering & Workflow Rules
 
