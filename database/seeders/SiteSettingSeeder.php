@@ -71,6 +71,11 @@ class SiteSettingSeeder extends Seeder
                 'value' => 'hello@ajocorp.id',
             ],
             [
+                'key' => 'contact_number',
+                'group' => 'contact',
+                'value' => '086712418418',
+            ],
+            [
                 'key' => 'contact_location',
                 'group' => 'contact',
                 'value' => 'Surabaya, Indonesia',
