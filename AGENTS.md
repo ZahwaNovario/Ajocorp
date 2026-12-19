@@ -47,18 +47,18 @@
 
 ## Git Commit Rules
 
-Gunakan format Conventional Commits (`type: deskripsi singkat`) tanpa scope kurung saat melakukan commit:
+Use Conventional Commits (`type: short description`) in English without parenthesized scopes when committing:
 
-| Type | Penggunaan |
+| Type | Usage |
 | --- | --- |
-| `feat` | Fitur baru |
-| `fix` | Memperbaiki bug |
-| `refactor` | Merapikan atau mengubah kode tanpa mengubah fitur |
-| `docs` | Dokumentasi |
-| `style` | Format kode, spasi, dll. |
-| `chore` | Konfigurasi dan maintenance |
-| `test` | Menambah atau memperbaiki testing |
-| `perf` | Optimasi performa |
+| `feat` | New feature |
+| `fix` | Bug fix |
+| `refactor` | Code cleanup or restructuring without changing behavior |
+| `docs` | Documentation |
+| `style` | Code formatting, whitespace, etc. |
+| `chore` | Configuration and maintenance |
+| `test` | Adding or updating tests |
+| `perf` | Performance optimization |
 
-- Stage hanya file yang relevan dengan perubahan terkait dan pastikan tidak ada file rahasia atau perubahan di luar cakupan yang ikut ter-commit atau ter-push.
-- Lakukan commit dan push ke remote branch terkait hanya setelah perubahan terverifikasi dan diminta atau sesuai alur kerja yang disepakati.
+- Stage only files relevant to the change and verify no secrets or out-of-scope changes are committed or pushed.
+- Commit and push to the target remote branch only after verification and when requested or aligned with the agreed workflow.
