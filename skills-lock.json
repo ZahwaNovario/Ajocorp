@@ -1,0 +1,173 @@
+{
+  "skills": {
+    "antislop": {
+      "commit": "37bbd153a9b41714acf04772ed0b6cb20660a234",
+      "computedHash": "4c9217f733127ecfebdf57ff2c41053071e6d549c0c70c4d124ff29dd0d6a4b5",
+      "skillPath": "skills/antislop/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-code": {
+      "commit": "37bbd153a9b41714acf04772ed0b6cb20660a234",
+      "computedHash": "c782f8d4f928b792d3d2326db7d6ddcda01606242c1d8bca5822aa3af3581155",
+      "skillPath": "skills/antislop-code/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-copywriting": {
+      "commit": "37bbd153a9b41714acf04772ed0b6cb20660a234",
+      "computedHash": "a962d0633adffc3dd03737c03c5d6ff0e4b77a13106752fd223849303130b0bd",
+      "skillPath": "skills/antislop-copywriting/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-human": {
+      "commit": "37bbd153a9b41714acf04772ed0b6cb20660a234",
+      "computedHash": "af65dbb885e25b368587234d79c13bb1c2f43bcd37661a797a0f02f826683190",
+      "skillPath": "skills/antislop-human/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-layoutmobile": {
+      "commit": "37bbd153a9b41714acf04772ed0b6cb20660a234",
+      "computedHash": "c3f54f8a065e9c371a9c5bb5076b41fc06bbeaeaca125f35459a4b8b17be34f2",
+      "skillPath": "skills/antislop-layoutmobile/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-pixel": {
+      "commit": "37bbd153a9b41714acf04772ed0b6cb20660a234",
+      "computedHash": "63479482fccec676bc3a4a58ad5d5d7ca10609905e272df7d5afa7467805e0ee",
+      "skillPath": "skills/antislop-pixel/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-ui": {
+      "commit": "37bbd153a9b41714acf04772ed0b6cb20660a234",
+      "computedHash": "ccf43c7809017112bbeefad6a55fcf0d990e7d9bd7a820a1c59c47d1f07f42a1",
+      "skillPath": "skills/antislop-ui/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "auth-review": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "45e60b07feb29e4ba8e19bfc9f6e407b56920977854b3b2576e34b0daf31bddc",
+      "skillPath": "skills/auth-review/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "code-slop": {
+      "commit": "32be4a4af7dffd7d72fca365578d44a0d6b4e5f5",
+      "computedHash": "2f1c81760f77034bdf9a99113e4fad4bcbbf8b5c7560516ccb9e297265e04de4",
+      "skillPath": "skills/code-slop/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "config-hardening": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "e855b2b62857a62183e9346869fe0e2bab33a312a7ee20ce2bbc562de73cceba",
+      "skillPath": "skills/config-hardening/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "container-iac-security": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "52e5ef54bbed0c3fca78140ec032562eca0c7c919639bc5a6c712bc0f12bfe08",
+      "skillPath": "skills/container-iac-security/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "cve-research": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "a339478f8fae4d4fe043b3415225fe3321965ae44fbe1e6683ca2fce7ae2665d",
+      "skillPath": "skills/cve-research/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "data-exposure": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "bdc445eb3ad8705fe1f252a42c1b9ee0fe4ff806454ec441f1b616c652277511",
+      "skillPath": "skills/data-exposure/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "dependency-vulns": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "b56bbc7d40dbcf0eaa6f6297acca2f787fc522b50beec8fe16eb8ceb06fef8c7",
+      "skillPath": "skills/dependency-vulns/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "design-threat-review": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "8e64992c69b51431026c2e9e320cc0e0a7ed2e94392c6996fed47e945255fd3e",
+      "skillPath": "skills/design-threat-review/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "flow-security": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "671f08901577ace11923781712e57fd29d9c26d95b2b185e8d76ddb2234f7376",
+      "skillPath": "skills/flow-security/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "injection-flaws": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "b137484ff830926fcf01207dab71fcaa7cfc67d29e4d11f9b360d65d4016decb",
+      "skillPath": "skills/injection-flaws/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "laravel-owasp-security": {
+      "commit": "32be4a4af7dffd7d72fca365578d44a0d6b4e5f5",
+      "computedHash": "842a73b7cc5bbfdebb57a4dbd1b03340d5ccfc8b697bf21abbc88ce9c49f40fb",
+      "skillPath": "skills/laravel-owasp-security/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "laravel-security": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "1b4ced564ed31034a267a3121ec5dde3045793c3f430b38577bbd88b36a23239",
+      "skillPath": "skills/laravel-security/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "laravel-testing": {
+      "commit": "32be4a4af7dffd7d72fca365578d44a0d6b4e5f5",
+      "computedHash": "07fa7ebe4c6a556f6f463c26fabd6d00bdbd26b177435b1e3a439cb519943280",
+      "skillPath": "skills/laravel-testing/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "secrets-detection": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "69bde4cf6da73ba3011b28befd5f7caf7508d6983c0c5026bb2d238901dd9e16",
+      "skillPath": "skills/secrets-detection/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "commit": "8056d15a95304dc9b30b18f3fef6ed5b2523ee54",
+      "computedHash": "a21b908d9a26b92cfb709dd1f775d964f5f876ba060ba424a156b7e57609dfa3",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "ashrafiucse/security-audit-skills",
+      "sourceType": "github"
+    },
+    "seo-best-practices": {
+      "commit": "32be4a4af7dffd7d72fca365578d44a0d6b4e5f5",
+      "computedHash": "768b21317286ad15840ad9ddf2e0bfc9977dcdac5476ac1954984b3dbd853f0a",
+      "skillPath": "skills/seo-best-practices/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "tailwind-best-practices": {
+      "commit": "32be4a4af7dffd7d72fca365578d44a0d6b4e5f5",
+      "computedHash": "794b0cd3c29720df6f6d9e1f0c8609e170c0daa95bdbf1effee393366e36d19d",
+      "skillPath": "skills/tailwind-best-practices/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
