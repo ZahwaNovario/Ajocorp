@@ -12,12 +12,14 @@ class ProjectController extends Controller
     {
         return view('pages.projects.index', [
             'settings' => SiteSetting::query()->pluck('value', 'key')->all(),
-            'projects' => Project::query()->ordered()->get(),
+            'projects' => Project::query()->publiclyVisible()->ordered()->get(),
         ]);
     }
 
     public function show(Project $project): View
     {
+        abort_unless($project->isPubliclyVisible(), 404);
+
         return view('pages.projects.show', [
             'settings' => SiteSetting::query()->pluck('value', 'key')->all(),
             'project' => $project,

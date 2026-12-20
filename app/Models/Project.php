@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Project extends Model
 {
+    public const PUBLIC_STATUSES = [
+        'completed',
+        'in_progress',
+        'coming_soon',
+    ];
+
     protected $fillable = [
         'title',
         'slug',
@@ -32,6 +38,11 @@ class Project extends Model
         ];
     }
 
+    public function scopePubliclyVisible(Builder $query): Builder
+    {
+        return $query->whereIn('status', self::PUBLIC_STATUSES);
+    }
+
     public function scopeFeatured(Builder $query): Builder
     {
         return $query->where('is_featured', true)->orderBy('sort_order');
@@ -40,5 +51,10 @@ class Project extends Model
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->latest('id');
+    }
+
+    public function isPubliclyVisible(): bool
+    {
+        return in_array($this->status, self::PUBLIC_STATUSES, true);
     }
 }

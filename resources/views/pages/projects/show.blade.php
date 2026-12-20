@@ -23,13 +23,15 @@
                     </div>
                 @endif
 
-                @if ($project->live_url || $project->repo_url)
+                @php($liveUrl = \Illuminate\Support\Str::sanitizeUrl((string) $project->live_url))
+                @php($repoUrl = \Illuminate\Support\Str::sanitizeUrl((string) $project->repo_url))
+                @if ($liveUrl || $repoUrl)
                     <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
-                        @if ($project->live_url)
-                            <a href="{{ $project->live_url }}" target="_blank" rel="noopener noreferrer" class="rounded-md border border-white/15 bg-white/[0.04] px-4 py-2 font-medium text-white transition hover:border-[#00b4f0]/60 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Live Site</a>
+                        @if ($liveUrl)
+                            <a href="{{ $liveUrl }}" target="_blank" rel="noopener noreferrer" class="rounded-md border border-white/15 bg-white/[0.04] px-4 py-2 font-medium text-white transition hover:border-[#00b4f0]/60 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Live Site</a>
                         @endif
-                        @if ($project->repo_url)
-                            <a href="{{ $project->repo_url }}" target="_blank" rel="noopener noreferrer" class="rounded-md border border-white/15 bg-white/[0.04] px-4 py-2 font-medium text-white transition hover:border-[#00b4f0]/60 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Repository</a>
+                        @if ($repoUrl)
+                            <a href="{{ $repoUrl }}" target="_blank" rel="noopener noreferrer" class="rounded-md border border-white/15 bg-white/[0.04] px-4 py-2 font-medium text-white transition hover:border-[#00b4f0]/60 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Repository</a>
                         @endif
                     </div>
                 @endif

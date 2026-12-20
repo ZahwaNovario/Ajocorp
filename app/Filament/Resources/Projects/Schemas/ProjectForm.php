@@ -56,14 +56,19 @@ class ProjectForm
                     ->columnSpanFull(),
                 TextInput::make('live_url')
                     ->url()
+                    ->rule('url:http,https')
                     ->maxLength(255),
                 TextInput::make('repo_url')
                     ->url()
+                    ->rule('url:http,https')
                     ->maxLength(255),
                 FileUpload::make('thumbnail_path')
                     ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->maxSize(2048)
                     ->directory('projects')
                     ->disk('public')
+                    ->visibility('public')
                     ->columnSpanFull(),
                 Toggle::make('is_featured')
                     ->required(),

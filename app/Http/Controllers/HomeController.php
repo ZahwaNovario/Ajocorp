@@ -17,7 +17,7 @@ class HomeController extends Controller
         return view('pages.home', [
             'settings' => $settings,
             'services' => Service::query()->active()->get(),
-            'featuredProjects' => Project::query()->featured()->ordered()->get(),
+            'featuredProjects' => Project::query()->publiclyVisible()->featured()->ordered()->get(),
             'teamMembers' => TeamMember::query()->ordered()->get(),
         ]);
     }

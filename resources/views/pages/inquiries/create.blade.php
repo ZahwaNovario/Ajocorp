@@ -108,6 +108,8 @@
                             <textarea id="project_brief" name="project_brief" rows="5" required placeholder="Describe what you want to build, key features, and target timeline." class="mt-1.5 block w-full rounded-md border border-white/15 bg-[#070c16] px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-[#00b4f0] focus:outline-2 focus:outline-offset-2 focus:outline-[#00b4f0]">{{ old('project_brief') }}</textarea>
                         </div>
 
+                        @include('partials.turnstile', ['turnstile' => $turnstile, 'turnstileFieldId' => 'turnstile_token'])
+
                         <div class="pt-2">
                             <button type="submit" class="rounded-md bg-gradient-to-r from-[#00b4f0] via-[#63d471] to-[#d4e134] px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:opacity-95 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">
                                 Send Inquiry

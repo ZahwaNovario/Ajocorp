@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\TeamMembers\Schemas;
 
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class TeamMemberForm
@@ -20,9 +20,13 @@ class TeamMemberForm
                     ->columnSpanFull(),
                 TextInput::make('avatar_path'),
                 TextInput::make('github_url')
-                    ->url(),
+                    ->url()
+                    ->rule('url:http,https')
+                    ->maxLength(255),
                 TextInput::make('linkedin_url')
-                    ->url(),
+                    ->url()
+                    ->rule('url:http,https')
+                    ->maxLength(255),
                 TextInput::make('sort_order')
                     ->required()
                     ->numeric()

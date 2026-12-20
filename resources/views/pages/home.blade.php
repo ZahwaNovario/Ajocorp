@@ -149,13 +149,15 @@
                             <h3 class="text-base font-medium text-white">{{ $member->name }}</h3>
                             <p class="mt-1 font-mono text-xs text-slate-400">{{ $member->role }}</p>
                             <p class="mt-3 text-sm leading-relaxed text-slate-300">{{ $member->bio }}</p>
-                            @if ($member->github_url || $member->linkedin_url)
+                            @php($githubUrl = \Illuminate\Support\Str::sanitizeUrl((string) $member->github_url))
+                            @php($linkedinUrl = \Illuminate\Support\Str::sanitizeUrl((string) $member->linkedin_url))
+                            @if ($githubUrl || $linkedinUrl)
                                 <div class="mt-4 flex items-center gap-4 text-xs">
-                                    @if ($member->github_url)
-                                        <a href="{{ $member->github_url }}" target="_blank" rel="noopener noreferrer" class="text-[#00b4f0] hover:underline focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">GitHub</a>
+                                    @if ($githubUrl)
+                                        <a href="{{ $githubUrl }}" target="_blank" rel="noopener noreferrer" class="text-[#00b4f0] hover:underline focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">GitHub</a>
                                     @endif
-                                    @if ($member->linkedin_url)
-                                        <a href="{{ $member->linkedin_url }}" target="_blank" rel="noopener noreferrer" class="text-[#00b4f0] hover:underline focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">LinkedIn</a>
+                                    @if ($linkedinUrl)
+                                        <a href="{{ $linkedinUrl }}" target="_blank" rel="noopener noreferrer" class="text-[#00b4f0] hover:underline focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">LinkedIn</a>
                                     @endif
                                 </div>
                             @endif
