@@ -8,7 +8,7 @@
 
 ## Langkah 0 — orientasi (awal sesi)
 1. Baca `docs/HANDOFF.md` (bagian teratas = state terbaru) dan `docs/TRACE-PASS3.md` (bagian teratas = pass terbaru).
-2. `git status --short` → lihat file yang belum di-commit. Working tree ini belum pernah di-commit sejak Pass #1; jangan pernah reset/checkout paksa.
+2. `git status --short` → cek perubahan lokal. Repo sudah di-commit & di-push ke `origin/main` (commit terakhir `07fef08`, 2026-12-23); jangan pernah reset/checkout paksa. Worktree detached HEAD: push dengan `git push origin HEAD:main`.
 3. Bila butuh konteks keputusan lama: `memorix search "ajocorp <topik>"` atau `memorix recent --limit 20`.
 
 ## Langkah 1 — kerja
@@ -38,7 +38,7 @@ $env:E2E_BASE_URL="http://127.0.0.1:8000"; npm run test:e2e
 node scripts/visual-audit.mjs http://localhost:8000    # screenshot ke storage/app/visual-audit/
 node scripts/admin-audit.mjs http://localhost:8000
 ```
-Baseline terakhir: build hijau; JS 9; PHPUnit 103 test / 369 assertion; E2E 15 pass (termasuk tests/e2e/ajocorp-motion.spec.mjs).
+Baseline terakhir (2026-12-23): build hijau; JS 9; PHPUnit 103 test / 369 assertion; E2E 15 pass (termasuk tests/e2e/ajocorp-motion.spec.mjs). Jalankan test berurutan, jangan paralel dengan build/test lain (Pernah flaky: PHPUnit 1 failure + E2E 2 failure saat jalan bareng; run tunggal hijau).
 
 ## Langkah 4 — laporan akhir
 - Apa yang berubah (file kunci), hasil verifikasi (angka), risiko/limit, apa yang sengaja dilewati, dan status commit.
@@ -48,4 +48,4 @@ Baseline terakhir: build hijau; JS 9; PHPUnit 103 test / 369 assertion; E2E 15 p
 - **Admin**: kit `C:\Users\warma\Downloads\ajocorp-admin\ajocorp-filament` dipakai mentah. `ajocorp.css` tidak diubah. Perbaikan integrasi hanya di `resources/css/filament/admin/ajocorp-fixes.css`. Dashboard class/view = file kit (diff kompatibilitas kecil: Rp, status label/slug). Kit tidak punya resource CRUD — ikon/table/form adalah milik app, biarkan `OutlinedRectangleStack`.
 - **Publik**: "Engineering Paper" — paper/ink/obsidian + aksen teal `#1f7f93` / emas `#9a7a40`. Logo `public/brand/ajoclub-logo.png`. Nav: `resources/views/layouts/partials/nav.blade.php`, `resources/js/motion/navigation.js`, `sub-tabs.js`; halaman `/services`, `/process`, `/studio`.
 - **Environment**: Docker `ajocorp-local` (`http://localhost:8000`); jangan `config:cache` di dev; `phpunit.xml` override `<server>` jangan dihapus; setelah composer update jalankan `sh scripts/sync-vendor.sh`.
-- **Status git**: Pass #1-#4 di-commit dan di-push ke origin/main (2026-12-23). Jangan reset paksa.
+- **Status git**: Pass #1-#4.2 di-commit dan di-push ke origin/main (`https://github.com/ZahwaNovario/Ajocorp`, commit `07fef08` + commit docs). `AGENTS.md` ada di `.gitignore` (tidak ikut repo). `.mimosa/` di-ignore. Jangan reset paksa.

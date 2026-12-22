@@ -2,9 +2,15 @@
 
 > **Status**: Pass #4.1 complete (latest): motion system pass on top of Pass #4. Public copy plain client language; `x-ajocorp.flow-plate` diagrams; Records/Rules/Screens hero panel; word-rise title. Motion: new `resources/css/motion.css` + `resources/js/motion/scroll-motion.js` (IntersectionObserver reveals, 90ms stagger, exit through top, reading progress bar), `ease-arrive` / `ease-exit` / `ease-spring` tokens, spring-driven nav pill (x + width) and sub-tab thumb, tilt + spotlight + plate light sweep, accordion `grid-template-rows` animation, gravity preloader tiles, sheet close stagger. Tests: **PHPUnit 103 / 369 assertions, JS 9, E2E 15, build green** (`tests/e2e/ajocorp-motion.spec.mjs` added). Admin still raw studio kit (`ajocorp.css` untouched; dashboard class/view kit files with 4-line compat diff; resource icons `OutlinedRectangleStack`).
 >
-> **Protocol**: `AGENTS.md` + `docs/PROTOCOL.md` are mandatory every session (update HANDOFF + TRACE + Memorix + verify). Working tree was uncommitted Pass #1-#3.3; this pass is the first GitHub push.
+> **Protocol**: `AGENTS.md` + `docs/PROTOCOL.md` are mandatory every session (update HANDOFF + TRACE + Memorix + verify). Repo is on `origin/main` (`https://github.com/ZahwaNovario/Ajocorp`), latest code commit `07fef08`; worktree clean. Worktree is detached HEAD (`main` held by `D:/playgrounds/Ajocorp`), push with `git push origin HEAD:main`. `AGENTS.md` is git-ignored; `.mimosa/` ignored.
 
-## Pass #4.1 (latest) - motion system (2026-12-23)
+## Pass #4.2 (latest) - session close: protocol sync (2026-12-23)
+- No code changes this session. Re-ran full verification: build ok, JS 9/9, PHPUnit 103 tests / 369 assertions, E2E 15/15, visual + admin audit zero console errors.
+- Gotcha recorded: running PHPUnit/E2E in parallel with build/test-js caused transient failures (PHPUnit 1 failure, E2E 2 failures); sequential rerun is green. Run tests one after another.
+- Docs synced: AGENTS.md + PROTOCOL.md no longer say "working tree belum di-commit"; recorded git state (origin/main 07fef08, detached HEAD push via HEAD:main), motion system files, and parallel-test gotcha.
+- Commit + push this docs sync to origin/main.
+
+## Pass #4.1 - motion system (2026-12-23)
 - **Tokens** (`resources/css/tokens.css`): `--ease-arrive: cubic-bezier(0.3, 0, 0.12, 1)` (slow take-off, long soft landing), `--ease-exit: cubic-bezier(0.45, 0, 0.85, 0.4)` (slow start, accelerates away, exit ~75% of enter), `--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1)`.
 - **`resources/css/motion.css`** (imported first in `app.css`): reading progress bar (`.ajo-scroll-progress` in `layouts/app.blade.php`), `[data-reveal]` 26px rise + landing, `[data-stagger] > *` 90ms apart (cap 800ms), `is-out` exit through top, spotlight surface, `.ajo-sheen` hairline, `.ajo-plate-light` light sweep on hover, press states, accordion `.ajo-cap-panel-grid` `grid-template-rows` open 560ms / close 240ms gated by `.ajo-cap-live` (no-JS keeps panels readable), `.ajo-tilt` (max 2.2deg), footer wordmark rise, broad `prefers-reduced-motion` block.
 - **`resources/js/motion/scroll-motion.js`**: IntersectionObserver for reveal/stagger entry, exit through top and re-entry; reading progress; fold elements reveal on `ajo:intro-done` (or next frame without preloader); reduced motion adds `ajo-motion-static` and reveals all.

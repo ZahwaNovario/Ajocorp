@@ -125,3 +125,9 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 - Added `computeScrollProgress` + `computeTilt` to physics.js (+2 JS tests, total 9) and `tests/e2e/ajocorp-motion.spec.mjs` (3 tests, E2E total 15).
 - Verification: build ok; JS 9/9; PHPUnit 103 tests / 369 assertions; E2E 15/15; visual audit zero console errors; overflow 0 on 7 routes x 6 widths (320-1440).
 - Git: removed stray `$?` file, ignored `.mimosa/`, committed Pass #1-#4.1 and pushed branch `main` to https://github.com/ZahwaNovario/Ajocorp (previously detached HEAD at 36db85a).
+
+## Pass #4.2 - session close + protocol sync (2026-12-23)
+- User asked for compact/handoff protocol as usual. Re-verified current state: working tree clean, origin/main = 07fef08.
+- Verification: npm run build ok; npm run test:js 9/9; PHPUnit 103 tests / 369 assertions; E2E 15/15; visual-audit + admin-audit consoleErrors [].
+- Gotcha: first parallel run (build+testjs || phpunit || e2e) gave 1 PHPUnit failure and 2 E2E failures; sequential runs all green. Likely resource contention / concurrent Docker+Chromium on this host; do not run suites in parallel.
+- Synced AGENTS.md, docs/PROTOCOL.md, docs/HANDOFF.md: git state (commit 07fef08 on origin/main, detached HEAD -> push via HEAD:main), motion system guardrail, sequential-test note. Docs committed & pushed.
