@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Projects\Tables;
 
+use App\Domain\Enums\ProjectStatus;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
@@ -19,22 +21,32 @@ class ProjectsTable
         return $table
             ->columns([
                 ImageColumn::make('thumbnail_path')
+                    ->label('Thumbnail')
                     ->disk('public')
-                    ->square(),
+                    ->square()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('title')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('client_name')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('services.title')
+                    ->label('Services')
+                    ->badge()
+                    ->limitList(1)
+                    ->expandableLimitedList()
+                    ->separator(', ')
+                    ->toggleable(),
                 TextColumn::make('status')
                     ->badge()
+                    ->formatStateUsing(fn (string $state): string => ProjectStatus::tryFrom($state)?->label() ?? $state)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('tech_stack')
                     ->badge()
                     ->separator(', ')
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 IconColumn::make('is_featured')
                     ->boolean()
                     ->sortable(),
@@ -49,15 +61,15 @@ class ProjectsTable
             ->defaultSort('sort_order')
             ->filters([
                 SelectFilter::make('status')
-                    ->options([
-                        'completed' => 'Completed',
-                        'in_progress' => 'In Progress',
-                        'coming_soon' => 'Coming Soon',
-                    ]),
+                    ->options(ProjectStatus::options()),
+                SelectFilter::make('services')
+                    ->relationship('services', 'title')
+                    ->preload(),
                 TernaryFilter::make('is_featured'),
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

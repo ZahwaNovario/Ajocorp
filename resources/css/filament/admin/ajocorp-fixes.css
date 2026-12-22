@@ -1,0 +1,532 @@
+/* ==========================================================================
+   Integration fixes layered on top of the studio kit (ajocorp.css stays raw).
+   The kit was authored without a Filament runtime (see INSTALL.md), so the
+   glass surface for cards/tiles was never declared and several grid rules
+   conflicted with the markup. Every rule here is scoped to the kit's classes.
+   ========================================================================== */
+
+/* Surfaces the kit referenced but never declared. */
+.ajo-dash .card,
+.ajo-dash .tile,
+.ajo-login .card {
+    position: relative;
+    background: var(--card);
+    box-shadow: var(--edge), var(--elev);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.ajo-dash .tile.hot {
+    color: #efece3;
+    background: radial-gradient(130% 120% at 0 0, rgba(216, 195, 148, 0.3), transparent 46%),
+        linear-gradient(150deg, #1d6577, #0d3a47 60%, #08232c);
+    box-shadow: 0 24px 46px -20px rgba(8, 50, 62, 0.75), inset 0 1px 0 rgba(216, 195, 148, 0.5);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Chips inside the dark tile need the gold text without dark-on-dark loss. */
+.ajo-dash .tile.hot .chip {
+    background: rgba(216, 195, 148, 0.16);
+    color: #ead9b0;
+    box-shadow: none;
+}
+
+/* Filament renders an empty breadcrumb pill on Manage* pages (the kit page
+   object has no breadcrumb label). Hide it instead of showing a blank bubble. */
+.fi-breadcrumbs:has(.fi-breadcrumbs-item-label:empty),
+.fi-breadcrumbs-item-label:empty,
+.fi-breadcrumbs-item:has(.fi-breadcrumbs-item-label:empty) {
+    display: none !important;
+}
+
+/* The sticky topbar is a rail on desktop (logo hidden, icons in the left
+   capsule) and a full bar with menu + notifications on mobile. The kit's
+   `background: transparent !important` on .fi-topbar let cards scroll through
+   the icons, so give the container a paper surface instead. */
+.fi-topbar-ctn {
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    border-bottom: 1px solid var(--line);
+}
+
+/* The rail is absolutely positioned over the page, so its own topbar strip is
+   only needed on mobile (menu button + search icon). */
+@media (min-width: 1024px) {
+    .fi-topbar-ctn {
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-bottom: 0;
+    }
+
+    /* The topbar strip sits at the same z-index as the rail and comes later in
+       the DOM, so it covered the first rail item (Home) and blocked clicks. */
+    .fi-sidebar {
+        z-index: 35 !important;
+    }
+}
+
+/* ==========================================================================
+   Dashboard shell: the rail already carries the brand; hide topbar logo.
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+    .fi-topbar .fi-logo,
+    .fi-topbar .fi-topbar-open-sidebar-btn-ctn {
+        display: none !important;
+    }
+}
+
+.ajo-dash {
+    padding-bottom: 24px;
+}
+
+/* ==========================================================================
+   Grid: the kit's original areas collided the inquiry chart with the tiles
+   and made the activity table 517px tall. Use an auto-height layout where
+   each card sizes to its own content.
+   ========================================================================== */
+
+.ajo-dash .grid {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+        "a b c"
+        "d f c"
+        "e e e";
+    perspective: none;
+}
+
+.ajo-dash .grid > * {
+    min-width: 0;
+}
+
+/* Title cells in the areas template. */
+.ajo-dash .grid > :nth-child(1) { grid-area: a; }
+.ajo-dash .grid > :nth-child(2) { grid-area: b; }
+.ajo-dash .grid > :nth-child(3) { grid-area: c; align-self: stretch; display: flex; flex-direction: column; }
+.ajo-dash .grid > :nth-child(4) { grid-area: d; align-self: stretch; }
+.ajo-dash .grid > :nth-child(5) { grid-area: f; }
+.ajo-dash .grid > :nth-child(6) { grid-area: e; }
+
+/* The activity table scrolls inside a capped card so the row never runs off
+   the bottom of the first viewport. */
+.ajo-dash .tw {
+    max-height: 392px;
+    overflow: auto;
+}
+
+.ajo-dash .tw thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--cardS);
+}
+
+/* The chart card keeps its natural height; the SVG/3D scene behind it must not
+   cover the bars on narrow widths. */
+.ajo-dash .chart {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+}
+
+.ajo-dash .chart .bars {
+    flex: 1;
+    height: auto;
+    min-height: 200px;
+}
+
+.ajo-dash .chart .bars .col > span {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+}
+
+.ajo-dash .chart .bars .stack {
+    flex: 1;
+    min-height: 0;
+}
+
+.ajo-dash .chart .bars .bar {
+    width: 100%;
+    min-height: 0;
+    flex: none;
+}
+
+/* ==========================================================================
+   Activity table: cell rhythm, single-line titles, 7 rows then scroll.
+   ========================================================================== */
+
+.ajo-dash .dtw {
+    display: block;
+}
+
+.ajo-dash .tw {
+    width: 100%;
+    border-radius: 22px;
+    background: var(--soft);
+    box-shadow: inset 0 0 0 1px var(--line);
+    overflow: hidden;
+}
+
+.ajo-dash .tw .tx {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.ajo-dash .tw table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.ajo-dash .tw th,
+.ajo-dash .tw td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+.ajo-dash .tw th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mut);
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+
+.ajo-dash .tw tbody tr + tr td {
+    border-top: 1px solid var(--line);
+}
+
+.ajo-dash .tw tbody tr {
+    transition: background 0.25s;
+}
+
+.ajo-dash .tw tbody tr:hover {
+    background: color-mix(in srgb, var(--acc) 6%, transparent);
+}
+
+.ajo-dash .tw .mono {
+    font-size: 12px;
+}
+
+.ajo-dash .nowrap {
+    white-space: nowrap;
+}
+
+.ajo-dash .pc {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ajo-dash .pc b {
+    display: block;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.ajo-dash .pc small {
+    display: block;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--mut);
+}
+
+.ajo-dash .pc > div {
+    min-width: 0;
+}
+
+.ajo-dash .pc .avc {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+/* Status dots: keep the kit colors, but cover every domain/status label. */
+.ajo-dash .stt[data-s='completed'],
+.ajo-dash .stt[data-s='active'],
+.ajo-dash .stt[data-s='saved'] {
+    --c: var(--ok);
+}
+
+.ajo-dash .stt[data-s='new'] {
+    --c: var(--acc2);
+}
+
+.ajo-dash .stt[data-s='reviewed'] {
+    --c: var(--gold);
+}
+
+.ajo-dash .stt[data-s='contacted'] {
+    --c: var(--warn);
+}
+
+.ajo-dash .stt[data-s='closed'],
+.ajo-dash .stt[data-s='inactive'] {
+    --c: var(--mut);
+}
+
+.ajo-dash .stt[data-s='in_progress'] {
+    --c: var(--warn);
+}
+
+.ajo-dash .stt[data-s='coming_soon'] {
+    --c: var(--gold);
+}
+
+.ajo-dash .stt[data-s='draft'] {
+    --c: var(--mut);
+}
+
+/* ==========================================================================
+   Mobile activities list (shown under 900px). It was declared in the kit
+   but had no item layout of its own after the table was hidden.
+   ========================================================================== */
+
+.ajo-dash .ml {
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+.ajo-dash .ml .li {
+    margin: 0;
+    min-width: 0;
+}
+
+.ajo-dash .li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--soft);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: transform 0.4s var(--spring);
+}
+
+.ajo-dash .li .avc {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.ajo-dash .li .lm {
+    flex: 1;
+    min-width: 0;
+}
+
+.ajo-dash .li .lm b {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.ajo-dash .li .lm small {
+    display: block;
+    color: var(--mut);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ajo-dash .li .lr {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex: none;
+}
+
+.ajo-dash .li .lr .v {
+    font-weight: 700;
+    font-size: 12.5px;
+}
+
+.ajo-dash .li .lr .stt {
+    font-size: 11.5px;
+}
+
+/* ==========================================================================
+   Service chips in the pipeline card: 3-fit row, readable two-line titles.
+   ========================================================================== */
+
+.ajo-dash .wal {
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+}
+
+.ajo-dash .w {
+    min-width: 0;
+}
+
+.ajo-dash .w b {
+    line-height: 1.25;
+}
+
+/* ==========================================================================
+   Featured project flip cards: keep them in one row and readable.
+   ========================================================================== */
+
+.ajo-dash .cc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ajo-dash .cd b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* ==========================================================================
+   Responsive collapse: 1180px -> 2 columns, 900px -> 1 column.
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+    .ajo-dash .grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "a b"
+            "c c"
+            "d f"
+            "e e";
+    }
+
+    .ajo-dash .grid > :nth-child(6) {
+        grid-area: e;
+    }
+}
+
+@media (max-width: 900px) {
+    .ajo-dash .dtw {
+        display: none;
+    }
+
+    .ajo-dash .ml {
+        display: grid;
+    }
+
+    .ajo-dash .tw {
+        background: none;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .ajo-dash .tx {
+        overflow: visible;
+    }
+}
+
+@media (max-width: 720px) {
+    .ajo-dash .grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "a"
+            "b"
+            "c"
+            "d"
+            "f"
+            "e";
+    }
+
+    .ajo-dash .grid > :nth-child(6) {
+        grid-area: e;
+    }
+
+    .ajo-dash .card {
+        padding: 18px;
+        border-radius: 24px;
+    }
+
+    .ajo-dash .h1 {
+        font-size: clamp(24px, 8vw, 32px);
+    }
+
+    .ajo-dash .r2 {
+        gap: 8px;
+    }
+
+    .ajo-dash .r2 .btn {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .ajo-dash .chart .bars {
+        height: auto;
+        min-height: 160px;
+        gap: 5px;
+    }
+
+    .ajo-dash .chart .lgd {
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .ajo-dash .cc {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .ajo-dash .flip,
+    .ajo-dash .fi {
+        min-height: 118px;
+    }
+
+    .ajo-dash .cd {
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .ajo-dash .wal {
+        grid-template-columns: 1fr;
+    }
+
+    .ajo-dash .w {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 8px;
+    }
+
+    .ajo-dash .w b {
+        flex: 1 1 100%;
+        -webkit-line-clamp: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ajo-dash *,
+    .ajo-dash *::before,
+    .ajo-dash *::after,
+    .ajo-login *,
+    .ajo-login *::before,
+    .ajo-login *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

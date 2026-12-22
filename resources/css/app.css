@@ -1,9 +1,2253 @@
+@import './tokens.css';
+@import './motion.css';
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Syne', sans-serif;
+    --font-sans: 'Instrument Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --color-surface-void: var(--color-canvas-void);
+    --color-surface-deep: var(--color-canvas-base);
+    --color-surface-raised: var(--color-canvas-raised);
+    --color-surface-elevated: var(--color-canvas-elevated);
+
+    --color-ink: var(--color-ink-primary);
+    --color-ink-soft: var(--color-ink-secondary);
+    --color-ink-muted: var(--color-ink-muted);
+
+    --color-spectral-cyan: var(--color-accent-cyan);
+    --color-spectral-emerald: var(--color-accent-emerald);
+    --color-spectral-lime: var(--color-accent-lime);
 }
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+    html {
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        overflow-x: clip;
+        scroll-behavior: smooth;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        overflow-x: clip;
+        min-height: 100svh;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+        font-style: normal;
+        letter-spacing: -0.03em;
+        line-height: 1.02;
+        color: var(--ink);
+        text-wrap: balance;
+    }
+
+    ::selection {
+        background-color: var(--accent);
+        color: var(--ink-on-accent);
+    }
+
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+}
+
+/* ==========================================================================
+   Paper texture + fixed canvas
+   ========================================================================== */
+
+.ajo-page-layer {
+    position: relative;
+    z-index: 1;
+}
+
+.ajo-ambient-canvas {
+    display: none;
+}
+
+.ajo-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+}
+
+.ajo-grid-backdrop {
+    background-image:
+        linear-gradient(to right, oklch(0.185 0.012 75 / 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, oklch(0.185 0.012 75 / 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, black 10%, transparent 82%);
+}
+
+/* ==========================================================================
+   Tile-grid preloader (heydaysss mechanic)
+   ========================================================================== */
+
+.ajo-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: var(--paper);
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+}
+
+.ajo-preloader-tile {
+    background: var(--paper-2);
+    border-radius: 6px;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+}
+
+.ajo-preloader-tile[data-tone='ink'] {
+    background: var(--ink);
+}
+
+.ajo-preloader-tile[data-tone='accent'] {
+    background: var(--accent);
+}
+
+.ajo-preloader-veil {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    z-index: 2;
+}
+
+.ajo-preloader-core {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.ajo-preloader[data-state='done'] {
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Floating glass nav (Kova pill mechanic) + editorial menu sheet (Kreativy)
+   Desktop: glass bar with logo left, pill nav centre, CTA + menu right.
+   Tablet: two-zone bar, sheet slides from the right.
+   Phone: compact bar, sheet covers the full viewport with its own Close row.
+   ========================================================================== */
+
+.ajo-navwrap {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    padding: 14px var(--gutter) 0;
+    pointer-events: none;
+    transition: padding 420ms var(--ease-out-land);
+}
+
+.ajo-navshell {
+    pointer-events: none;
+    position: relative;
+    margin: 0 auto;
+    max-width: var(--container-max);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 10px 0 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    background: transparent;
+    pointer-events: none;
+    transition:
+        background-color 420ms var(--ease-out-land),
+        border-color 420ms var(--ease-out-land),
+        box-shadow 420ms var(--ease-out-land),
+        height 420ms var(--ease-out-land),
+        transform 420ms var(--ease-out-land);
+}
+
+.ajo-navwrap.is-scrolled .ajo-navshell,
+.ajo-navshell.is-solid {
+    height: 56px;
+    background: oklch(0.985 0.008 86 / 0.94);
+    border-color: var(--rule);
+    box-shadow: 0 1px 2px oklch(0.2 0.02 80 / 0.05), 0 18px 40px -26px oklch(0.2 0.02 80 / 0.35);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* The nav is fixed, so every page gets a spacer of the same height. */
+.ajo-nav-spacer {
+    height: 76px;
+    flex: none;
+}
+
+@media (min-width: 1024px) {
+    .ajo-nav-spacer {
+        height: 88px;
+    }
+}
+
+.ajo-nav-brand,
+.ajo-nav-desk,
+.ajo-nav-actions {
+    pointer-events: auto;
+}
+
+.ajo-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    flex: none;
+}
+
+.ajo-nav-logo {
+    height: 24px;
+    width: auto;
+    display: block;
+    transition: height 420ms var(--ease-out-land);
+}
+
+.ajo-navwrap.is-scrolled .ajo-nav-logo {
+    height: 21px;
+}
+
+/* --- Centre pill nav: the sliding dark thumb is the active marker --- */
+.ajo-nav-desk {
+    position: relative;
+    display: none;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: oklch(0.185 0.012 75 / 0.045);
+    box-shadow: inset 0 0 0 1px oklch(0.185 0.012 75 / 0.06);
+}
+
+.ajo-nav-pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    box-shadow: 0 8px 18px -10px oklch(0.185 0.012 75 / 0.7);
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 200ms linear;
+}
+
+.ajo-nav-pill.is-on {
+    opacity: 1;
+}
+
+.ajo-nav-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    transition: color 260ms var(--ease-out-land);
+}
+
+.ajo-nav-item:hover,
+.ajo-nav-item.is-active {
+    color: var(--ink);
+}
+
+.ajo-nav-item.is-under-thumb {
+    color: var(--ink-on-accent);
+}
+
+/* The thumb pill only appears on desktop where the pill nav is visible. */
+.ajo-nav-pill {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .ajo-nav-pill {
+        display: block;
+    }
+}
+
+.ajo-nav-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* --- Right actions --- */
+.ajo-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+
+.ajo-nav-cta {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: var(--ink-on-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: 0 10px 24px -14px oklch(0.185 0.012 75 / 0.7);
+    transition:
+        background-color 320ms var(--ease-out-land),
+        color 320ms var(--ease-out-land),
+        box-shadow 320ms var(--ease-out-land);
+}
+
+.ajo-nav-cta:hover {
+    background: var(--accent);
+    box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--accent) 65%, transparent);
+}
+
+.ajo-nav-cta svg {
+    transition: transform 380ms var(--ease-out-land);
+}
+
+.ajo-nav-cta:hover svg {
+    transform: translate(2px, -2px) rotate(8deg);
+}
+
+.ajo-nav-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule-strong);
+    background: oklch(0.985 0.008 86 / 0.6);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+        border-color 280ms var(--ease-out-land),
+        background-color 280ms var(--ease-out-land),
+        transform 320ms var(--ease-out-land);
+}
+
+.ajo-nav-burger:hover {
+    border-color: var(--ink);
+    background: var(--paper-card);
+}
+
+.ajo-nav-burger:active {
+    transform: scale(0.94);
+}
+
+.ajo-nav-burger-lines {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+}
+
+.ajo-nav-burger-lines i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.6px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 420ms var(--ease-spring), top 320ms var(--ease-out-land), width 320ms var(--ease-out-land);
+}
+
+.ajo-nav-burger-lines i:first-child {
+    top: 1px;
+}
+
+.ajo-nav-burger-lines i:last-child {
+    top: 9px;
+    width: 12px;
+    margin-left: auto;
+}
+
+.ajo-nav-burger:hover .ajo-nav-burger-lines i:last-child {
+    width: 18px;
+}
+
+.ajo-nav-burger[aria-expanded='true'] .ajo-nav-burger-lines i:first-child {
+    top: 5px;
+    transform: rotate(45deg);
+}
+
+.ajo-nav-burger[aria-expanded='true'] .ajo-nav-burger-lines i:last-child {
+    top: 5px;
+    width: 18px;
+    transform: rotate(-45deg);
+}
+
+/* --- Scrim + editorial sheet --- */
+.ajo-nav-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: oklch(0.165 0.014 255 / 0.42);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 420ms var(--ease-out-land);
+}
+
+.ajo-nav-scrim.is-open {
+    opacity: 1;
+}
+
+.ajo-nav-sheet {
+    position: fixed;
+    z-index: 80;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: min(430px, calc(100vw - 24px));
+    display: flex;
+    flex-direction: column;
+    padding: 26px 28px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--obsidian);
+    color: var(--obsidian-ink);
+    box-shadow: 0 40px 90px -30px oklch(0.1 0.02 255 / 0.85);
+    transform: translate3d(calc(100% + 24px), 0, 0);
+    visibility: hidden;
+    transition: transform 480ms var(--ease-exit), visibility 0s linear 480ms;
+    overflow: hidden;
+}
+
+.ajo-nav-sheet::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(70% 45% at 100% 0%, color-mix(in oklab, var(--accent-on-dark) 18%, transparent), transparent 60%),
+        radial-gradient(50% 40% at 0% 100%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 60%);
+    pointer-events: none;
+}
+
+.ajo-nav-sheet.is-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    transition: transform 620ms var(--ease-arrive), visibility 0s linear 0s;
+}
+
+.ajo-nav-sheet-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ajo-nav-sheet-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--obsidian-soft);
+}
+
+.ajo-nav-sheet-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 6px 0 10px;
+    border-radius: var(--radius-pill);
+    color: var(--obsidian-soft);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 240ms var(--ease-out-land);
+}
+
+.ajo-nav-sheet-close svg {
+    width: 34px;
+    height: 34px;
+    padding: 9px;
+    border-radius: 50%;
+    border: 1px solid oklch(1 0 0 / 0.18);
+    transition: transform 360ms var(--ease-out-land), border-color 240ms, background-color 240ms;
+}
+
+.ajo-nav-sheet-close:hover {
+    color: var(--obsidian-ink);
+}
+
+.ajo-nav-sheet-close:hover svg {
+    transform: rotate(90deg);
+    border-color: oklch(1 0 0 / 0.45);
+    background: oklch(1 0 0 / 0.06);
+}
+
+.ajo-nav-sheet-links {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.ajo-nav-sheet-link {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 4px;
+    border-top: 1px solid var(--obsidian-rule);
+    color: var(--obsidian-ink);
+    transition: padding-left 420ms var(--ease-out-land), color 240ms;
+}
+
+.ajo-nav-sheet-link:last-child {
+    border-bottom: 1px solid var(--obsidian-rule);
+}
+
+.ajo-nav-sheet-index {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--obsidian-muted);
+    transition: color 240ms;
+}
+
+.ajo-nav-sheet-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ajo-nav-sheet-text b {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.ajo-nav-sheet-text small {
+    font-size: 0.78rem;
+    color: var(--obsidian-muted);
+}
+
+.ajo-nav-sheet-arrow {
+    color: var(--obsidian-muted);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 280ms, transform 420ms var(--ease-out-land), color 240ms;
+}
+
+.ajo-nav-sheet-link:hover,
+.ajo-nav-sheet-link:focus-visible,
+.ajo-nav-sheet-link[aria-current='page'] {
+    padding-left: 12px;
+    color: var(--accent-on-dark);
+}
+
+.ajo-nav-sheet-link:hover .ajo-nav-sheet-arrow,
+.ajo-nav-sheet-link:focus-visible .ajo-nav-sheet-arrow,
+.ajo-nav-sheet-link[aria-current='page'] .ajo-nav-sheet-arrow {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--accent-on-dark);
+}
+
+.ajo-nav-sheet-link:hover .ajo-nav-sheet-index,
+.ajo-nav-sheet-link[aria-current='page'] .ajo-nav-sheet-index {
+    color: var(--gold-soft);
+}
+
+.ajo-nav-sheet-foot {
+    position: relative;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ajo-nav-sheet-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: var(--obsidian-soft);
+}
+
+.ajo-nav-sheet-contact a {
+    width: fit-content;
+    text-decoration: underline;
+    text-decoration-color: oklch(1 0 0 / 0.25);
+    text-underline-offset: 4px;
+    transition: color 240ms, text-decoration-color 240ms;
+}
+
+.ajo-nav-sheet-contact a:hover {
+    color: var(--obsidian-ink);
+    text-decoration-color: var(--accent-on-dark);
+}
+
+.ajo-nav-sheet-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--obsidian-muted);
+}
+
+.ajo-nav-sheet-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-on-dark);
+    color: var(--obsidian);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    transition: background-color 260ms, transform 320ms var(--ease-out-land);
+}
+
+.ajo-nav-sheet-cta:hover {
+    background: var(--gold-soft);
+}
+
+.ajo-nav-sheet-leave .ajo-nav-sheet-link,
+.ajo-nav-sheet-leave .ajo-nav-sheet-foot,
+.ajo-nav-sheet-leave .ajo-nav-sheet-top {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 180ms var(--ease-exit), transform 240ms var(--ease-exit);
+    transition-delay: calc(var(--n, 0) * 18ms);
+}
+
+/* Staggered entry for the sheet links + footer. */
+.ajo-nav-sheet .ajo-nav-sheet-link,
+.ajo-nav-sheet .ajo-nav-sheet-foot,
+.ajo-nav-sheet .ajo-nav-sheet-top {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 480ms var(--ease-out-land), transform 620ms var(--ease-out-land);
+    transition-delay: 0ms;
+}
+
+.ajo-nav-sheet.is-open .ajo-nav-sheet-top {
+    opacity: 1;
+    transform: none;
+    transition-delay: 120ms;
+}
+
+.ajo-nav-sheet.is-open .ajo-nav-sheet-link {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(180ms + var(--n) * 55ms);
+}
+
+.ajo-nav-sheet.is-open .ajo-nav-sheet-foot {
+    opacity: 1;
+    transform: none;
+    transition-delay: 480ms;
+}
+
+/* Phone: the sheet becomes a full viewport drawer with safe-area padding. */
+@media (max-width: 639px) {
+    .ajo-navwrap {
+        padding: 10px 12px 0;
+    }
+
+    .ajo-navshell {
+        height: 56px;
+        padding: 0 6px 0 14px;
+    }
+
+    .ajo-navwrap.is-scrolled .ajo-navshell {
+        height: 52px;
+    }
+
+    .ajo-nav-logo {
+        height: 21px;
+    }
+
+    .ajo-nav-sheet {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        border-radius: 0;
+        padding: calc(18px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .ajo-nav-sheet-text b {
+        font-size: 1.55rem;
+    }
+
+    .ajo-nav-sheet-link {
+        padding: 14px 2px;
+    }
+
+    .ajo-nav-sheet-meta {
+        flex-wrap: wrap;
+    }
+}
+
+/* Tablet: sheet sits at 70% width max 440. */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .ajo-nav-sheet {
+        width: min(440px, 70vw);
+    }
+}
+
+/* Desktop: reveal the centre pill nav and the CTA. */
+@media (min-width: 1024px) {
+    .ajo-navwrap {
+        padding-top: 18px;
+    }
+
+    .ajo-navshell {
+        height: 68px;
+        padding: 0 12px 0 24px;
+    }
+
+    .ajo-navwrap.is-scrolled .ajo-navshell {
+        height: 58px;
+    }
+
+    .ajo-nav-desk {
+        display: flex;
+    }
+
+    .ajo-nav-cta {
+        display: inline-flex;
+    }
+
+    .ajo-nav-burger {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ajo-nav-sheet,
+    .ajo-nav-sheet *,
+    .ajo-nav-pill,
+    .ajo-navshell,
+    .ajo-nav-logo,
+    .ajo-nav-burger-lines i {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+}
+
+/* ==========================================================================
+   Page transition curtain + route progress (Apex Line mechanic)
+   ========================================================================== */
+
+.ajo-route-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    pointer-events: none;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+.ajo-route-curtain i {
+    position: absolute;
+    top: -4%;
+    bottom: -4%;
+    left: -18%;
+    right: -18%;
+    transform: translate3d(-112%, 0, 0) skewX(-12deg);
+}
+
+.ajo-route-curtain i:first-child {
+    background: var(--accent);
+}
+
+.ajo-route-curtain i:last-child {
+    background: var(--obsidian);
+}
+
+.ajo-route-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 2px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms linear;
+}
+
+.ajo-route-progress i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-on-dark));
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.ajo-route-progress.is-active {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Preloader logo lockup
+   ========================================================================== */
+
+.ajo-preloader-logo {
+    height: 34px;
+    width: auto;
+}
+
+@media (max-width: 639px) {
+    .ajo-preloader-logo {
+        height: 26px;
+    }
+}
+
+
+/* ==========================================================================
+   Buttons (8 states)
+   ========================================================================== */
+
+.ajo-island-cta,
+.ajo-btn-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 2.875rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+    transition:
+        transform var(--duration-micro) var(--ease-out-land),
+        background-color var(--duration-ui) var(--ease-out-land),
+        border-color var(--duration-ui) var(--ease-out-land),
+        color var(--duration-ui) var(--ease-out-land),
+        box-shadow var(--duration-ui) var(--ease-out-land),
+        opacity var(--duration-micro) var(--ease-out-land);
+}
+
+.ajo-island-cta {
+    background: var(--ink);
+    color: var(--ink-on-accent);
+    box-shadow: 0 10px 24px -12px oklch(0.185 0.012 75 / 0.6);
+}
+
+.ajo-island-cta:hover {
+    background: var(--accent);
+    color: var(--ink-on-accent);
+    box-shadow: 0 14px 30px -12px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+.ajo-island-cta:active {
+    transform: scale(0.97);
+}
+
+.ajo-island-cta:disabled,
+.ajo-island-cta[aria-disabled='true'],
+.ajo-btn-secondary:disabled,
+.ajo-btn-secondary[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.ajo-island-cta[aria-busy='true'] {
+    cursor: progress;
+    opacity: 0.85;
+}
+
+.ajo-btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+}
+
+.ajo-btn-secondary:hover {
+    border-color: var(--ink);
+    background: oklch(0.185 0.012 75 / 0.05);
+}
+
+.ajo-btn-secondary:active {
+    transform: scale(0.97);
+}
+
+.ajo-pill-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        color var(--duration-micro) var(--ease-out-land),
+        border-color var(--duration-micro) var(--ease-out-land),
+        background-color var(--duration-micro) var(--ease-out-land);
+}
+
+.ajo-pill-filter:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.ajo-pill-filter[aria-selected='true'],
+.ajo-pill-filter[aria-pressed='true'],
+.ajo-pill-filter[aria-current='page'] {
+    color: var(--ink-on-accent);
+    border-color: transparent;
+    background: var(--ink);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Dual-arrow hover (300feetout mechanic)
+   ========================================================================== */
+
+.ajo-dual-arrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    flex-shrink: 0;
+    transition:
+        border-color var(--duration-ui) var(--ease-out-land),
+        background-color var(--duration-ui) var(--ease-out-land),
+        color var(--duration-ui) var(--ease-out-land);
+}
+
+.ajo-dual-arrow-lead,
+.ajo-dual-arrow-trail {
+    position: absolute;
+    width: 1.05rem;
+    height: 1.05rem;
+    transition: transform 380ms var(--ease-out-land), opacity 280ms var(--ease-in-smooth);
+}
+
+.ajo-dual-arrow-lead {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.ajo-dual-arrow-trail {
+    transform: translateX(-1.65rem);
+    opacity: 0;
+}
+
+.group:hover .ajo-dual-arrow,
+.ajo-dual-arrow-host:hover .ajo-dual-arrow {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--ink-on-accent);
+}
+
+.group:hover .ajo-dual-arrow-lead,
+.ajo-dual-arrow-host:hover .ajo-dual-arrow-lead {
+    transform: translateX(1.65rem);
+    opacity: 0;
+}
+
+.group:hover .ajo-dual-arrow-trail,
+.ajo-dual-arrow-host:hover .ajo-dual-arrow-trail {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Ticker (300feetout marquee)
+   ========================================================================== */
+
+.ajo-ticker {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+}
+
+.ajo-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ajo-marquee 38s linear infinite;
+}
+
+.ajo-ticker:hover .ajo-ticker-track {
+    animation-play-state: paused;
+}
+
+.ajo-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.85rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.ajo-ticker-item::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 2px;
+    transform: rotate(45deg);
+}
+
+@keyframes ajo-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ==========================================================================
+   System map — hero artifact (dark schematic, not browser chrome)
+   ========================================================================== */
+
+.ajo-map {
+    position: relative;
+    background:
+        radial-gradient(120% 90% at 85% 0%, color-mix(in oklab, var(--accent-on-dark) 18%, transparent), transparent 55%),
+        linear-gradient(170deg, var(--obsidian-2), var(--obsidian));
+    color: var(--obsidian-ink);
+    border-radius: var(--radius-lg);
+    border: 1px solid oklch(1 0 0 / 0.09);
+    box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.12),
+        0 30px 60px -34px oklch(0.1 0.02 255 / 0.75);
+    overflow: hidden;
+}
+
+.ajo-map-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 20%, transparent 88%);
+    pointer-events: none;
+}
+
+.ajo-map-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -80px;
+    bottom: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in oklab, var(--accent-on-dark) 26%, transparent), transparent 65%);
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+.ajo-map-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: oklch(1 0 0 / 0.05);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.ajo-map-row[data-accent='true'] {
+    background: color-mix(in oklab, var(--gold-soft) 18%, transparent);
+    color: oklch(0.93 0.045 85);
+}
+
+.ajo-map-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid oklch(1 0 0 / 0.16);
+    background: transparent;
+    color: var(--obsidian-muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        color var(--duration-micro) var(--ease-out-land),
+        border-color var(--duration-micro) var(--ease-out-land),
+        background-color var(--duration-micro) var(--ease-out-land);
+}
+
+.ajo-map-tab:hover {
+    color: var(--obsidian-ink);
+    border-color: oklch(1 0 0 / 0.34);
+}
+
+.ajo-map-tab[aria-selected='true'] {
+    color: var(--ink-on-accent);
+    border-color: transparent;
+    background: var(--accent);
+    font-weight: 600;
+}
+
+.ajo-map-layer {
+    display: none;
+}
+
+.ajo-map-layer[data-active='true'] {
+    display: block;
+}
+
+/* ==========================================================================
+   Capability rows (editorial accordion, no card grid)
+   ========================================================================== */
+
+.ajo-cap-row {
+    border-top: 1px solid var(--rule);
+}
+
+.ajo-cap-row:last-child {
+    border-bottom: 1px solid var(--rule);
+}
+
+.ajo-cap-trigger {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.35rem 0;
+    text-align: left;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    color: inherit;
+    transition: color var(--duration-ui) var(--ease-out-land);
+}
+
+.ajo-cap-index {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    transition: color var(--duration-ui) var(--ease-out-land);
+}
+
+.ajo-cap-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    transition: transform 420ms var(--ease-out-land), color var(--duration-ui) var(--ease-out-land);
+}
+
+.ajo-cap-row:hover .ajo-cap-title,
+.ajo-cap-trigger[aria-expanded='true'] .ajo-cap-title {
+    transform: translateX(8px);
+    color: var(--accent);
+}
+
+.ajo-cap-row:hover .ajo-cap-index,
+.ajo-cap-trigger[aria-expanded='true'] .ajo-cap-index {
+    color: var(--accent);
+}
+
+.ajo-cap-plus {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    align-self: center;
+}
+
+.ajo-cap-plus::before,
+.ajo-cap-plus::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto 0;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 380ms var(--ease-out-land);
+}
+
+.ajo-cap-plus::after {
+    transform: rotate(90deg);
+}
+
+.ajo-cap-trigger[aria-expanded='true'] .ajo-cap-plus::after {
+    transform: rotate(0deg);
+}
+
+/* ==== Capability rows: open/close lives in motion.css (grid-rows transition) ==== */
+
+/* ==========================================================================
+   Obsidian process band (dwell)
+   ========================================================================== */
+
+.ajo-dark-band {
+    background:
+        radial-gradient(70% 55% at 80% 8%, color-mix(in oklab, var(--accent-on-dark) 20%, transparent), transparent 60%),
+        radial-gradient(60% 50% at 10% 90%, color-mix(in oklab, var(--gold) 26%, transparent), transparent 64%),
+        var(--obsidian);
+    color: var(--obsidian-ink);
+}
+
+.ajo-dark-band :where(h2, h3, h4) {
+    color: var(--obsidian-ink);
+}
+
+.ajo-dark-band .ajo-dark-muted {
+    color: var(--obsidian-muted);
+}
+
+.ajo-dark-band .ajo-dark-soft {
+    color: var(--obsidian-soft);
+}
+
+.ajo-dwell-viewport {
+    position: relative;
+    min-height: 100svh;
+}
+
+.ajo-dwell-viewport[data-dwell-mode='pinned'] .ajo-dwell-stack {
+    display: grid;
+}
+
+.ajo-dwell-viewport[data-dwell-mode='pinned'] .ajo-dwell-panel {
+    grid-area: 1 / 1;
+}
+
+.ajo-dwell-panel {
+    position: relative;
+    transition: opacity 520ms var(--ease-out-land), transform 620ms var(--ease-out-land);
+}
+
+.ajo-dwell-panel[data-active='false'] {
+    opacity: 0.28;
+}
+
+.ajo-dwell-panel[data-active='true'] {
+    opacity: 1;
+}
+
+.ajo-dwell-progress-bar {
+    transform-origin: left center;
+    transition: transform 120ms linear;
+}
+
+.ajo-blueprint-node {
+    transition: fill var(--duration-ui) var(--ease-out-land), stroke var(--duration-ui) var(--ease-out-land);
+}
+
+.ajo-blueprint-node[data-active='true'] {
+    fill: color-mix(in oklab, var(--accent-on-dark) 24%, transparent);
+    stroke: var(--accent);
+}
+
+.ajo-blueprint-path {
+    stroke-dasharray: 3 6;
+    opacity: 0.3;
+    animation: ajo-path-drift 26s linear infinite;
+    transition: opacity var(--duration-ui) var(--ease-out-land), stroke var(--duration-ui) var(--ease-out-land);
+}
+
+.ajo-blueprint-path[data-active='true'] {
+    opacity: 0.9;
+    stroke: var(--accent);
+}
+
+@keyframes ajo-path-drift {
+    to {
+        stroke-dashoffset: -108;
+    }
+}
+
+/* ==========================================================================
+   Project plate (generated schematic artifact)
+   ========================================================================== */
+
+.ajo-plate {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(120% 90% at 18% 0%, oklch(0.34 0.08 var(--plate-h, 215) / 0.6), transparent 60%),
+        linear-gradient(168deg, oklch(0.23 0.02 255), oklch(0.15 0.014 255));
+    color: var(--obsidian-ink);
+}
+
+.ajo-plate-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, oklch(1 0 0 / 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, oklch(1 0 0 / 0.055) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 25%, transparent 88%);
+}
+
+.ajo-plate-scan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, color-mix(in oklab, var(--accent-on-dark) 20%, transparent) 48%, transparent 96%);
+    transform: translateY(-100%);
+    transition: transform 1100ms var(--ease-out-land);
+}
+
+.group:hover .ajo-plate-scan {
+    transform: translateY(100%);
+}
+
+.ajo-plate-band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid oklch(1 0 0 / 0.12);
+    border-radius: 4px;
+    background: oklch(0.15 0.014 255 / 0.72);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--obsidian-soft);
+}
+
+.ajo-plate-band[data-emphasis='true'],
+.ajo-plate-bands > .ajo-plate-band:first-child {
+    border-color: color-mix(in oklab, var(--gold-soft) 62%, transparent);
+    color: var(--obsidian-ink);
+}
+
+.ajo-plate-dots {
+    display: inline-flex;
+    gap: 3px;
+}
+
+.ajo-plate-dots i {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+/* ==========================================================================
+   Studio monogram
+   ========================================================================== */
+
+.ajo-monogram {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    flex: none;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+    background:
+        radial-gradient(70% 70% at 30% 20%, color-mix(in oklab, var(--accent) 26%, transparent), transparent 70%),
+        linear-gradient(150deg, var(--paper-card), var(--paper-2));
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+}
+
+.ajo-monogram::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, oklch(0.185 0.012 75 / 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, oklch(0.185 0.012 75 / 0.08) 1px, transparent 1px);
+    background-size: 9px 9px;
+    mask-image: radial-gradient(circle at 30% 25%, black 20%, transparent 78%);
+}
+
+.ajo-monogram span {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   Bezel surfaces (used by inquiry + project detail)
+   ========================================================================== */
+
+.ajo-bezel-shell {
+    position: relative;
+    border-radius: var(--radius-lg);
+    padding: 4px;
+    border: 1px solid var(--rule);
+    background: oklch(1 0 0 / 0.34);
+    box-shadow: var(--shadow-directional-sm);
+    transition:
+        border-color var(--duration-ui) var(--ease-out-land),
+        transform var(--duration-ui) var(--ease-out-land),
+        box-shadow var(--duration-ui) var(--ease-out-land);
+}
+
+.ajo-bezel-shell[data-spotlight='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spotlight-opacity, 0);
+    background: radial-gradient(420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), color-mix(in oklab, var(--accent) 14%, transparent), transparent 62%);
+    transition: opacity var(--duration-ui) var(--ease-out-land);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ajo-bezel-shell-interactive:hover {
+        border-color: var(--ink);
+        box-shadow: var(--shadow-directional-md);
+        transform: translateY(-2px);
+    }
+}
+
+.ajo-bezel-core {
+    position: relative;
+    border-radius: calc(var(--radius-lg) - 4px);
+    background: var(--paper-card);
+    overflow: hidden;
+}
+
+.ajo-spectral-text {
+    color: var(--accent);
+}
+
+.ajo-input {
+    width: 100%;
+    min-height: 2.875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-card);
+    color: var(--ink);
+    padding: 0.7rem 0.95rem;
+    font-size: 0.95rem;
+    transition:
+        border-color var(--duration-micro) var(--ease-out-land),
+        box-shadow var(--duration-micro) var(--ease-out-land);
+}
+
+.ajo-input::placeholder {
+    color: var(--ink-muted);
+}
+
+.ajo-input:hover:not(:disabled) {
+    border-color: var(--ink-soft);
+}
+
+.ajo-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+.ajo-input[aria-invalid='true'],
+.ajo-input.is-error {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px oklch(0.58 0.2 25 / 0.16);
+}
+
+.ajo-input.is-success {
+    border-color: var(--color-success);
+}
+
+.ajo-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Kinetic word cycler
+   ========================================================================== */
+
+.ajo-word-viewport {
+    position: relative;
+    display: inline-block;
+    height: 1.22em;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+
+.ajo-word-track {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+    transition: transform 680ms var(--ease-out-land);
+}
+
+.ajo-word-item {
+    height: 1.22em;
+    line-height: 1.22em;
+    white-space: nowrap;
+    color: var(--accent);
+}
+
+/* ==========================================================================
+   Curtain footer
+   ========================================================================== */
+
+.ajo-curtain-footer {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(70% 60% at 50% 110%, color-mix(in oklab, var(--accent-on-dark) 24%, transparent), transparent 70%),
+        var(--obsidian);
+    color: var(--obsidian-ink);
+}
+
+.ajo-footer-word {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.78;
+    color: oklch(1 0 0 / 0.07);
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Reveal — content is never hidden (transform only)
+   ========================================================================== */
+
+/* Reveal motion lives in motion.css (CSS-driven, IntersectionObserver). */
+
+/* ==========================================================================
+   Sub pages: band, sub tabs, next page, service cards, phase cards
+   ========================================================================== */
+
+.ajo-page-band {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(70% 80% at 88% 0%, color-mix(in oklab, var(--accent-on-dark) 22%, transparent), transparent 62%),
+        radial-gradient(50% 70% at 4% 100%, color-mix(in oklab, var(--gold) 20%, transparent), transparent 64%),
+        var(--obsidian);
+    color: var(--obsidian-ink);
+}
+
+.ajo-page-band h1 {
+    color: var(--obsidian-ink);
+}
+
+.ajo-page-band-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, oklch(1 0 0 / 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, oklch(1 0 0 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 85% 80% at 50% 30%, black 15%, transparent 85%);
+    pointer-events: none;
+}
+
+/* --- sub tabs with a spring-driven thumb (motion lives in sub-tabs.js) --- */
+.ajo-subtabs {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    margin-bottom: 28px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.ajo-subtabs::-webkit-scrollbar {
+    display: none;
+}
+
+.ajo-subtab {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    transition: color 260ms var(--ease-out-land);
+}
+
+.ajo-subtab:hover,
+.ajo-subtab[aria-selected='true'] {
+    color: var(--ink-on-accent);
+}
+
+.ajo-subtab-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    box-shadow: 0 8px 18px -10px oklch(0.185 0.012 75 / 0.7);
+    transform: translate3d(0, 0, 0);
+}
+
+/* --- next page lane strip (Apex Line "nlane" mechanic) --- */
+.ajo-nextpage {
+    position: relative;
+    display: block;
+    padding: 26px 28px 30px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    overflow: hidden;
+    transition:
+        border-color 380ms var(--ease-out-land),
+        box-shadow 380ms var(--ease-out-land),
+        transform 380ms var(--ease-out-land);
+}
+
+.ajo-nextpage:hover {
+    border-color: var(--ink);
+    box-shadow: var(--shadow-directional-md);
+    transform: translateY(-2px);
+}
+
+.ajo-nextpage-label {
+    color: var(--ink-muted);
+}
+
+.ajo-nextpage-title {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+}
+
+.ajo-nextpage-desc {
+    display: block;
+    margin-top: 8px;
+    max-width: 52ch;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+}
+
+.ajo-nextpage-lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    overflow: hidden;
+    background: var(--rule);
+}
+
+.ajo-nextpage-lane i {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 26px, var(--gold) 26px 52px, var(--ink) 52px 78px);
+    transform: translateX(-24%);
+    transition: transform 760ms var(--ease-out-land);
+}
+
+.ajo-nextpage:hover .ajo-nextpage-lane i {
+    transform: translateX(0);
+}
+
+/* --- service cards --- */
+.ajo-service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 26px 28px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    scroll-margin-top: 96px;
+    transition:
+        border-color 380ms var(--ease-out-land),
+        box-shadow 380ms var(--ease-out-land),
+        transform 380ms var(--ease-out-land);
+}
+
+.ajo-service-card:hover {
+    border-color: var(--rule-strong);
+    box-shadow: var(--shadow-directional-md);
+    transform: translateY(-3px);
+}
+
+.ajo-service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spotlight-opacity, 0);
+    background: radial-gradient(420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), color-mix(in oklab, var(--accent) 12%, transparent), transparent 62%);
+    transition: opacity var(--duration-ui) var(--ease-out-land);
+}
+
+.ajo-service-card > * {
+    position: relative;
+}
+
+.ajo-service-count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+/* --- phase cards --- */
+.ajo-phase-card {
+    position: relative;
+    display: flex;
+    gap: 22px;
+    padding: 28px 28px 30px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    scroll-margin-top: 96px;
+    transition: border-color 380ms var(--ease-out-land), box-shadow 380ms var(--ease-out-land);
+}
+
+.ajo-phase-card:hover {
+    border-color: var(--rule-strong);
+    box-shadow: var(--shadow-directional-md);
+}
+
+.ajo-phase-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+    width: 44px;
+}
+
+.ajo-phase-dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--ink-on-accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    flex: none;
+}
+
+.ajo-phase-line {
+    position: relative;
+    flex: 1;
+    width: 1px;
+    margin-top: 8px;
+    background: var(--rule);
+    overflow: hidden;
+}
+
+.ajo-phase-line i {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--accent), var(--gold));
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 900ms var(--ease-out-land);
+}
+
+[data-stagger].is-in .ajo-phase-card .ajo-phase-line i {
+    transform: scaleY(1);
+}
+
+.ajo-phase-time {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.ajo-handover-tile {
+    padding: 22px 22px 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+}
+
+@media (max-width: 639px) {
+    .ajo-phase-card {
+        flex-direction: column;
+        gap: 14px;
+        padding: 22px 20px 24px;
+    }
+
+    .ajo-phase-rail {
+        flex-direction: row;
+        width: auto;
+        gap: 12px;
+    }
+
+    .ajo-phase-line {
+        width: auto;
+        height: 1px;
+        margin: 0;
+    }
+
+    .ajo-phase-line i {
+        background: linear-gradient(to right, var(--accent), var(--gold));
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+
+    [data-stagger].is-in .ajo-phase-card .ajo-phase-line i {
+        transform: scaleX(1);
+    }
+
+    .ajo-nextpage {
+        padding: 20px 18px 24px;
+    }
+}
+
+
+/* Header + footer of the hero panel are tidy; the segmented meter is cut off on purpose. */
+.ajo-map-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--obsidian-rule);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--obsidian-muted);
+}
+
+.ajo-map-tagline {
+    margin-top: 4px;
+    max-width: 34ch;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--obsidian-soft);
+}
+
+.ajo-map-belt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 9px 16px;
+    border-top: 1px solid var(--obsidian-rule);
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--obsidian-muted);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.ajo-map-belt span {
+    animation: ajo-belt-drift 22s linear infinite;
+}
+
+.ajo-map-belt i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-on-dark);
+    opacity: 0.6;
+    flex: none;
+}
+
+.ajo-map-belt span:nth-of-type(2n) {
+    animation-delay: -4s;
+}
+
+@keyframes ajo-belt-drift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ajo-map-belt span {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   Hero title word rise
+   ========================================================================== */
+
+.ajo-hero-fade {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.ajo-intro-ready .ajo-hero-fade {
+    animation: ajo-fade-up 720ms var(--ease-arrive) both;
+    animation-delay: var(--d, 120ms);
+}
+
+.ajo-hero-words {
+    display: block;
+}
+
+.ajo-word-rise {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.55em);
+}
+
+.ajo-intro-ready .ajo-word-rise {
+    animation: ajo-word-up 880ms var(--ease-arrive) both;
+    animation-delay: calc(var(--w, 0) * 60ms + 80ms);
+}
+
+@keyframes ajo-word-up {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ajo-fade-up {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ajo-hero-fade,
+    .ajo-word-rise {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   Flow plate: a working system diagram (no fake screenshots)
+   ========================================================================== */
+
+.ajo-flow {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--rule);
+    background:
+        radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 55%),
+        var(--paper-card);
+    overflow: hidden;
+}
+
+.ajo-flow-compact {
+    gap: 10px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+}
+
+.ajo-flow-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.ajo-flow-count {
+    color: var(--accent);
+}
+
+.ajo-flow-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--flow-cols, 4), minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ajo-flow-node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 10px 10px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    transition: border-color 320ms var(--ease-out-land), transform 320ms var(--ease-out-land);
+}
+
+.ajo-flow-node::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -9px;
+    width: 9px;
+    height: 1px;
+    background: var(--rule-strong);
+}
+
+.ajo-flow-node:last-child::after {
+    display: none;
+}
+
+.ajo-flow-index {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--ink-muted);
+}
+
+.ajo-flow-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.ajo-flow-compact .ajo-flow-node {
+    padding: 8px 8px 9px;
+}
+
+.ajo-flow-compact .ajo-flow-label {
+    font-size: 0.7rem;
+}
+
+/* A single pulse travels node to node while the panel is on screen. */
+.ajo-flow-pulse {
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transform: translateX(0);
+}
+
+[data-open='true'] .ajo-flow .ajo-flow-pulse,
+.ajo-service-card:hover .ajo-flow-pulse {
+    animation: ajo-flow-travel 4.8s var(--ease-in-out-dwell) infinite;
+    animation-delay: calc(var(--n) * 0.12s);
+}
+
+.ajo-flow-node:nth-child(1) .ajo-flow-pulse { animation-delay: 0s; }
+.ajo-flow-node:nth-child(2) .ajo-flow-pulse { animation-delay: 0.5s; }
+.ajo-flow-node:nth-child(3) .ajo-flow-pulse { animation-delay: 1s; }
+.ajo-flow-node:nth-child(4) .ajo-flow-pulse { animation-delay: 1.5s; }
+
+@keyframes ajo-flow-travel {
+    0% { opacity: 0; transform: translateX(0) scaleX(0.4); }
+    12% { opacity: 1; transform: translateX(0) scaleX(1); }
+    30% { opacity: 1; transform: translateX(56px) scaleX(1); }
+    42% { opacity: 0; transform: translateX(72px) scaleX(0.4); }
+    100% { opacity: 0; }
+}
+
+.ajo-flow-caption {
+    max-width: 46ch;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+@media (max-width: 639px) {
+    .ajo-flow-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ajo-flow-node::after {
+        display: none;
+    }
+}
+
+/* System map extras (row entrance lives in motion.css). */
+.ajo-map-note {
+    margin-top: 12px;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--obsidian-soft);
+}
+
+
+
+
+.ajo-map-runner {
+    position: relative;
+    display: inline-flex;
+    width: 34px;
+    height: 8px;
+    border-radius: 999px;
+    background: oklch(1 0 0 / 0.1);
+    overflow: hidden;
+}
+
+.ajo-map-runner i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 12px;
+    border-radius: 999px;
+    background: var(--accent-on-dark);
+    animation: ajo-map-run 3.4s var(--ease-in-out-dwell) infinite;
+}
+
+@keyframes ajo-map-run {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ajo-flow-pulse,
+    .ajo-map-runner i {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   Reduced motion parity
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .ajo-preloader {
+        display: none !important;
+    }
+
+
+    .ajo-ticker-track,
+    .ajo-blueprint-path {
+        animation: none !important;
+    }
+
+    .ajo-bezel-shell,
+    .ajo-island-cta,
+    .ajo-btn-secondary,
+    .ajo-pill-filter,
+    .ajo-dwell-panel,
+    .ajo-word-track,
+    .ajo-dual-arrow-lead,
+    .ajo-dual-arrow-trail,
+    .ajo-cap-panel,
+    .ajo-map-layer {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+

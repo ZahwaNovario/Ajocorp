@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Projects\Schemas;
 
+use App\Domain\Enums\ProjectStatus;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -35,12 +36,20 @@ class ProjectForm
                     ->maxLength(255),
                 Select::make('status')
                     ->required()
-                    ->default('completed')
-                    ->options([
-                        'completed' => 'Completed',
-                        'in_progress' => 'In Progress',
-                        'coming_soon' => 'Coming Soon',
-                    ]),
+                    ->default(ProjectStatus::Completed->value)
+                    ->options(ProjectStatus::options()),
+                Select::make('services')
+                    ->label('Related Services')
+                    ->relationship('services', 'title')
+                    ->multiple()
+                    ->preload()
+                    ->searchable(),
+                Select::make('teamMembers')
+                    ->label('Project Contributors')
+                    ->relationship('teamMembers', 'name')
+                    ->multiple()
+                    ->preload()
+                    ->searchable(),
                 Textarea::make('summary')
                     ->required()
                     ->rows(3)
@@ -75,6 +84,8 @@ class ProjectForm
                 TextInput::make('sort_order')
                     ->required()
                     ->numeric()
+                    ->minValue(0)
+                    ->maxValue(9999)
                     ->default(0),
             ]);
     }

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Services\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
@@ -24,6 +25,8 @@ class ServicesTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('deliverables')
                     ->badge()
+                    ->limitList(2)
+                    ->expandableLimitedList()
                     ->separator(', '),
                 TextColumn::make('sort_order')
                     ->numeric()
@@ -42,6 +45,7 @@ class ServicesTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

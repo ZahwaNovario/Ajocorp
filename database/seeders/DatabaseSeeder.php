@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SiteSettingSeeder::class,
             ServiceSeeder::class,
+            AdminUserSeeder::class,
+            DemoContentSeeder::class,
         ]);
     }
 }

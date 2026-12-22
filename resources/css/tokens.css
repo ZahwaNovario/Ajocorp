@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Ajocorp Pass #3 tokens — "Engineering Paper"
+   Light paper canvas, ink type, one vermilion signal, one obsidian band.
+   Old token names are kept as aliases so untouched views keep working.
+   ========================================================================== */
+
+:root {
+    /* Paper canvas */
+    --paper: oklch(0.962 0.012 86);
+    --paper-2: oklch(0.932 0.014 86);
+    --paper-3: oklch(0.9 0.015 86);
+    --paper-card: oklch(0.985 0.008 86);
+    --ink: oklch(0.185 0.012 75);
+    --ink-soft: oklch(0.4 0.012 78);
+    --ink-muted: oklch(0.55 0.012 80);
+    --ink-on-accent: oklch(0.985 0.006 86);
+    --rule: oklch(0.185 0.012 75 / 0.14);
+    --rule-strong: oklch(0.185 0.012 75 / 0.28);
+
+    /* Signal — same teal + brass family as the admin dashboard (#1f7f93, #0e5565, #9a7a40) */
+    --accent: oklch(0.552 0.089 215.4);
+    --accent-deep: oklch(0.416 0.07 217.5);
+    --accent-bright: oklch(0.626 0.087 216.5);
+    --accent-on-dark: oklch(0.775 0.073 210.4);
+    --accent-wash: oklch(0.552 0.089 215.4 / 0.1);
+    --gold: oklch(0.598 0.086 81);
+    --gold-soft: oklch(0.823 0.066 87);
+
+    /* Obsidian band (process + footer) */
+    --obsidian: oklch(0.165 0.014 255);
+    --obsidian-2: oklch(0.21 0.018 255);
+    --obsidian-ink: oklch(0.96 0.008 250);
+    --obsidian-soft: oklch(0.78 0.016 250);
+    --obsidian-muted: oklch(0.62 0.018 250);
+    --obsidian-rule: oklch(1 0 0 / 0.12);
+
+    /* Compatibility aliases (Pass #1/#2 variable names) */
+    --color-canvas-void: var(--paper);
+    --color-canvas-base: var(--paper-2);
+    --color-canvas-raised: var(--paper-card);
+    --color-canvas-elevated: var(--paper-3);
+    --color-canvas-glass: oklch(0.962 0.012 86 / 0.82);
+    --color-ink-primary: var(--ink);
+    --color-ink-secondary: var(--ink-soft);
+    --color-ink-muted: var(--ink-muted);
+    --color-ink-on-accent: var(--ink-on-accent);
+    --color-border-subtle: var(--rule);
+    --color-border-strong: var(--rule-strong);
+    --color-border-spectral: oklch(0.552 0.089 215.4 / 0.45);
+    --color-accent-cyan: var(--accent);
+    --color-accent-emerald: var(--accent);
+    --color-accent-lime: var(--accent-deep);
+    --color-danger: oklch(0.58 0.2 25);
+    --color-warning: oklch(0.68 0.16 70);
+    --color-success: oklch(0.55 0.14 150);
+    --gradient-spectral: linear-gradient(90deg, var(--accent), var(--accent-deep));
+
+    /* Typography roles */
+    --font-display: 'Syne', sans-serif;
+    --font-sans: 'Instrument Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --text-display-xl: clamp(2.4rem, 5.4vw, 5.4rem);
+    --text-display-lg: clamp(1.85rem, 3.4vw, 3.4rem);
+    --text-heading-md: clamp(1.35rem, 2.1vw, 1.95rem);
+    --text-body-lg: clamp(1.02rem, 1.25vw, 1.18rem);
+    --text-body: 1rem;
+    --text-meta: 0.78rem;
+
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+    --space-section: clamp(4.5rem, 8.5vw, 8.25rem);
+    --container-max: 84rem;
+    --gutter: clamp(1rem, 4vw, 3rem);
+
+    /* Radius — deliberately varied per role */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 9999px;
+
+    /* Elevation */
+    --edge-specular: inset 0 1px 0 oklch(1 0 0 / 0.55);
+    --edge-specular-strong: inset 0 1px 0 oklch(1 0 0 / 0.7);
+    --shadow-directional-sm: 0 1px 2px oklch(0.2 0.02 80 / 0.08), 0 6px 18px -10px oklch(0.2 0.02 80 / 0.2);
+    --shadow-directional-md: 0 2px 4px oklch(0.2 0.02 80 / 0.06), 0 18px 40px -22px oklch(0.2 0.02 80 / 0.3);
+    --shadow-spectral-glow: 0 0 0 1px var(--accent), 0 18px 40px -16px oklch(0.552 0.089 215.4 / 0.35);
+
+    /* Motion */
+    --ease-in-smooth: cubic-bezier(0.32, 0, 0.67, 0);
+    --ease-out-land: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-dwell: cubic-bezier(0.65, 0, 0.35, 1);
+    /* Departure: slow to notice, then accelerates away (accordion close, sheet close). */
+    --ease-exit: cubic-bezier(0.45, 0, 0.85, 0.4);
+    /* Arrival: gentle take-off, long soft landing (reveals, word rise, panels). */
+    --ease-arrive: cubic-bezier(0.3, 0, 0.12, 1);
+    --ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+    --duration-micro: 180ms;
+    --duration-ui: 320ms;
+    --duration-exit: 240ms;
+    --duration-reveal: 720ms;
+    --duration-curtain: 960ms;
+}

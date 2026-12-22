@@ -1,62 +1,58 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? ($settings['brand_name'] ?? 'Ajocorp') }}</title>
+    <meta name="theme-color" content="#f2efe8">
+    @php($brandName = ($settings['brand_name'] ?? 'AjoClub') === 'Ajocorp' ? 'AjoClub' : ($settings['brand_name'] ?? 'AjoClub'))
+    <title>{{ $title ?? ($brandName.' · Web studio') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{ \Illuminate\Support\Facades\Vite::fonts() }}
 </head>
-<body class="min-h-screen bg-[#070c16] text-slate-100 antialiased selection:bg-[#00b4f0]/25 selection:text-white">
-    @php($brandName = $settings['brand_name'] ?? 'Ajocorp')
-    @php($contactEmail = $settings['contact_email'] ?? 'hello@ajocorp.id')
-    @php($contactLocation = $settings['contact_location'] ?? 'Surabaya, Indonesia')
+<body class="min-h-svh bg-[var(--paper)] text-[var(--ink)] antialiased">
+    @if (request()->routeIs('home'))
+        @php($tileTones = [1 => 'ink', 4 => 'accent', 9 => 'accent', 12 => 'ink', 17 => 'ink', 20 => 'accent', 22 => 'ink'])
+        <div class="ajo-preloader" data-ajo-preloader aria-hidden="true">
+            @for ($t = 0; $t < 24; $t++)
+                <span class="ajo-preloader-tile" data-preloader-tile @if (isset($tileTones[$t])) data-tone="{{ $tileTones[$t] }}" @endif></span>
+            @endfor
 
-    <header class="border-b border-white/10 bg-[#070c16]/95">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-            <a href="{{ route('home') }}" class="group inline-flex items-center gap-3 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">
-                <span class="flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] font-mono text-xs font-semibold tracking-tight text-slate-100">
-                    &lt;/&gt;
+            <div class="ajo-preloader-core" data-preloader-core>
+                <span class="font-mono text-[11px] tracking-[0.22em] text-[var(--ink-muted)] uppercase">{{ $brandName }}</span>
+                <img src="{{ asset('brand/ajoclub-logo.png') }}" alt="" class="ajo-preloader-logo" width="1000" height="204">
+                <span class="flex items-baseline gap-2 font-mono text-[11px] tracking-[0.18em] text-[var(--ink-muted)]">
+                    Records <span class="text-[var(--accent)]">→</span> Rules <span class="text-[var(--accent)]">→</span> Screens
+                    <span class="text-[var(--accent)]" data-preloader-counter>00</span>
                 </span>
-                <span class="bg-gradient-to-r from-[#00b4f0] via-[#63d471] to-[#d4e134] bg-clip-text text-lg font-semibold tracking-tight text-transparent">
-                    {{ $brandName }}
-                </span>
-            </a>
-
-            <nav aria-label="Primary" class="flex items-center gap-6 text-sm text-slate-300">
-                <a href="{{ route('home') }}#services" class="transition hover:text-white focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Services</a>
-                <a href="{{ route('projects.index') }}" class="transition hover:text-white focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Projects</a>
-                <a href="{{ route('home') }}#about" class="transition hover:text-white focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Team</a>
-                <a href="{{ route('inquiries.create') }}" class="rounded-md border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-medium text-white transition hover:border-[#00b4f0]/60 hover:bg-[#00b4f0]/10 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">
-                    Start Inquiry
-                </a>
-            </nav>
+            </div>
         </div>
-    </header>
+    @endif
 
-    <main>
-        @if (session('status'))
-            <div class="mx-auto max-w-6xl px-6 pt-6">
-                <div role="status" class="rounded-lg border border-[#63d471]/40 bg-[#63d471]/10 px-4 py-3 text-sm text-emerald-200">
-                    {{ session('status') }}
+    {{-- Page transition curtain (Apex Line mechanic, re-tuned to paper/obsidian and teal). --}}
+    <div class="ajo-route-curtain" data-route-curtain aria-hidden="true"><i></i><i></i></div>
+    <div class="ajo-route-progress" data-route-progress aria-hidden="true"><i></i></div>
+    <div class="ajo-scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+    <div class="ajo-grain" aria-hidden="true"></div>
+
+    <div class="ajo-page-layer flex min-h-svh flex-col">
+        @include('layouts.partials.nav', ['settings' => $settings])
+        <div class="ajo-nav-spacer" aria-hidden="true"></div>
+
+        <main id="main-content" class="flex-1" data-page-main>
+            @if (session('status'))
+                <div class="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] pt-24">
+                    <div role="status" class="flex items-center gap-3 rounded-[var(--radius-md)] border border-[oklch(0.55_0.14_150_/_0.4)] bg-[oklch(0.55_0.14_150_/_0.08)] px-4 py-3 text-sm text-[var(--ink)]">
+                        <x-ajocorp.icon name="check" class="h-4 w-4 shrink-0 text-[var(--color-success)]" />
+                        <span>{{ session('status') }}</span>
+                    </div>
                 </div>
-            </div>
-        @endif
+            @endif
 
-        @yield('content')
-    </main>
+            @yield('content')
+        </main>
 
-    <footer class="mt-20 border-t border-white/10 bg-[#050911]">
-        <div class="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 py-10 text-sm text-slate-400 sm:flex-row sm:items-center">
-            <div>
-                <p class="font-medium text-slate-200">{{ $brandName }}</p>
-                <p class="mt-1">{{ $contactLocation }}</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-6">
-                <a href="mailto:{{ $contactEmail }}" class="transition hover:text-slate-200 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">{{ $contactEmail }}</a>
-                <a href="{{ route('projects.index') }}" class="transition hover:text-slate-200 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Projects</a>
-                <a href="{{ route('inquiries.create') }}" class="transition hover:text-slate-200 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">Inquiries</a>
-            </div>
-        </div>
-    </footer>
+        <x-ajocorp.curtain-footer :settings="$settings" />
+    </div>
 </body>
 </html>

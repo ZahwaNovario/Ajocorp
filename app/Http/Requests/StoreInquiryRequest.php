@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Domain\Contracts\TurnstileGateway;
 use App\Rules\Turnstile;
-use App\Services\TurnstileVerifier;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -50,7 +50,7 @@ class StoreInquiryRequest extends FormRequest
             'project_brief' => ['required', 'string', 'min:15', 'max:3000'],
             'budget_range' => ['nullable', 'string', 'max:100'],
             'turnstile_token' => [
-                Rule::requiredIf(fn (): bool => app(TurnstileVerifier::class)->enabled()),
+                Rule::requiredIf(fn (): bool => app(TurnstileGateway::class)->enabled()),
                 'nullable',
                 'string',
                 'max:2048',

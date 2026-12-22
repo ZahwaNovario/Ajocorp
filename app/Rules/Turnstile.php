@@ -2,7 +2,7 @@
 
 namespace App\Rules;
 
-use App\Services\TurnstileVerifier;
+use App\Domain\Contracts\TurnstileGateway;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;
@@ -14,7 +14,7 @@ class Turnstile implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $verifier = app(TurnstileVerifier::class);
+        $verifier = app(TurnstileGateway::class);
 
         if (! $verifier->enabled() || blank($value)) {
             return;

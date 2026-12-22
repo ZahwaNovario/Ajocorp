@@ -2,11 +2,24 @@
 
 namespace App\Services;
 
+use App\Domain\Contracts\TurnstileGateway;
+use App\Domain\ValueObjects\SafeUrl;
 use Illuminate\Support\Facades\Http;
 use Throwable;
 
-class TurnstileVerifier
+class TurnstileVerifier implements TurnstileGateway
 {
+    /** @var (callable(string): list<string>)|null */
+    private $hostResolver;
+
+    /**
+     * @param  (callable(string): list<string>)|null  $hostResolver
+     */
+    public function __construct(?callable $hostResolver = null)
+    {
+        $this->hostResolver = $hostResolver;
+    }
+
     public function enabled(): bool
     {
         return filled(config('services.turnstile.site_key'))
@@ -15,7 +28,9 @@ class TurnstileVerifier
 
     public function siteKey(): ?string
     {
-        return config('services.turnstile.site_key');
+        $key = config('services.turnstile.site_key');
+
+        return is_string($key) && $key !== '' ? $key : null;
     }
 
     public function verify(?string $token, ?string $ip = null): bool
@@ -28,10 +43,20 @@ class TurnstileVerifier
             return false;
         }
 
+        $verifyUrl = config('services.turnstile.verify_url');
+
+        if (! is_string($verifyUrl) || trim($verifyUrl) === '') {
+            return false;
+        }
+
         try {
+            $safeUrl = SafeUrl::fromString($verifyUrl)
+                ->assertSafeExternalEndpoint($this->hostResolver);
+
             $response = Http::asForm()
+                ->connectTimeout(3)
                 ->timeout(5)
-                ->post(config('services.turnstile.verify_url'), array_filter([
+                ->post($safeUrl->value, array_filter([
                     'secret' => config('services.turnstile.secret_key'),
                     'response' => $token,
                     'remoteip' => $ip,

@@ -1,0 +1,367 @@
+/**
+ * Motion system for the public site, one job per block:
+ *
+ *  - Tokens: durations/easings live in tokens.css. Rules:
+ *      arrive (ease-arrive): slow take-off, long soft landing
+ *      exit   (ease-exit):   slow to notice, accelerates away, ~75% of enter
+ *      spring (ease-spring): slight overshoot for sliders/thumbs
+ *  - Prefix: .ajo-m-* for motion primitives so they never collide with layout utilities.
+ */
+
+/* ==========================================================================
+   1. Reading progress (route-progress slot, state A)
+   ========================================================================== */
+
+.ajo-scroll-progress {
+    display: none;
+}
+
+.ajo-has-scroll-progress .ajo-scroll-progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 58;
+    height: 2px;
+    pointer-events: none;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ajo-has-scroll-progress .ajo-scroll-progress {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   2. Scroll reveals: [data-reveal] rises 26px and lands. Opacity stays 1 so
+   full-page captures and SEO never see a blank band.
+   ========================================================================== */
+
+[data-reveal] {
+    opacity: 1;
+    transform: translateY(26px);
+    transition:
+        transform 820ms var(--ease-arrive),
+        opacity 520ms var(--ease-out-land);
+    will-change: transform;
+}
+
+[data-reveal].is-in {
+    transform: none;
+    will-change: auto;
+}
+
+[data-reveal].is-out {
+    transform: translateY(-14px);
+    transition: transform 420ms var(--ease-exit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   3. Stagger groups: children arrive one by one, 60-90ms apart.
+   ========================================================================== */
+
+[data-stagger] > * {
+    opacity: 1;
+    transform: translateY(18px);
+    transition: transform 760ms var(--ease-arrive);
+    transition-delay: calc(var(--i, 0) * 90ms + 80ms);
+    will-change: transform;
+}
+
+[data-stagger].is-in > * {
+    transform: none;
+    will-change: auto;
+}
+
+[data-stagger].is-out > * {
+    transform: translateY(-10px);
+    transition: transform 260ms var(--ease-exit);
+    transition-delay: calc(var(--i, 0) * 14ms);
+}
+
+[data-stagger] > *:nth-child(n + 9) {
+    transition-delay: 800ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-stagger] > * {
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   4. Surfaces: pointer-driven spotlight (soft light, no fake glow)
+   ========================================================================== */
+
+[data-spotlight='true'] {
+    position: relative;
+}
+
+[data-spotlight='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spotlight-opacity, 0);
+    background: radial-gradient(360px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), color-mix(in oklab, var(--accent) 10%, transparent), transparent 64%);
+    transition: opacity 260ms var(--ease-out-land);
+}
+
+[data-spotlight='true'] > * {
+    position: relative;
+}
+
+/* Specular edge: hairline at the top edge reads as a light source above. */
+.ajo-sheen {
+    position: relative;
+}
+
+.ajo-sheen::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.7), transparent);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Material: a light sweep crosses the plate on hover (paper catching light). */
+.ajo-plate-light {
+    position: absolute;
+    inset: -40% -60%;
+    background: linear-gradient(105deg, transparent 42%, oklch(1 0 0 / 0.14) 50%, transparent 58%);
+    transform: translateX(-70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 1100ms var(--ease-arrive), opacity 300ms var(--ease-out-land);
+}
+
+.group:hover .ajo-plate-light {
+    transform: translateX(70%);
+    opacity: 1;
+}
+
+/* Edge light on the obsidian band: hairline top border brightens at the centre. */
+.ajo-dark-band,
+.ajo-page-band {
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08);
+}
+
+/* ==========================================================================
+   5. Micro-interactions: press, arrow, pill filters
+   ========================================================================== */
+
+.ajo-island-cta:active,
+.ajo-btn-secondary:active,
+.ajo-nav-cta:active {
+    transform: scale(0.97);
+    transition-duration: 90ms;
+}
+
+.ajo-pill-filter {
+    transition:
+        color 180ms var(--ease-out-land),
+        border-color 180ms var(--ease-out-land),
+        background-color 180ms var(--ease-out-land),
+        transform 220ms var(--ease-spring);
+}
+
+.ajo-pill-filter:active {
+    transform: scale(0.96);
+}
+
+/* ==========================================================================
+   6. Accordion panel open/close: grid rows animate, close is 75% faster and
+   uses the exit curve. JS toggles [data-open].
+   ========================================================================== */
+
+.ajo-cap-panel {
+    display: block;
+    overflow: visible;
+}
+
+.ajo-cap-panel-grid {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+        grid-template-rows 240ms var(--ease-exit),
+        opacity 180ms var(--ease-exit);
+}
+
+/* Collapsed state only applies after JS boots, so a no-JS page keeps every panel readable. */
+.ajo-cap-live .ajo-cap-panel-grid {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+.ajo-cap-panel-grid > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.ajo-cap-live .ajo-cap-row[data-open='true'] .ajo-cap-panel-grid {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+        grid-template-rows 560ms var(--ease-arrive),
+        opacity 320ms var(--ease-arrive);
+}
+
+/* Inner content gets a short two-step stagger when the row opens. */
+.ajo-cap-live .ajo-cap-row[data-open='true'] .ajo-cap-panel-grid .ajo-flow-node {
+    animation: ajo-flow-node-in 560ms var(--ease-arrive) both;
+    animation-delay: calc(var(--n, 0) * 60ms + 180ms);
+}
+
+@keyframes ajo-flow-node-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ajo-cap-panel-grid,
+    .ajo-cap-live .ajo-cap-panel-grid,
+    .ajo-cap-live .ajo-cap-row[data-open='true'] .ajo-cap-panel-grid {
+        transition: none !important;
+    }
+
+    .ajo-cap-live .ajo-cap-row[data-open='true'] .ajo-cap-panel-grid .ajo-flow-node {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   7. System map layers: rows enter with stagger; tabs get a thumb
+   ========================================================================== */
+
+.ajo-map-tabs {
+    position: relative;
+    isolation: isolate;
+}
+
+.ajo-map-layer[data-active='true'] {
+    display: block;
+}
+
+.ajo-map-layer[data-active='true'] .ajo-map-row {
+    animation: ajo-map-row-in 520ms var(--ease-arrive) both;
+    animation-delay: calc(var(--r, 0) * 70ms + 70ms);
+}
+
+.ajo-map-layer[data-active='true'] .ajo-map-note {
+    animation: ajo-fade-up 600ms var(--ease-arrive) both;
+    animation-delay: 300ms;
+}
+
+@keyframes ajo-map-row-in {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ajo-map-layer[data-active='true'] .ajo-map-row,
+    .ajo-map-layer[data-active='true'] .ajo-map-note {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   8. Tilt + lift on project cards (max 2deg, pointer only)
+   ========================================================================== */
+
+.ajo-tilt {
+    transform: perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+}
+
+/* Service cards combine lift + tilt so hover translate and pointer tilt don't fight. */
+.ajo-service-card.ajo-tilt {
+    transform: translateY(0) perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+}
+
+.ajo-service-card.ajo-tilt:hover {
+    transform: translateY(-3px) perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .ajo-tilt,
+    .ajo-service-card.ajo-tilt,
+    .ajo-service-card.ajo-tilt:hover {
+        transform: none !important;
+    }
+}
+
+/* ==========================================================================
+   9. Footer kicker: the wordmark rises on entry
+   ========================================================================== */
+
+.ajo-footer-word {
+    transform: translateY(12%);
+    transition: transform 1200ms var(--ease-arrive);
+}
+
+.ajo-footer.is-in .ajo-footer-word {
+    transform: none;
+}
+
+/* ==========================================================================
+   10. Motion parity: static, instant, no hover translation for reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .ajo-preloader {
+        display: none !important;
+    }
+
+    .ajo-hero-fade,
+    .ajo-word-rise {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .ajo-flow-pulse,
+    .ajo-map-runner i,
+    .ajo-map-belt span,
+    .ajo-blueprint-path {
+        animation: none !important;
+    }
+}

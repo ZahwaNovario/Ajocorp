@@ -2,9 +2,7 @@
 
 namespace App\Filament\Resources\TeamMembers;
 
-use App\Filament\Resources\TeamMembers\Pages\CreateTeamMember;
-use App\Filament\Resources\TeamMembers\Pages\EditTeamMember;
-use App\Filament\Resources\TeamMembers\Pages\ListTeamMembers;
+use App\Filament\Resources\TeamMembers\Pages\ManageTeamMembers;
 use App\Filament\Resources\TeamMembers\Schemas\TeamMemberForm;
 use App\Filament\Resources\TeamMembers\Tables\TeamMembersTable;
 use App\Models\TeamMember;
@@ -40,9 +38,8 @@ class TeamMemberResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => ListTeamMembers::route('/'),
-            'create' => CreateTeamMember::route('/create'),
-            'edit' => EditTeamMember::route('/{record}/edit'),
+            'index' => ManageTeamMembers::route('/'),
         ];
     }
 }
+

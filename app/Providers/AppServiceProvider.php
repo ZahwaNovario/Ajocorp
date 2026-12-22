@@ -2,6 +2,20 @@
 
 namespace App\Providers;
 
+use App\Application\Contracts\InquiryRepository;
+use App\Application\Contracts\ProjectRepository;
+use App\Application\Contracts\ServiceRepository;
+use App\Application\Contracts\TeamMemberRepository;
+use App\Domain\Contracts\SiteSettingReader;
+use App\Domain\Contracts\TurnstileGateway;
+use App\Infrastructure\Persistence\CachingServiceRepository;
+use App\Infrastructure\Persistence\CachingSiteSettingRepository;
+use App\Infrastructure\Persistence\CachingTeamMemberRepository;
+use App\Infrastructure\Persistence\EloquentInquiryRepository;
+use App\Infrastructure\Persistence\EloquentProjectRepository;
+use App\Models\Inquiry;
+use App\Observers\InquiryObserver;
+use App\Services\TurnstileVerifier;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Middleware\TrustProxies;
@@ -15,6 +29,18 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
+     * @var array<class-string, class-string>
+     */
+    public array $bindings = [
+        SiteSettingReader::class => CachingSiteSettingRepository::class,
+        ServiceRepository::class => CachingServiceRepository::class,
+        ProjectRepository::class => EloquentProjectRepository::class,
+        TeamMemberRepository::class => CachingTeamMemberRepository::class,
+        InquiryRepository::class => EloquentInquiryRepository::class,
+        TurnstileGateway::class => TurnstileVerifier::class,
+    ];
+
+    /**
      * Register any application services.
      */
     public function register(): void
@@ -27,6 +53,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Inquiry::observe(InquiryObserver::class);
+
         RateLimiter::for('inquiries', function (Request $request) {
             return Limit::perMinute(5)->by($request->ip());
         });

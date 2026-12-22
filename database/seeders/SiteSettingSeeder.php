@@ -13,57 +13,57 @@ class SiteSettingSeeder extends Seeder
             [
                 'key' => 'brand_name',
                 'group' => 'identity',
-                'value' => 'Ajocorp',
+                'value' => 'AjoClub',
             ],
             [
                 'key' => 'hero_eyebrow',
                 'group' => 'hero',
-                'value' => 'WEB DEVELOPMENT STUDIO / HOMEBASE',
+                'value' => 'Web studio · Surabaya',
             ],
             [
                 'key' => 'hero_headline',
                 'group' => 'hero',
-                'value' => 'Focused web applications engineered from schema to deployment.',
+                'value' => 'Your workflow, built into a system you own.',
             ],
             [
                 'key' => 'hero_subheadline',
                 'group' => 'hero',
-                'value' => 'Ajocorp is a small web development team building structured backends, clear interfaces, and maintainable digital products without agency overhead.',
+                'value' => 'We design and build internal tools, company sites, and member platforms. You work with the people building it.',
             ],
             [
                 'key' => 'about_summary',
                 'group' => 'about',
-                'value' => 'We work directly with founders, communities, and organizations to turn rough specifications into reliable web software. Every build prioritizes clean data architecture, readable code, and practical deployment.',
+                'value' => 'A small web studio in Surabaya. We build internal tools, company sites, and member platforms, and clean up legacy systems.',
             ],
             [
                 'key' => 'workflow_step_1_title',
                 'group' => 'workflow',
-                'value' => '01 / Scope & Architecture',
+                'value' => 'Scope',
             ],
             [
                 'key' => 'workflow_step_1_desc',
                 'group' => 'workflow',
-                'value' => 'Define core user flows, data models, and technical constraints before writing production code.',
+                'value' => 'We map how your team works today, decide what the system must do, and agree the phases in writing.',
             ],
             [
                 'key' => 'workflow_step_2_title',
                 'group' => 'workflow',
-                'value' => '02 / Iterative Build',
+                'value' => 'Build',
             ],
             [
                 'key' => 'workflow_step_2_desc',
                 'group' => 'workflow',
-                'value' => 'Develop backend logic, database migrations, and responsive interfaces in verifiable milestones.',
+                'value' => 'We build in short rounds and show working screens every week or two, so changes stay cheap.',
             ],
             [
                 'key' => 'workflow_step_3_title',
                 'group' => 'workflow',
-                'value' => '03 / Verification & Handover',
+                'value' => 'Handover',
             ],
             [
                 'key' => 'workflow_step_3_desc',
                 'group' => 'workflow',
-                'value' => 'Test critical paths, deploy to production infrastructure, and deliver clean repository documentation.',
+                'value' => 'We test with your team, write the runbook, and hand over the system with full access.',
             ],
             [
                 'key' => 'contact_email',

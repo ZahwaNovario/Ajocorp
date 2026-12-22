@@ -124,10 +124,12 @@ class InquirySecurityTest extends TestCase
         config([
             'services.turnstile.site_key' => 'test-site-key',
             'services.turnstile.secret_key' => 'test-secret-key',
+            // Public IP literal: SafeUrl DNS is deterministic without network access.
+            'services.turnstile.verify_url' => 'https://1.1.1.1/turnstile/v0/siteverify',
         ]);
 
         Http::fake([
-            'challenges.cloudflare.com/*' => Http::response(['success' => true]),
+            '1.1.1.1/*' => Http::response(['success' => true]),
         ]);
 
         $this->get(route('inquiries.create'))
@@ -146,7 +148,7 @@ class InquirySecurityTest extends TestCase
 
         $this->assertDatabaseCount('inquiries', 1);
 
-        Http::assertSent(fn ($request): bool => str_contains($request->url(), 'challenges.cloudflare.com')
+        Http::assertSent(fn ($request): bool => str_contains($request->url(), '1.1.1.1')
             && $request['secret'] === 'test-secret-key'
             && $request['response'] === 'valid-token');
     }
@@ -156,10 +158,11 @@ class InquirySecurityTest extends TestCase
         config([
             'services.turnstile.site_key' => 'test-site-key',
             'services.turnstile.secret_key' => 'test-secret-key',
+            'services.turnstile.verify_url' => 'https://1.1.1.1/turnstile/v0/siteverify',
         ]);
 
         Http::fake([
-            'challenges.cloudflare.com/*' => Http::response(['success' => false]),
+            '1.1.1.1/*' => Http::response(['success' => false]),
         ]);
 
         $this->post(route('inquiries.store'), $this->validPayload([

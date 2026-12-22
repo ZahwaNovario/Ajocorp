@@ -2,41 +2,38 @@
 
 namespace App\Http\Controllers;
 
+use App\Application\Commands\SubmitInquiryCommand;
+use App\Application\DTOs\SubmitInquiryData;
+use App\Application\Handlers\GetInquiryFormHandler;
+use App\Application\Handlers\SubmitInquiryHandler;
 use App\Http\Requests\StoreInquiryRequest;
-use App\Models\Inquiry;
-use App\Models\Service;
-use App\Models\SiteSetting;
-use App\Services\TurnstileVerifier;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class InquiryController extends Controller
 {
-    public function create(TurnstileVerifier $turnstile): View
+    public function create(Request $request, GetInquiryFormHandler $handler): View
     {
-        return view('pages.inquiries.create', [
-            'settings' => SiteSetting::query()->pluck('value', 'key')->all(),
-            'services' => Service::query()->active()->get(),
-            'turnstile' => [
-                'enabled' => $turnstile->enabled(),
-                'site_key' => $turnstile->siteKey(),
-            ],
-        ]);
+        $serviceSlug = $request->query('service');
+
+        return view('pages.inquiries.create', $handler->handle(
+            preselectedServiceSlug: is_string($serviceSlug) ? $serviceSlug : null,
+        ));
     }
 
-    public function store(StoreInquiryRequest $request): RedirectResponse
+    public function store(StoreInquiryRequest $request, SubmitInquiryHandler $handler): RedirectResponse
     {
-        $data = $request->safe()->only([
-            'name',
-            'email',
-            'contact_info',
-            'service_id',
-            'project_brief',
-            'budget_range',
-        ]);
-        $data['status'] = 'new';
+        $validated = $request->validated();
 
-        Inquiry::query()->create($data);
+        $handler->handle(new SubmitInquiryCommand(new SubmitInquiryData(
+            name: (string) $validated['name'],
+            email: (string) $validated['email'],
+            contactInfo: isset($validated['contact_info']) ? (string) $validated['contact_info'] : null,
+            serviceId: isset($validated['service_id']) ? (int) $validated['service_id'] : null,
+            projectBrief: (string) $validated['project_brief'],
+            budgetRange: isset($validated['budget_range']) ? (string) $validated['budget_range'] : null,
+        )));
 
         return to_route('inquiries.create')
             ->with('status', 'Inquiry submitted. The Ajocorp team will review your brief and follow up.');

@@ -1,50 +1,66 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="py-16 sm:py-20">
-        <div class="mx-auto max-w-6xl px-6">
-            <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
-                <div>
-                    <p class="font-mono text-xs tracking-widest text-[#00b4f0] uppercase">Portfolio Archive</p>
-                    <h1 class="mt-2 text-3xl font-semibold tracking-tight text-white">Projects</h1>
+    <section class="py-14 sm:py-20">
+        <div class="mx-auto max-w-[var(--container-max)] px-[var(--gutter)]">
+            <x-ajocorp.section-header
+                title="Selected work."
+                description="Systems for operations, membership, and archives."
+            >
+                <x-ajocorp.island-button href="{{ route('inquiries.create') }}" magnetic icon="arrow-up-right">
+                    Start a project
+                </x-ajocorp.island-button>
+            </x-ajocorp.section-header>
+
+            @if ($services->isNotEmpty())
+                <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--rule)] py-4">
+                    <nav aria-label="Filter projects by service" class="flex flex-wrap items-center gap-2">
+                        <a
+                            href="{{ route('projects.index') }}"
+                            aria-current="{{ $activeServiceSlug === null ? 'page' : 'false' }}"
+                            class="ajo-pill-filter"
+                        >
+                            All projects
+                        </a>
+
+                        @foreach ($services as $service)
+                            <a
+                                href="{{ route('projects.index', ['service' => $service->slug]) }}"
+                                aria-current="{{ $activeServiceSlug === $service->slug ? 'page' : 'false' }}"
+                                class="ajo-pill-filter"
+                            >
+                                {{ $service->title }}
+                            </a>
+                        @endforeach
+                    </nav>
+
+                    <p class="font-mono text-[11px] text-[var(--ink-muted)]">
+                        {{ $projects->count() }} {{ \Illuminate\Support\Str::plural('project', $projects->count()) }}
+                    </p>
                 </div>
-                <a href="{{ route('inquiries.create') }}" class="rounded-md border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white transition hover:border-[#00b4f0]/60 focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">
-                    Discuss a Project
-                </a>
-            </div>
+            @endif
 
             @if ($projects->isEmpty())
-                <div class="mt-8 rounded-lg border border-white/10 bg-white/[0.02] p-8 text-sm text-slate-400">
-                    Coming soon. No projects have been published yet.
+                <div class="ajo-bezel-shell mt-10">
+                    <div class="ajo-bezel-core flex flex-col items-start gap-4 p-8 text-sm text-[var(--color-ink-secondary)]">
+                        <p>No public projects match this filter yet.</p>
+                        @if ($activeServiceSlug !== null)
+                            <x-ajocorp.island-button href="{{ route('projects.index') }}" variant="secondary" icon="arrow-left">
+                                Show all projects
+                            </x-ajocorp.island-button>
+                        @endif
+                    </div>
                 </div>
             @else
-                <div class="mt-8 grid gap-6 md:grid-cols-2">
+                <div class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2" data-stagger>
                     @foreach ($projects as $project)
-                        <article class="flex flex-col justify-between rounded-lg border border-white/10 bg-white/[0.02] p-6">
-                            <div>
-                                <div class="flex items-center justify-between gap-3 text-xs text-slate-400">
-                                    <span>{{ $project->client_name ?: 'Coming soon' }}</span>
-                                    <span class="rounded border border-white/10 px-2 py-0.5 font-mono uppercase">{{ str_replace('_', ' ', $project->status) }}</span>
-                                </div>
-                                <h2 class="mt-3 text-xl font-medium text-white">{{ $project->title }}</h2>
-                                <p class="mt-2.5 text-sm leading-relaxed text-slate-300">{{ $project->summary }}</p>
-                                @if (!empty($project->tech_stack))
-                                    <div class="mt-4 flex flex-wrap gap-2">
-                                        @foreach ($project->tech_stack as $tech)
-                                            <span class="rounded border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-xs text-slate-300">{{ $tech }}</span>
-                                        @endforeach
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="mt-6 pt-2">
-                                <a href="{{ route('projects.show', $project) }}" class="inline-flex items-center text-sm font-medium text-[#00b4f0] hover:underline focus:outline-2 focus:outline-offset-4 focus:outline-[#00b4f0]">
-                                    Read details
-                                </a>
-                            </div>
-                        </article>
+                        <div class="min-w-0">
+                            <x-ajocorp.project-card :project="$project" heading-tag="h2" />
+                        </div>
                     @endforeach
                 </div>
             @endif
         </div>
     </section>
 @endsection
+

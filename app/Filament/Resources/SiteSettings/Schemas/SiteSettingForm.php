@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SiteSettings\Schemas;
 
+use App\Domain\Enums\SettingGroup;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -19,15 +20,8 @@ class SiteSettingForm
                     ->unique(ignoreRecord: true),
                 Select::make('group')
                     ->required()
-                    ->default('general')
-                    ->options([
-                        'identity' => 'Identity',
-                        'hero' => 'Hero',
-                        'about' => 'About',
-                        'workflow' => 'Workflow',
-                        'contact' => 'Contact',
-                        'general' => 'General',
-                    ]),
+                    ->default(SettingGroup::General->value)
+                    ->options(SettingGroup::options()),
                 Textarea::make('value')
                     ->rows(4)
                     ->columnSpanFull(),

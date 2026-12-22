@@ -1,0 +1,208 @@
+# Ajocorp Redesign & Architecture Handoff
+
+> **Status**: Pass #4.1 complete (latest): motion system pass on top of Pass #4. Public copy plain client language; `x-ajocorp.flow-plate` diagrams; Records/Rules/Screens hero panel; word-rise title. Motion: new `resources/css/motion.css` + `resources/js/motion/scroll-motion.js` (IntersectionObserver reveals, 90ms stagger, exit through top, reading progress bar), `ease-arrive` / `ease-exit` / `ease-spring` tokens, spring-driven nav pill (x + width) and sub-tab thumb, tilt + spotlight + plate light sweep, accordion `grid-template-rows` animation, gravity preloader tiles, sheet close stagger. Tests: **PHPUnit 103 / 369 assertions, JS 9, E2E 15, build green** (`tests/e2e/ajocorp-motion.spec.mjs` added). Admin still raw studio kit (`ajocorp.css` untouched; dashboard class/view kit files with 4-line compat diff; resource icons `OutlinedRectangleStack`).
+>
+> **Protocol**: `AGENTS.md` + `docs/PROTOCOL.md` are mandatory every session (update HANDOFF + TRACE + Memorix + verify). Working tree was uncommitted Pass #1-#3.3; this pass is the first GitHub push.
+
+## Pass #4.1 (latest) - motion system (2026-12-23)
+- **Tokens** (`resources/css/tokens.css`): `--ease-arrive: cubic-bezier(0.3, 0, 0.12, 1)` (slow take-off, long soft landing), `--ease-exit: cubic-bezier(0.45, 0, 0.85, 0.4)` (slow start, accelerates away, exit ~75% of enter), `--ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1)`.
+- **`resources/css/motion.css`** (imported first in `app.css`): reading progress bar (`.ajo-scroll-progress` in `layouts/app.blade.php`), `[data-reveal]` 26px rise + landing, `[data-stagger] > *` 90ms apart (cap 800ms), `is-out` exit through top, spotlight surface, `.ajo-sheen` hairline, `.ajo-plate-light` light sweep on hover, press states, accordion `.ajo-cap-panel-grid` `grid-template-rows` open 560ms / close 240ms gated by `.ajo-cap-live` (no-JS keeps panels readable), `.ajo-tilt` (max 2.2deg), footer wordmark rise, broad `prefers-reduced-motion` block.
+- **`resources/js/motion/scroll-motion.js`**: IntersectionObserver for reveal/stagger entry, exit through top and re-entry; reading progress; fold elements reveal on `ajo:intro-done` (or next frame without preloader); reduced motion adds `ajo-motion-static` and reveals all.
+- **Physics** (`physics.js` + `tests/js/motion-physics.test.mjs`, now 9 tests): added `computeScrollProgress` and `computeTilt`; `stepSpring` drives nav pill (paired x + width springs, `{ stiffness: 320, damping: 30, mass: 1 }`) and sub-tab thumb (`sub-tabs.js` rewritten as spring oscillator, `initSubTabs(reducedMotion)`).
+- **Interactions**: `micro-interactions.js` adds pointer tilt (`data-tilt` on project cards + `/services` cards) and `aria-hidden`/`inert` on closed accordion panels; `navigation.js` pill now uses `stepSpring` on x + width, sheet close adds `.ajo-nav-sheet-leave` stagger; `preloader.js` tiles drop under gravity (`yPercent -38`, squash) and dispatches `ajo:intro-done`.
+- **Dead code removed**: `scroll-choreography.js` dropped `initWordCycler` (markup gone since Pass #3) and the never-firing `ScrollTrigger.batch` reveal (reveals were stuck at `translateY(28)` — observed via Playwright probe); `app.js` calls `initHeroTitle`, `initScrollMotion`, `initSubTabs(reducedMotion)`.
+- **Tests added**: `tests/e2e/ajocorp-motion.spec.mjs` (3): reveal/stagger/exit/progress, accordion mid-transition height + collapse, reduced-motion parity. `tests/js` 7 -> 9; E2E 12 -> 15.
+- **Known**: no-JS page shows reveal elements offset 26px (opacity 1); CSS motion is not class-gated (only reduced motion is skipped via JS). Not a blocker.
+
+## Pass #4 - plain-language copy + visual flow plates (2026-12-23)
+- **Copy direction** (after user review: too many buzzwords, text-heavy, internal stack jargon): public copy now talks about the client's work ("internal tools, company sites, member platforms", "spreadsheets", "approvals", "handover"), not our stack. No Laravel/Filament/schema/CSP/DDD/PHPUnit/PostgreSQL/N+1 words in public views or seeders.
+- **Hero** (`pages/home.blade.php`): eyebrow `Web studio · Surabaya`; H1 `Your workflow, built into a system you own.` (word-by-word rise via `initHeroTitle` + `.ajo-hero-words`/`.ajo-word-rise`, driven by `ajo-intro-ready` on `<html>`); sub `We design and build internal tools, company sites, and member platforms. You work with the people building it.`; CTAs `Start a project` / `See our work`; stat strip removed; services index bar added under the hero.
+- **System map** (`components/ajocorp/system-map.blade.php`): layers renamed `Records / Rules / Screens` with business rows (Orders, Stock, Invoices / Who sees what, Approval limits, Deadlines / Admin dashboard, Reports, Client portal), staggered row-in animation, note, loop runner, and a `.ajo-map-belt` drifting label strip at the panel foot.
+- **Flow plate** (`components/ajocorp/flow-plate.blade.php` + `.ajo-flow*` CSS): 4-node working-system diagram with a travelling pulse; used on `/services` cards (`compact`) and in the home capability accordion, per service slot map (`custom-web-applications` Request→Approval→Ledger→Reports, `company-community-platforms` Pages→Directory→Search→Inquiry, `refactoring-security-hardening` Audit→Rebuild→Migrate→Handover).
+- **Pages**: `/process` phases `Scope & plan / Build & review / Test & handover`; handover tiles plain (`Code and data`, `Team walkthrough`, `Written runbook`, `Handover checklist`); `/studio` team bios plain, H1 `The people you talk to.`; project detail (`pages/projects/show.blade.php`) redesigned: plain labels `The problem` / `What we built` / `Stack` / `People on this project`, `Visit live site`, next-page strip; project card plate labels `Intake / Process / Report`; footer H2 `Tell us what you need built.`, pages list, no stack line; inquiry page copy `Start a project`, `Send project brief`, `Reply within 1 business day`.
+- **Seeders**: `ServiceSeeder` (plain service names/summaries/deliverables), `SiteSettingSeeder` (brand_name `AjoClub`, plain hero/workflow copy), `PortfolioDemoSeeder` + `DemoContentSeeder` (project summaries/challenges/solutions and team bios plain; `tech_stack` tags are capability nouns; `DemoContentSeeder` now `updateOrCreate`s extra projects so re-runs refresh copy). Live DB re-seeded for services, site settings, portfolio, demo.
+- **Pages word count**: home ~866 words (was ~708 in visible text + 5 heavy meta blocks; sections now ask one question each).
+- **Tests updated**: `SecondaryPagesTest` (new headings), `tests/e2e/ajocorp-nav.spec.mjs` (new h1 regexes), `tests/e2e/ajocorp-pass3.spec.mjs` (system map keys `records/rules/screens`). No test deleted; count unchanged.
+
+## Pass #3.2 - navigation redesign, sub pages, admin fidelity
+- **Nav**: `resources/views/layouts/partials/nav.blade.php` + `resources/js/motion/navigation.js` + CSS in `app.css`. Logo `public/brand/ajoclub-logo.png` (cropped from `Downloads/logo-ajoclub-transparent.png`, 1000x204). Desktop floating glass shell with sliding spring thumb; tablet side sheet (max 440px); phone full-viewport sheet (staggered links, focus trap, Esc/scrim); route curtain on internal links (real navigation; same-path/hash/modifier/reduced-motion stay native).
+- **Sub pages**: `/services`, `/process`, `/studio` - `StudioController`, `GetStudioPagesHandler`, components `page-band`, `sub-tabs`, `next-page`; nav + footer index point to them.
+- **Admin fidelity**: `app/Filament/Pages/Dashboard.php` + `resources/views/filament/pages/dashboard.blade.php` = kit files again (diff: `Rp` compact counter, `status_label`, status slug; `App\Support\DashboardData`/`BudgetParser` feed the kit view). Resource icons reverted to `OutlinedRectangleStack`. Kit `ajocorp.css` untouched. Remaining kit-file diffs are deliberate runtime/CSP fixes: login `wire:poll.5s` + `data-ajo-dive` (no inline onclick), `scene.blade.php` -> Vite bundle (`resources/js/admin.js`), `AuthFlowController::qrApprove` array-union bug, `InquiryObserver` uses `BudgetParser::label`.
+- **Tests added**: `tests/e2e/ajocorp-nav.spec.mjs` (3), `tests/Feature/SecondaryPagesTest.php`, `tests/Architecture/BrandWordmarkTest.php`; older E2E updated for sheet semantics + curtain timing.
+- **Docs**: `AGENTS.md` (protocol quick ref), `docs/PROTOCOL.md` (full), this file, `docs/TRACE-PASS3.md`.
+
+## Pass #3.1 - admin dashboard repair + accent alignment
+- Public accent changed to admin teal/gold: `--accent oklch(0.552 0.089 215.4)` (#1f7f93), `--accent-deep` #0e5565, `--accent-on-dark` #7cc3d0, `--gold` #9a7a40, `--gold-soft` #d8c394; plate hue 190-230.
+- `App\Support\BudgetParser` (parses `IDR 25M - 40M`, `20-35 million IDR`, `juta`, `billion`, `k`) + `App\Support\DashboardData`; pipeline now `Rp ...M` not `$25+40`.
+- `resources/css/filament/admin/ajocorp-fixes.css` carries all integration fixes (grid areas `a b c / d f c / e e e`, table rhythm + sticky header + scroll cap, mobile list, topbar surface on mobile only, rail z-index, empty breadcrumb hidden, chart flex).
+- `database/seeders/DemoContentSeeder.php` (4 projects + 14 inquiries over 8 months; guarded) + `DatabaseSeeder`; duplicate `nadia@example.com` rows removed.
+- Tests: `tests/Unit/BudgetParserTest.php`, `tests/Unit/BudgetParserSeriesTest.php`, dashboard assertions in `AdminPanelIntegrationTest.php`.
+
+## Pass #3 summary
+
+### Public site — "Engineering Paper"
+- Tokens: `resources/css/tokens.css` (paper/ink/accent/obsidian, 4pt spacing, varied radii, easings). Old variable names remain as aliases so untouched views still compile.
+- Layout: light sticky masthead, tile-grid preloader (`preloader.js`), marquee ticker strip, dark process band with pinned dwell (`scroll-choreography.js` + GSAP matchMedia), asymmetric work grid, studio ledger, dark curtain footer.
+- Hero: editorial split with `x-ajocorp.system-map` (schema / service / interface layers, keyboard + click switching) and runtime meta grid.
+- Capabilities: numbered accordion rows (`[data-cap-deck]`, `data-pillar-tab`, `data-pillar-panel`, `data-pillar-counter`, prev/next).
+- Motion: Lenis inertia, `expo/power3` landing eases, transform-only reveals (no opacity-0 voids), spring magnetic pills, spotlight surfaces, dual-arrow hovers, reduced-motion parity.
+- Copy: rewritten to concrete studio language (see `SiteSettingSeeder`); no em dashes in pages/components/seeders.
+
+### Filament admin — studio kit integration
+- Files copied from the kit: `AjocorpTheme`, `Pages\Dashboard`, `Pages\Auth\Login`, `AuthFlowController`, `InquiryObserver`, `AvatarColumn`, `qr-approve`, `filament/hooks/*`, `filament/pages/*`, `filament/columns/avatar`, `ajocorp.css`, `routes/ajocorp.php`, username migration.
+- `AdminPanelProvider` wraps the panel with `AjocorpTheme::apply()`, keeps `strictAuthorization`, self-hosted fonts (`LocalFontProvider` + `Vite::fonts()`), CSP `Vite::cspNonce`.
+- New deps: `bacon/bacon-qr-code` (composer), `three` (npm). Notifications table + `username` column added.
+- Kit fixes layered in `resources/css/filament/admin/ajocorp-fixes.css` (glass card/tile surfaces, activity table cell rhythm, topbar logo hidden beside the rail). Kit file left untouched.
+- Kit JS: inline `<script>` + cdnjs Three.js moved to `resources/js/admin.js` (bundled via Vite, injected from `filament/hooks/scene.blade.php`); inline `onclick` replaced by `[data-ajo-dive]` listener; QR polling reduced from 2s to 5s.
+- Bug fixed in kit `AuthFlowController::qrApprove`: `$d + [...]` union kept `status=pending`; now sets `status` and `user` explicitly.
+- Resources converted to modal `Manage*` pages (old List/Create/Edit pages removed), DeleteAction added, `AvatarColumn` used in Inquiries and Team Members.
+- `AdminUserSeeder` reads optional `ADMIN_USERNAME` (`config/admin.php` + `.env.example`).
+
+### Tests added
+- `tests/Feature/AdminPanelIntegrationTest.php` — guest redirect, dashboard operational counts, resource pages render, modal create, inquiry notification.
+- `tests/Feature/Security/AuthenticationSecurityTest.php` — email/username login, wrong password, magic-link signature + single use, QR approval by authenticated operator.
+- `tests/Architecture/AntiSlopCopyTest.php` — added no-third-party-CDN scan for views + js.
+- `tests/js/motion-physics.test.mjs` — added `computeWordOffsetEm` invariant (7 JS tests).
+- `tests/e2e/ajocorp-pass3.spec.mjs` — system map tabs, capability accordion, pinned dwell readout, admin login + dashboard.
+
+Verification: PHPUnit 96 passed / 314 assertions; JS 7 passed; E2E 9 passed; build green.
+
+### Files added or replaced in Pass #3 (map for the next session)
+- Frontend: `resources/css/tokens.css`, `resources/css/app.css`, `resources/js/motion/{preloader,scroll-choreography,micro-interactions,physics}.js`, `resources/views/layouts/app.blade.php`, `resources/views/pages/home.blade.php`, `resources/views/pages/projects/{index,show}.blade.php`, `resources/views/pages/inquiries/create.blade.php`, `resources/views/components/ajocorp/{system-map,project-card,curtain-footer,section-header,status-badge}.blade.php`.
+- Admin: `app/Support/AjocorpTheme.php`, `app/Filament/Pages/Dashboard.php`, `app/Filament/Pages/Auth/Login.php`, `app/Filament/Columns/AvatarColumn.php`, `app/Http/Controllers/AuthFlowController.php`, `app/Observers/InquiryObserver.php`, `app/Filament/Resources/*/Pages/Manage*.php`, `resources/css/filament/admin/{theme.css,ajocorp.css,ajocorp-fixes.css}`, `resources/js/admin.js`, `resources/views/filament/**`, `resources/views/qr-approve.blade.php`, `routes/ajocorp.php`, migrations `2026_12_21_113440_create_notifications_table.php` and `2026_12_22_000000_add_username_to_users_table.php`.
+- Tests: `tests/Feature/AdminPanelIntegrationTest.php`, `tests/Feature/Security/AuthenticationSecurityTest.php`, `tests/Architecture/AntiSlopCopyTest.php` (CDN scan), `tests/e2e/ajocorp-pass3.spec.mjs`, `tests/js/motion-physics.test.mjs`.
+- Scripts: `scripts/{visual-audit,mobile-sections,admin-audit,reference-audit}.mjs`, `scripts/sync-vendor.sh`.
+
+### Existing environment notes (from Pass #2, still true)
+- `compose.yaml`: `ajocorp_vendor`, `ajocorp_db`, `ajocorp_storage` volumes; config intentionally not cached in dev; `sh scripts/sync-vendor.sh` after composer updates.
+- PHPUnit must run from a throwaway container (or with config cleared) so it uses `:memory:`; `phpunit.xml` now forces `APP_ENV`/`DB_*` on both `<env>` and `<server>`.
+
+### Pass #3.1 — admin dashboard repair + public accent alignment (after user review)
+
+The user rejected the first Pass #3 dashboard as "isinya ngawur atau rusak rwd" and asked the public orange accent to follow the admin accent instead (paper/ink tone unchanged).
+
+**Public site**
+- Tokens: `--accent` now admin teal `oklch(0.552 0.089 215.4)` (= `#1f7f93`), `--accent-deep` `#0e5565`, `--accent-on-dark` `#7cc3d0` for text/icons on obsidian + footer, `--gold` `#9a7a40`, `--gold-soft` `#d8c394`. Paper/ink/obsidian untouched.
+- Gold (brass) is the second accent from the dashboard: ticker diamonds, system-map active row, plate first-band emphasis; on-dark strings use `--accent-on-dark` (contrast).
+- Project plate hue range moved from vermilion 15-65 to teal 190-230 (`project-card`, `projects/show`).
+
+**Admin dashboard (why it was broken)**
+- `BudgetParser` sums free text: old code stripped letters, so `IDR 25M - 40M` counted as 25+40 and the pipeline showed `$20,340`; label had no currency/unit. Now parses `M`/`million`/`juta`/`billion`/`k`, sums midpoints, renders `Rp 590M`; activity rows show `IDR 20M - 35M`.
+- `DashboardData` moved out of the page class (single data path, real empty states); `InquiryStatus`/`ProjectStatus` labels used instead of raw `in_progress`; rows with no value show `-`.
+- `DemoContentSeeder` (DB was only 3 projects + 2 inquiries from `PortfolioDemoSeeder`; 7 duplicates from E2E runs were removed): adds 4 projects (completed/in_progress/coming_soon/draft + 1 featured) and 14 inquiries spread over 8 months with 5 statuses. Guarded per-section and per-slug/email so re-seeding does not overwrite edits. Wired into `DatabaseSeeder`.
+- Layout: kit grid areas put the 3rd card (chart) across two rows beside the table (517px tall) and the table had zero cell padding. `ajocorp-fixes.css` now: 3-col areas `a b c / d f c / e e e`, chart stretches its column, table cells `12px 14px`, sticky header, table scrolls inside a 392px cap, single-line titles, mobile list (`<=900px`) stacking fixed (grid column was 423px inside a 307px card), status dot colors for every enum label, sticky topbar gets a paper surface on mobile (cards were visible through the icons) while desktop topbar stays transparent, rail `z-index: 35` so the topbar strip no longer blocks the Home button, empty breadcrumb pill hidden.
+- Resource pages: Projects `services.title` limited to 1 badge + "Show 1 more", Services `deliverables` limited to 2, Projects thumbnail column hidden by default. No horizontal overflow at 1440 or 375 (table scrolls inside its own container). Nav icons were briefly changed to Inbox/Briefcase/Squares2x2/Cog6Tooth/Users but reverted in 3.2 back to `OutlinedRectangleStack` (kit ships no CRUD resources; keep app icons as shipped).
+- `window.ajoCount` supports `data-compact` rupiah counters.
+
+**Tests added**: `tests/Unit/BudgetParserTest.php`, `tests/Unit/BudgetParserSeriesTest.php`, dashboard pipeline assertion + empty-state test in `AdminPanelIntegrationTest`.
+**Verification**: PHPUnit 100 tests / 340 assertions; JS 7; E2E 9; build green; screenshots re-inspected (dashboard, full, mobile, inquiries, projects, login, public hero/footer/mobile).
+
+---
+
+# (Pass #1/#2 history retained below)
+
+> **Status**: Pass #2 complete. Backend architecture (DDD + Clean Architecture), relational SQL, security hardening, seeders, Docker localhost, and the test suites are intact and green. The public visual layer and the Filament panel were rebuilt on top of them.
+
+---
+
+## 1. What Pass #2 changed
+
+### Frontend (`/`, `/projects`, `/projects/{slug}`, `/inquiries`)
+
+1. **Hero rebuilt as an editorial split with a live artifact.** The 5-6 line headline slab and the small floating spec card are gone. The left column carries the headline, the word cycler, the CTAs and a metadata strip that anchors the column base. The right column is a `x-ajocorp.system-stage` component: three stacked, collapsible layers (relational schema → application service → interface) with real table, route and layout content. Selecting a layer lifts it; the active layer is the only expanded one, so the stage stays one coherent height.
+2. **No more below-the-fold voids.** `[data-reveal]` no longer starts at `opacity: 0`; it starts visible and only slides 26px into place. The 240vh pinned `#process` runway (the main source of the giant black gap) was replaced by a sticky delivery blueprint beside a phase list. The process panels dim to 0.62 instead of 0.36 and stay fully visible under `prefers-reduced-motion`.
+3. **Cards carry artifacts.** Project cards render a generated `ajo-plate`: a per-project hue (crc32 of the slug) over a hairline grid, with Data / Service / Interface bands and a hover scan line, plus the status badge top-right. Project detail gets a 21:9 plate with the same bands plus a shipped-tech ledger. Team cards use an `ajo-monogram` plate (grid + spectral corner glow) instead of a flat initial box, and the grid is 3-up so a 3-member team never leaves a hole.
+4. **Capabilities has weight.** The pillar tabs show service names (numbers only below `sm`), and the sticky left column gained an "Every engagement includes" baseline list.
+5. **Preloader is a real two-stage curtain.** Lockup + counter, then three obsidian panels lift in sequence (90ms stagger). Failsafe at 2400ms; skipped on repeat visits and reduced motion.
+6. **Lighting and micro-interactions.** Ambient canvas intensity raised, a `ajo-grain` overlay dithers away the diagonal banding the previous gradients produced, and the island nav gained a scrim so page text no longer bleeds through the gutter around the pill.
+7. **Word cycler bug fixed.** It translated by `-index * 100%` of the whole track, so the second word scrolled entirely out of view; it now offsets by one item height (1.22em).
+
+### Filament `/admin`
+
+- Custom theme (`resources/css/filament/admin/theme.css`, registered via `->viteTheme()`), dark by default, same obsidian canvas and spectral accents as the site, Syne headings, styled sidebar/topbar/login.
+- `AccountWidget` and `FilamentInfoWidget` removed. `app/Filament/Widgets/InquiryPipeline.php` shows six operational stats (new, in review, contacted, active projects, services, team) and `RecentInquiries.php` shows a Recent Inquiries table with a **Mark reviewed** quick action routed through the domain `TransitionInquiryStatusHandler`, plus an Open action.
+- `->font('Instrument Sans')` + a `PanelsRenderHook::HEAD_END` hook writes `Vite::fonts()` so the panel uses the same self-hosted typefaces.
+
+### Local environment (why requests were 6-16s)
+
+Measured problems and fixes, all in `compose.yaml`:
+
+| Problem | Effect | Fix |
+|---|---|---|
+| `vendor/` on the Windows bind mount (17,858 files) | 4-11s per request; admin login timed out | `ajocorp_vendor` volume, populated by `scripts/sync-vendor.sh` |
+| SQLite file on the bind mount + `SESSION_DRIVER=database` | every request wrote a session through 9p | `ajocorp_db` volume + `DB_DATABASE=/var/lib/ajocorp/database.sqlite` |
+| `storage/framework` on the bind mount | slow view/session/cache writes | `ajocorp_storage` volume |
+| No opcache in the image | full recompile per request | `php84-opcache` baked into `ajocorp-php84-test:local` |
+
+Result: `/` 6s → ~0.5s, `/admin/login` 16s → ~0.3s.
+
+---
+
+## 2. A real test-isolation bug that was fixed
+
+`phpunit.xml` set `APP_ENV=testing` and `DB_DATABASE=:memory:` via `<env>`, but PHPUnit writes `$_ENV`/`putenv` while **Laravel resolves `env()` through `$_SERVER` first**. Inside the container the application therefore booted as `local`:
+
+- `runningUnitTests()` was false, so CSRF was enforced and every POST test got 419 (8 failures).
+- `RefreshDatabase` ran against the **real** SQLite file and wiped the local dev data.
+
+Fix: `phpunit.xml` now sets every critical key in both `<env>` and `<server>` with `force="true"`. Verified: suite green, and `projects` count is unchanged before/after a full run.
+
+Do not remove those `<server>` lines.
+
+---
+
+## 3. Guardrails still in force
+
+1. **SSRF**: every server-side outbound URL goes through `SafeUrl` (http/https only; rejects localhost, loopback, private, link-local, CGNAT, metadata, obfuscated IPv4/IPv6).
+2. **SQL binding**: no raw concatenation; the architecture test scans for `DB::raw`/`whereRaw`/`orWhereRaw`/`selectRaw`/`havingRaw` with interpolated input.
+3. **Credentials**: admin identity and local demo login come from `.env` only (`config/admin.php`, `AdminUserSeeder`). No usable literal in source, docs, or tests.
+4. **Strict CSP**: `Vite::cspNonce()`, `Vite::fonts()`, zero inline handlers, zero unguarded `innerHTML`.
+5. **Query budget / no N+1**: unchanged; cached repositories still back the home and projects pages. Single-flight inquiry submit untouched.
+6. **Clean Architecture**: `app/Domain` remains pure PHP; controllers still call no `::query()`.
+
+---
+
+## 4. Verification (current baselines)
+
+```sh
+# Local server (Docker PHP 8.4, port 8000)
+sh scripts/sync-vendor.sh          # once, after a fresh clone or composer update
+docker compose up -d               # config is intentionally not cached in dev
+
+# Frontend
+npm run build                      # green
+npm run test:js                    # 6 passed
+npm run test:e2e                   # 5 passed (E2E_BASE_URL=http://127.0.0.1:8000)
+
+# PHP (run from a throwaway container so PHPUnit never inherits compose vars)
+docker run --rm -v "$(pwd):/app" -v ajocorp_vendor:/app/vendor -w /app \
+  ajocorp-php84-test:local ./vendor/bin/phpunit          # 88 passed (270 assertions)
+```
+
+If a run ever reports `Database file at path [/var/lib/ajocorp/database.sqlite] does not exist`, a cached config is being used: run `docker exec ajocorp-local php artisan config:clear` first.
+
+Visual verification is scripted, not eyeballed from memory:
+
+```sh
+node scripts/visual-audit.mjs http://localhost:8000   # hero + every section + mobile + subpages
+node scripts/admin-audit.mjs  http://localhost:8000   # login + dashboard + resources
+node scripts/reference-audit.mjs                      # benchmark-site signal extraction
+```
+
+Shots land in `storage/app/visual-audit/`.
+
+---
+
+## 5. Known risks / next steps
+
+- `SESSION_DRIVER=database` in the local `.env` differs from `.env.example` (`file`). Keep it that way locally: file sessions race across `PHP_CLI_SERVER_WORKERS`.
+- Cache invalidation for services/team/settings depends on the model observers. If the database is emptied outside the app (as happened during a test run), the cached active-service list can stay empty until `php artisan cache:clear`.
+- The project plate fallback is generated, not photographic. If real thumbnails are uploaded, the `thumbnailUrl()` branch wins automatically and the plate disappears for that project.
+- `storage/app/visual-audit/` and `storage/app/reference-audit/` are scratch output; they are not part of the app.
+
+## Pass #3.2 - nav design, sub pages, brand (after user review #2)
+- Public nav rewritten: floating glass nav shell, desktop centre pill with spring sliding thumb, Kreativy-style obsidian menu sheet (side panel tablet, full drawer phone, staggered links, focus trap), Apex-style two-panel route curtain on internal links (real navigation, reduced-motion native).
+- Brand: `public/brand/ajoclub-logo.png` (cropped from `Downloads/logo-ajoclub-transparent.png`); nav + preloader use the image; footer wordmark and copy say AjoClub; `Ajocorp` site setting treated as alias in views.
+- New pages: `/services`, `/process`, `/studio` (StudioController, GetStudioPagesHandler, components page-band/sub-tabs/next-page); nav and footer index point to them.
+- Admin fidelity: reverted Dashboard class/view to the kit files (4-line diff: Rp formatting, status label, status slug, feature status_label) and resource icons back to RectangleStack; kit `ajocorp.css` untouched; `ajocorp-fixes.css` keeps only integration fixes.
+- Tests: `ajocorp-nav.spec.mjs`, `SecondaryPagesTest`, `BrandWordmarkTest`; E2E 12, PHPUnit 103/369, JS 7.

@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\TeamMembers\Tables;
 
+use App\Filament\Columns\AvatarColumn;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -14,16 +16,21 @@ class TeamMembersTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                AvatarColumn::make('name')
+                    ->sub('role')
                     ->searchable(),
                 TextColumn::make('role')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('avatar_path')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('github_url')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('linkedin_url')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('sort_order')
                     ->numeric()
                     ->sortable(),
@@ -41,6 +48,7 @@ class TeamMembersTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

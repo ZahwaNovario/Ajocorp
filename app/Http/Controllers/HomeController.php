@@ -2,23 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
-use App\Models\Service;
-use App\Models\SiteSetting;
-use App\Models\TeamMember;
+use App\Application\Handlers\GetHomePageHandler;
+use App\Application\Queries\GetHomePageQuery;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(GetHomePageHandler $handler): View
     {
-        $settings = SiteSetting::query()->pluck('value', 'key')->all();
-
-        return view('pages.home', [
-            'settings' => $settings,
-            'services' => Service::query()->active()->get(),
-            'featuredProjects' => Project::query()->publiclyVisible()->featured()->ordered()->get(),
-            'teamMembers' => TeamMember::query()->ordered()->get(),
-        ]);
+        return view('pages.home', $handler->handle(new GetHomePageQuery));
     }
 }

@@ -2,9 +2,7 @@
 
 namespace App\Filament\Resources\Inquiries;
 
-use App\Filament\Resources\Inquiries\Pages\CreateInquiry;
-use App\Filament\Resources\Inquiries\Pages\EditInquiry;
-use App\Filament\Resources\Inquiries\Pages\ListInquiries;
+use App\Filament\Resources\Inquiries\Pages\ManageInquiries;
 use App\Filament\Resources\Inquiries\Schemas\InquiryForm;
 use App\Filament\Resources\Inquiries\Tables\InquiriesTable;
 use App\Models\Inquiry;
@@ -40,9 +38,8 @@ class InquiryResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => ListInquiries::route('/'),
-            'create' => CreateInquiry::route('/create'),
-            'edit' => EditInquiry::route('/{record}/edit'),
+            'index' => ManageInquiries::route('/'),
         ];
     }
 }
+
