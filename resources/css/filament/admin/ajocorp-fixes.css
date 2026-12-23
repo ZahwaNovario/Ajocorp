@@ -33,11 +33,29 @@
 }
 
 /* Filament renders an empty breadcrumb pill on Manage* pages (the kit page
-   object has no breadcrumb label). Hide it instead of showing a blank bubble. */
-.fi-breadcrumbs:has(.fi-breadcrumbs-item-label:empty),
-.fi-breadcrumbs-item-label:empty,
-.fi-breadcrumbs-item:has(.fi-breadcrumbs-item-label:empty) {
+   object has no breadcrumb label; the label holds whitespace, so :empty never
+   matched). Manage* pages have a single non-link crumb, so hide crumbs without
+   any link inside. */
+.fi-breadcrumbs:not(:has(a)) {
     display: none !important;
+}
+
+/* Select / dropdown panels were translucent (var(--card) is 72% alpha), so
+   the form text behind them bled through the options list. */
+.fi-dropdown-panel {
+    background: var(--cardS) !important;
+}
+
+/* The simple (login) layout adds 64px top/bottom margins to the main block,
+   which pushed the page past the viewport and produced a scrollbar. */
+.fi-simple-main {
+    margin-block: 0 !important;
+}
+
+/* The kit's bottom tab bar sat above the mobile drawer and scrim, so the tabs
+   floated over an open menu. Parent scrim/drawer is z-30. */
+.ajo-tabs {
+    z-index: 20 !important;
 }
 
 /* The sticky topbar is a rail on desktop (logo hidden, icons in the left
@@ -75,6 +93,72 @@
 @media (min-width: 1024px) {
     .fi-topbar .fi-logo,
     .fi-topbar .fi-topbar-open-sidebar-btn-ctn {
+        display: none !important;
+    }
+}
+
+/* Mobile drawer: the kit's desktop rules (fixed rail, zero padding, hidden
+   header) also applied below lg, so the phone drawer had no header, overlapped
+   the theme toggle and got painted under the topbar/tab bar. Keep the rail
+   for desktop only and let the drawer sit below the 64px topbar. */
+@media (max-width: 1023px) {
+    .fi-sidebar {
+        top: 64px !important;
+        inset-block-start: 64px !important;
+        inset-inline-start: 0 !important;
+        left: 0 !important;
+        height: calc(100dvh - 64px) !important;
+        max-height: none !important;
+        width: 320px !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        overflow-y: auto !important;
+        background: var(--cardS) !important;
+        box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .fi-sidebar-header {
+        display: none !important;
+    }
+
+    .fi-sidebar-nav {
+        padding: 16px !important;
+        overflow-y: auto !important;
+    }
+
+    .fi-sidebar .ajo-tseg {
+        margin: 16px 0 0 !important;
+        width: fit-content;
+    }
+
+    .fi-sidebar-item-label,
+    .fi-sidebar-group-label {
+        opacity: 1 !important;
+    }
+
+    .fi-sidebar-item-btn {
+        height: 46px !important;
+        padding-inline: 14px !important;
+        border-radius: 16px !important;
+    }
+
+    .fi-sidebar-item.fi-active .fi-sidebar-item-btn {
+        background: linear-gradient(135deg, var(--acc), var(--acc2)) !important;
+        color: var(--onacc) !important;
+    }
+
+    .fi-sidebar-item.fi-active .fi-sidebar-item-btn * {
+        color: var(--onacc) !important;
+    }
+
+    /* The topbar already carries the mark and the search field; the logo
+       column collides with the field on phones. */
+    .fi-topbar .fi-topbar-start {
+        display: none !important;
+    }
+
+    /* Bottom tabs overlapped the open drawer; hide them while it is open. */
+    body:has(.fi-sidebar.fi-sidebar-open) .ajo-tabs {
         display: none !important;
     }
 }
@@ -528,5 +612,29 @@
         animation-duration: 0.01ms !important;
         animation-delay: 0ms !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* The kit's sidebar toggle (theme-seg) is the only theme control; Filament's
+   own user-menu theme switcher would be a second, conflicting control. */
+.fi-theme-switcher {
+    display: none !important;
+}
+
+/* The kit targeted ".fi-topbar nav" for the floating pill, but in Filament v5
+   .fi-topbar IS the <nav>, so the rule never matched and the search field,
+   bell and avatar floated without a surface while cards scrolled under them.
+   Give the topbar its own near-opaque pill on desktop; on phones it stays a
+   full bar via the topbar-ctn paper surface. */
+@media (min-width: 1024px) {
+    .fi-topbar {
+        background: color-mix(in srgb, var(--paper) 94%, transparent) !important;
+        border-radius: 99px;
+        box-shadow: var(--edge), var(--elev) !important;
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        margin: 12px 16px 0;
+        padding-inline: 20px;
+        min-height: 52px;
     }
 }

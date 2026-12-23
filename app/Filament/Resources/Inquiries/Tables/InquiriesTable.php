@@ -17,6 +17,7 @@ class InquiriesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->defaultSort('created_at', 'desc')
             ->columns([
                 AvatarColumn::make('name')
@@ -36,12 +37,12 @@ class InquiriesTable
                     ->searchable(),
                 TextColumn::make('project_brief')
                     ->label('Brief')
-                    ->limit(56)
+                    ->limit(70)
                     ->wrap()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(),
                 TextColumn::make('budget_range')
                     ->searchable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(),
                 TextColumn::make('status')
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => InquiryStatus::tryFrom($state)?->label() ?? $state)

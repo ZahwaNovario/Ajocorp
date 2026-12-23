@@ -15,6 +15,7 @@ class TeamMembersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 AvatarColumn::make('name')
                     ->sub('role')

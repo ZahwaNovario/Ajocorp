@@ -82,7 +82,7 @@
                             @foreach ($feed as $i => $r)
                                 <tr class="rise" style="--i:{{ $i + 3 }}">
                                     <td><code class="mono">{{ $r['id'] }}</code></td>
-                                    <td><a class="pc" href="{{ $r['url'] }}"><span class="avc" style="--h:{{ 186 + (crc32($r['id']) % 34) }}">{{ mb_strtoupper(mb_substr($r['id'], 0, 1)) }}</span><b>{{ $r['title'] }}</b></a></td>
+                                    <td><a class="pc" href="{{ $r['url'] }}"><span class="avc" style="--h:{{ 186 + (crc32($r['id']) % 34) }}">{{ mb_strtoupper(mb_substr($r['title'], 0, 1)) }}</span><b>{{ $r['title'] }}</b></a></td>
                                     <td><b>{{ $r['value'] }}</b></td>
                                     <td><span class="stt" data-s="{{ strtolower(str_replace(' ', '_', $r['status'])) }}">{{ $r['status'] }}</span></td>
                                     <td class="mut">{{ $r['at']?->format('d M Y, g:i A') }}</td>
@@ -93,7 +93,7 @@
                     <div class="ml">
                         @foreach ($feed as $i => $r)
                             <a class="li rise" style="--i:{{ $i + 3 }}" href="{{ $r['url'] }}">
-                                <span class="avc" style="--h:{{ 186 + (crc32($r['id']) % 34) }}">{{ mb_strtoupper(mb_substr($r['id'], 0, 1)) }}</span>
+                                <span class="avc" style="--h:{{ 186 + (crc32($r['id']) % 34) }}">{{ mb_strtoupper(mb_substr($r['title'], 0, 1)) }}</span>
                                 <div class="lm"><b>{{ $r['title'] }}</b><small>{{ $r['id'] }} · {{ $r['at']?->format('d M Y') }}</small></div>
                                 <div class="lr"><span class="v">{{ $r['value'] }}</span><span class="stt" data-s="{{ strtolower(str_replace(' ', '_', $r['status'])) }}">{{ $r['status'] }}</span></div>
                             </a>

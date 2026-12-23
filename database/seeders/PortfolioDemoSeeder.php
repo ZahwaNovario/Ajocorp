@@ -203,24 +203,26 @@ class PortfolioDemoSeeder extends Seeder
         $refactorService = $serviceMap->get('refactoring-security-hardening');
 
         Inquiry::query()->updateOrCreate(
-            ['email' => 'ops@karyalogistik.example', 'project_brief' => 'We need an internal dispatch and inventory dashboard connected to our existing records.'],
+            ['email' => 'ops@karyalogistik.example'],
             [
                 'service_id' => $customWebService,
                 'name' => 'Budi Hartono',
                 'contact_info' => '081200001111',
                 'budget_range' => 'IDR 25M - 40M',
                 'status' => InquiryStatus::New->value,
+                'project_brief' => 'We need an internal dispatch and inventory dashboard connected to our existing SQL database.',
             ]
         );
 
         Inquiry::query()->updateOrCreate(
-            ['email' => 'engineering@finaradistribusi.example', 'project_brief' => 'Looking to audit and refactor a legacy inventory application with proper test coverage.'],
+            ['email' => 'engineering@finaradistribusi.example'],
             [
                 'service_id' => $refactorService,
                 'name' => 'Sinta Wijaya',
                 'contact_info' => '081200002222',
                 'budget_range' => 'IDR 35M - 55M',
                 'status' => InquiryStatus::Reviewed->value,
+                'project_brief' => 'Looking to audit and refactor a legacy PHP 7 application into Laravel with proper test coverage.',
             ]
         );
     }

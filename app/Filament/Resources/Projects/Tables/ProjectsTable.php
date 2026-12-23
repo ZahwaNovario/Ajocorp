@@ -19,6 +19,7 @@ class ProjectsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->stackedOnMobile()
             ->columns([
                 ImageColumn::make('thumbnail_path')
                     ->label('Thumbnail')

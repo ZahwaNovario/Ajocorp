@@ -124,24 +124,27 @@ class DemoContentSeeder extends Seeder
             ['name' => 'Utami Sari', 'email' => 'utami@galerikriya.example', 'contact' => '081300001114', 'service' => $community, 'budget' => 'IDR 12M - 20M', 'status' => InquiryStatus::Reviewed->value, 'days' => 1, 'brief' => 'Portfolio site for seventy artisans with filterable crafts, bios, and event listings.'],
         ];
 
-        if (Inquiry::query()->where('email', 'hendra@nusantararetail.example')->exists()) {
-            return;
-        }
-
-        foreach ($extraInquiries as $row) {
-            $createdAt = now()->subDays($row['days'])->subMinutes(17 * $row['days']);
-            $inquiry = new Inquiry([
-                'name' => $row['name'],
-                'email' => $row['email'],
-                'contact_info' => $row['contact'],
-                'service_id' => $row['service'],
-                'budget_range' => $row['budget'],
-                'status' => $row['status'],
-                'project_brief' => $row['brief'],
-            ]);
-            $inquiry->created_at = $createdAt;
-            $inquiry->updated_at = $createdAt;
-            $inquiry->save();
-        }
+        // Demo inquiries are keyed by email so re-seeding refreshes copy instead of
+        // piling duplicates. Seeding never fires the admin notification observer.
+        \Illuminate\Support\Facades\DB::transaction(function () use ($extraInquiries): void {
+            foreach ($extraInquiries as $row) {
+                $createdAt = now()->subDays($row['days'])->subMinutes(17 * $row['days']);
+                $inquiry = Inquiry::query()->firstOrNew(['email' => $row['email']]);
+                $inquiry->fill([
+                    'name' => $row['name'],
+                    'email' => $row['email'],
+                    'contact_info' => $row['contact'],
+                    'service_id' => $row['service'],
+                    'budget_range' => $row['budget'],
+                    'status' => $row['status'],
+                    'project_brief' => $row['brief'],
+                ]);
+                if (! $inquiry->exists) {
+                    $inquiry->created_at = $createdAt;
+                }
+                $inquiry->updated_at = $createdAt;
+                $inquiry->saveQuietly();
+            }
+        });
     }
 }

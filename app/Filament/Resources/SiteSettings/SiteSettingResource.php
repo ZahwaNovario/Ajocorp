@@ -14,9 +14,11 @@ use Filament\Tables\Table;
 
 class SiteSettingResource extends Resource
 {
+    protected static ?string $recordTitleAttribute = 'key';
+
     protected static ?string $model = SiteSetting::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
 
     public static function form(Schema $schema): Schema
     {

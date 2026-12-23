@@ -131,3 +131,9 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 - Verification: npm run build ok; npm run test:js 9/9; PHPUnit 103 tests / 369 assertions; E2E 15/15; visual-audit + admin-audit consoleErrors [].
 - Gotcha: first parallel run (build+testjs || phpunit || e2e) gave 1 PHPUnit failure and 2 E2E failures; sequential runs all green. Likely resource contention / concurrent Docker+Chromium on this host; do not run suites in parallel.
 - Synced AGENTS.md, docs/PROTOCOL.md, docs/HANDOFF.md: git state (commit 07fef08 on origin/main, detached HEAD -> push via HEAD:main), motion system guardrail, sequential-test note. Docs committed & pushed.
+
+## Pass #4.3 - admin repair pass (2026-12-23)
+- User: admin "kacau parah", navigation broken, content wrong; asked to check whether the kit from Downloads/ajocorp-admin was really used. Audited with Playwright against http://localhost:8000/admin (login, dashboard, 5 resources, mobile 375, tablet 820).
+- Findings + root causes: topbar <nav> mismatch with kit rule .fi-topbar nav; rail overlapped by topbar pointer events; mobile drawer without header, under topbar, white-on-white active label, tabs above drawer; translucent dropdown panels (.72 alpha) bleeding form text; login simple-main 64px margin -> scrollbar; mobile tables not stacked -> horizontal scroll; identical RectangleStack icons; empty breadcrumb pill; global search absent (no recordTitleAttribute); theme key mismatch + duplicate switcher; Dashboard greeting "Ajocorp" and avatar initial from ID prefix; DB polluted by 18 E2E Nadia rows, 2 duplicate seed rows, 48 notifications.
+- Fixes listed in HANDOFF Pass #4.3. Kit ajocorp.css hash still equals Downloads copy (verified MD5 True).
+- Verification (sequential): build ok; JS 9/9; PHPUnit 103/369; E2E 15/15; admin-audit consoleErrors []; probes listed in HANDOFF. Seeders re-run idempotent (16 inquiries / 16 notifications unchanged).
