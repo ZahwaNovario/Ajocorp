@@ -79,7 +79,7 @@ final class DashboardData
 
         return [
             'greeting' => $hour < 11 ? 'Good morning' : ($hour < 15 ? 'Good afternoon' : ($hour < 18 ? 'Good evening' : 'Good night')),
-            'name' => explode(' ', trim($adminName))[0] ?: 'Admin',
+            'name' => trim($adminName) ?: 'Admin',
             'pipeline' => (int) round($inquiries->sum(static fn (Inquiry $i): float => BudgetParser::midpointRupiah($i->budget_range))),
             'open' => $open,
             'tiles' => [

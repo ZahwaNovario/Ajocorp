@@ -137,3 +137,9 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 - Findings + root causes: topbar <nav> mismatch with kit rule .fi-topbar nav; rail overlapped by topbar pointer events; mobile drawer without header, under topbar, white-on-white active label, tabs above drawer; translucent dropdown panels (.72 alpha) bleeding form text; login simple-main 64px margin -> scrollbar; mobile tables not stacked -> horizontal scroll; identical RectangleStack icons; empty breadcrumb pill; global search absent (no recordTitleAttribute); theme key mismatch + duplicate switcher; Dashboard greeting "Ajocorp" and avatar initial from ID prefix; DB polluted by 18 E2E Nadia rows, 2 duplicate seed rows, 48 notifications.
 - Fixes listed in HANDOFF Pass #4.3. Kit ajocorp.css hash still equals Downloads copy (verified MD5 True).
 - Verification (sequential): build ok; JS 9/9; PHPUnit 103/369; E2E 15/15; admin-audit consoleErrors []; probes listed in HANDOFF. Seeders re-run idempotent (16 inquiries / 16 notifications unchanged).
+
+## Pass #4.4 - admin topbar/rail stacking + greeting (2026-12-23)
+- Screenshot from user: pill overlaps rail top items; hover rail expands under the pill (Overview label clipped).
+- Root cause 1: new pill margin full width crossed the rail; root cause 2: .fi-layout z-index:1 trapped sidebar z-35 below topbar z-30 sibling. Fixed with margin-left var(--ajo-rail) and .fi-layout z-index:auto on desktop.
+- Greeting fix: full admin name instead of first word (was "Good evening, Ajocorp").
+- Verified: elementFromPoint(40,30) = sidebar link, click -> /admin/inquiries, rail hover above pill, tests green, audit consoleErrors [].

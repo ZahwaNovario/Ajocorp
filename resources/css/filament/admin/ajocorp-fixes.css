@@ -86,6 +86,17 @@
     }
 }
 
+/* The kit gives .fi-layout z-index:1, which creates a stacking context that
+   traps the fixed sidebar (z-35) inside it, so the sticky topbar (z-30, a
+   sibling before .fi-layout) painted OVER the expanded rail and the rail's
+   labels were unclickable. Release the context on desktop so the sidebar
+   participates in the root stacking order and stays above the topbar. */
+@media (min-width: 1024px) {
+    .fi-layout {
+        z-index: auto !important;
+    }
+}
+
 /* ==========================================================================
    Dashboard shell: the rail already carries the brand; hide topbar logo.
    ========================================================================== */
@@ -633,7 +644,10 @@
         box-shadow: var(--edge), var(--elev) !important;
         backdrop-filter: blur(22px) saturate(150%);
         -webkit-backdrop-filter: blur(22px) saturate(150%);
-        margin: 12px 16px 0;
+        /* Starts after the 88px rail; a full-width pill painted over the rail's
+           top items because .fi-layout(z-1) traps the sidebar's z-index below
+           .fi-topbar-ctn(z-30). */
+        margin: 12px 16px 0 var(--ajo-rail);
         padding-inline: 20px;
         min-height: 52px;
     }
