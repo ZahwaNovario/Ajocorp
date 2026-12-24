@@ -143,3 +143,8 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 - Root cause 1: new pill margin full width crossed the rail; root cause 2: .fi-layout z-index:1 trapped sidebar z-35 below topbar z-30 sibling. Fixed with margin-left var(--ajo-rail) and .fi-layout z-index:auto on desktop.
 - Greeting fix: full admin name instead of first word (was "Good evening, Ajocorp").
 - Verified: elementFromPoint(40,30) = sidebar link, click -> /admin/inquiries, rail hover above pill, tests green, audit consoleErrors [].
+
+## Pass #4.5 - raw kit comparison + topbar/rail final (2026-12-24)
+- Ran the kit raw in the live app (theme.css stripped to kit import only, rebuilt, screenshots in storage/app/rawkit/raw-*.png, restored after). Raw kit has no topbar surface, brand text over rail, undeclared card/tile surfaces and colliding grid areas on Filament 5.12.
+- Final fixes: pill starts after rail (margin-left var(--ajo-rail)); .fi-layout z-index auto desktop keeps expanded rail above pill and clickable; collapsed theme seg stacks vertically so it is not clipped in 56px rail.
+- Verified: all 6 rail nav items navigate; mobile drawer/tabs ok; build/JS 9/PHPUnit 103-369/E2E 15; admin-audit consoleErrors []; DB 16/16.
