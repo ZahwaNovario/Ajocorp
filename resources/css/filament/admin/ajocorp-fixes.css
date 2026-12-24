@@ -137,9 +137,66 @@
         overflow-y: auto !important;
     }
 
+    .fi-sidebar .ajo-rail-top {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
     .fi-sidebar .ajo-tseg {
-        margin: 16px 0 0 !important;
+        flex-direction: row;
+        margin: 0 !important;
+        padding: 0;
         width: fit-content;
+        background: transparent;
+        box-shadow: none;
+        gap: 6px;
+    }
+
+    .fi-sidebar .ajo-tseg button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--mut);
+    }
+
+    .fi-sidebar .ajo-tseg button.on {
+        background: linear-gradient(135deg, var(--acc), var(--acc2));
+        color: var(--onacc);
+    }
+
+    .fi-sidebar .ajo-rail-div {
+        display: block;
+        width: 100%;
+        height: 1px;
+        margin: 12px 0;
+        background: var(--line);
+    }
+
+    .fi-sidebar .ajo-rail-foot {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .fi-sidebar .ajo-rail-foot .ajo-rail-div {
+        display: none;
+    }
+
+    .fi-sidebar .ajo-rail-form {
+        margin: 0;
+    }
+
+    .fi-sidebar .ajo-rail-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--mut);
     }
 
     .fi-sidebar-item-label,
@@ -652,17 +709,145 @@
     }
 }
 
-/* Collapsed rail is 56px wide (44px inner), so the kit's 76px theme toggle was
-   clipped to a sliver. Stack the two icons vertically while collapsed, row when
-   the rail expands on hover/focus. */
+/* ==========================================================================
+   Rail per reference: theme toggle (sun/moon circles) at the top, divider,
+   circular icon nav items (active filled teal), divider, help + sign out.
+   Collapsed rail is 56px; it expands with labels on hover/focus.
+   ========================================================================== */
 @media (min-width: 1024px) {
-    .fi-sidebar:not(:hover):not(:focus-within) .ajo-tseg {
+    .fi-sidebar .ajo-rail-top {
+        display: flex;
         flex-direction: column;
-        width: fit-content;
-        margin-inline: auto;
+        align-items: center;
+        width: 100%;
     }
 
-    .fi-sidebar:not(:hover):not(:focus-within) .fi-sidebar-item-btn {
+    .fi-sidebar .ajo-tseg {
+        flex-direction: column;
+        gap: 4px;
+        padding: 0;
+        margin: 2px auto 6px;
+        width: fit-content;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .fi-sidebar .ajo-tseg button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--mut);
+    }
+
+    .fi-sidebar .ajo-tseg button:hover {
+        background: var(--soft);
+        color: var(--ink);
+    }
+
+    .fi-sidebar .ajo-tseg button.on {
+        background: linear-gradient(135deg, var(--acc), var(--acc2));
+        color: var(--onacc);
+        box-shadow: 0 8px 18px -8px var(--glow);
+    }
+
+    .fi-sidebar .ajo-rail-div {
+        display: block;
+        width: 26px;
+        height: 1px;
+        flex: none;
+        margin: 6px auto;
+        background: var(--line);
+    }
+
+    .fi-sidebar-nav-groups {
+        margin: 0 auto;
+        width: 100%;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .fi-sidebar-item {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .fi-sidebar-item-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        justify-content: center;
+        color: var(--mut);
+        overflow: hidden;
+    }
+
+    .fi-sidebar-item-btn:hover {
+        background: var(--soft) !important;
+        color: var(--ink);
+    }
+
+    .fi-sidebar-item.fi-active .fi-sidebar-item-btn {
+        background: linear-gradient(135deg, var(--acc), var(--acc2)) !important;
+        color: var(--onacc) !important;
+        box-shadow: 0 10px 20px -10px var(--glow);
+    }
+
+    .fi-sidebar:not(:hover):not(:focus-within) .fi-sidebar-item-label {
+        display: none;
+    }
+
+    .fi-sidebar:hover .ajo-tseg,
+    .fi-sidebar:focus-within .ajo-tseg {
+        flex-direction: row;
+    }
+
+    .fi-sidebar:hover .fi-sidebar-nav-groups,
+    .fi-sidebar:focus-within .fi-sidebar-nav-groups {
+        align-items: stretch;
+    }
+
+    .fi-sidebar:hover .fi-sidebar-item,
+    .fi-sidebar:focus-within .fi-sidebar-item {
+        justify-content: flex-start;
+    }
+
+    .fi-sidebar:hover .fi-sidebar-item-btn,
+    .fi-sidebar:focus-within .fi-sidebar-item-btn {
+        width: auto;
+        justify-content: flex-start;
         padding-inline: 12px !important;
+        border-radius: 22px !important;
+    }
+
+    .fi-sidebar .ajo-rail-foot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        padding: 0 0 2px;
+        margin-top: 8px;
+    }
+
+    .fi-sidebar .ajo-rail-form {
+        margin: 0;
+    }
+
+    .fi-sidebar .ajo-rail-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--mut);
+        background: transparent;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .fi-sidebar .ajo-rail-btn:hover {
+        background: var(--soft);
+        color: var(--ink);
     }
 }

@@ -148,3 +148,8 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 - Ran the kit raw in the live app (theme.css stripped to kit import only, rebuilt, screenshots in storage/app/rawkit/raw-*.png, restored after). Raw kit has no topbar surface, brand text over rail, undeclared card/tile surfaces and colliding grid areas on Filament 5.12.
 - Final fixes: pill starts after rail (margin-left var(--ajo-rail)); .fi-layout z-index auto desktop keeps expanded rail above pill and clickable; collapsed theme seg stacks vertically so it is not clipped in 56px rail.
 - Verified: all 6 rail nav items navigate; mobile drawer/tabs ok; build/JS 9/PHPUnit 103-369/E2E 15; admin-audit consoleErrors []; DB 16/16.
+
+## Pass #4.6 - rail copied from user reference (2026-12-25)
+- Target rail: theme sun/moon at top (active teal filled circle), divider, circular nav items (active teal circle) with grid/envelope/layers/document/cog/users, divider, help + sign-out.
+- Implemented via Dashboard icon override, Heroicon swaps, SIDEBAR_START theme-seg + divider, SIDEBAR_FOOTER sidebar-foot hook (help mailto, logout POST), ajocorp-fixes rail CSS (circles, dividers, hover expand).
+- Verified with desktop crop, hover, mobile drawer; all tests green; audit consoleErrors [].
