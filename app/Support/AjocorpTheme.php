@@ -36,8 +36,7 @@ class AjocorpTheme
             ->databaseNotificationsPolling('30s')
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->renderHook(PanelsRenderHook::BODY_START, fn () => view('filament.hooks.scene'))
-            ->renderHook(PanelsRenderHook::SIDEBAR_START, fn () => view('filament.hooks.theme-seg'))
-            ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn () => view('filament.hooks.sidebar-foot'))
+            ->renderHook(PanelsRenderHook::SIDEBAR_NAV_END, fn () => view('filament.hooks.theme-seg'))
             ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.tabs'));
     }
 }

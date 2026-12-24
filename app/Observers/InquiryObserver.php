@@ -12,7 +12,7 @@ class InquiryObserver
     {
         Notification::make()
             ->title('New inquiry from '.$inquiry->name)
-            ->body(\App\Support\BudgetParser::label($inquiry->budget_range) ?: 'No budget given')
+            ->body((string) ($inquiry->budget_range ?? ''))
             ->sendToDatabase(User::all());
     }
 }

@@ -153,3 +153,8 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 - Target rail: theme sun/moon at top (active teal filled circle), divider, circular nav items (active teal circle) with grid/envelope/layers/document/cog/users, divider, help + sign-out.
 - Implemented via Dashboard icon override, Heroicon swaps, SIDEBAR_START theme-seg + divider, SIDEBAR_FOOTER sidebar-foot hook (help mailto, logout POST), ajocorp-fixes rail CSS (circles, dividers, hover expand).
 - Verified with desktop crop, hover, mobile drawer; all tests green; audit consoleErrors [].
+
+## Pass #4.7 - kit files verbatim; custom rail reverted (2026-12-25)
+- Reverted Pass #4.6 custom rail (git checkout 925eb29 for AjocorpTheme, theme-seg, fixes css, Dashboard icon, resource icons; removed sidebar-foot).
+- Copied kit files from Downloads/ajocorp-admin verbatim: AjocorpTheme.php, theme-seg.blade.php, InquiryObserver.php; hash check now 11/15 SAME, 5 diffs are runtime fixes (Rp math, status labels, QR bug, Vite CSP port, login CSP attr).
+- Tests: build ok, JS 9/9, PHPUnit 103/369, E2E 15/15, audit consoleErrors [], DB 16/16.

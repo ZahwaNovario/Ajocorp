@@ -5,15 +5,12 @@ namespace App\Filament\Pages;
 use App\Domain\Enums\ProjectStatus;
 use App\Support\BudgetParser;
 use App\Support\DashboardData;
-use BackedEnum;
 use Filament\Pages\Dashboard as BaseDashboard;
-use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 
 class Dashboard extends BaseDashboard
 {
     protected string $view = 'filament.pages.dashboard';
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSquares2x2;
     protected static ?string $navigationLabel = 'Overview';
 
     public function getHeading(): string|Htmlable { return ''; }
