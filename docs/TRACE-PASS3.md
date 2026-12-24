@@ -158,3 +158,6 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 - Reverted Pass #4.6 custom rail (git checkout 925eb29 for AjocorpTheme, theme-seg, fixes css, Dashboard icon, resource icons; removed sidebar-foot).
 - Copied kit files from Downloads/ajocorp-admin verbatim: AjocorpTheme.php, theme-seg.blade.php, InquiryObserver.php; hash check now 11/15 SAME, 5 diffs are runtime fixes (Rp math, status labels, QR bug, Vite CSP port, login CSP attr).
 - Tests: build ok, JS 9/9, PHPUnit 103/369, E2E 15/15, audit consoleErrors [], DB 16/16.
+
+## Pass #4.8 - collapsed rail theme toggle fix (2026-12-25)
+- Screenshot showed kit toggle clipped in 56px rail; collapsed state restyled to two 40px stacked circles (active teal), hover restores kit pill. Verified crop/hover, tests green, audit clean.

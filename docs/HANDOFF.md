@@ -1,10 +1,15 @@
 # Ajocorp Redesign & Architecture Handoff
 
-> **Status**: Pass #4.7 complete (latest): reverted my custom rail redesign (Pass #4.6) and copied the kit files from `Downloads/ajocorp-admin/ajocorp-filament` verbatim where they were modified: `AjocorpTheme.php`, `hooks/theme-seg.blade.php`, `InquiryObserver.php` (11/15 kit files now byte-identical; `ajocorp.css` unchanged). Remaining 5 kit-file diffs are runtime fixes only: DashboardData Rp math, dashboard blade Rp/status labels, QR approve array-union fix, Vite port of scene, login dive attr for CSP. Deleted invented `sidebar-foot.blade.php`. Rail is the kit's own (theme toggle at sidebar nav end, active gradient pill). Tests green: PHPUnit 103/369, JS 9, E2E 15, build; audit consoleErrors[].
+> **Status**: Pass #4.8 complete (latest): fixed clipped theme toggle in the 56px collapsed rail (kit's 76px pill overflowed): collapsed state now stacks two 40px circles, active theme filled teal, neutral when inactive; hover restores the kit's pill toggle. Everything else stays kit files verbatim (11/15 same; 5 runtime diffs). Tests green: PHPUnit 103/369, JS 9, E2E 15, build; audit consoleErrors[].
 >
 > **Protocol**: `AGENTS.md` + `docs/PROTOCOL.md` are mandatory every session (update HANDOFF + TRACE + Memorix + verify). Repo is on `origin/main` (`https://github.com/ZahwaNovario/Ajocorp`), latest code commit `07fef08`; worktree clean. Worktree is detached HEAD (`main` held by `D:/playgrounds/Ajocorp`), push with `git push origin HEAD:main`. `AGENTS.md` is git-ignored; `.mimosa/` ignored.
 
-## Pass #4.7 (latest) - kit files verbatim; custom rail reverted (2026-12-25)
+## Pass #4.8 (latest) - rail theme toggle fits 56px (2026-12-25)
+- User screenshot: kit's bottom theme toggle clipped inside the collapsed 56px rail (active sun white oval + moon in a sliced pill).
+- Fix (ajocorp-fixes.css, desktop collapsed only): `.ajo-tseg` transparent, column, gap 6; buttons 40x40 circle; active (`.on`) teal gradient circle with onacc icon; hover keeps kit's original horizontal soft-pill toggle.
+- Verified crop: storage/app/kitrail/kit-rail2.png (seg 40x86, buttons 40x40, no clip), hover: kit-hover2.png; build/JS 9/PHPUnit 103-369/E2E 15; audit consoleErrors []; DB 16/16.
+
+## Pass #4.7 - kit files verbatim; custom rail reverted (2026-12-25)
 - User: "tinggal pakai dari ini loh C:\Users\warma\Downloads\ajocorp-admin". Reverted commit 30311c6 custom rail (AjocorpTheme hooks, theme-seg wrapper, circular/rail CSS, Dashboard icon override, resource icon swaps, sidebar-foot hook removed).
 - Copied from kit verbatim: app/Support/AjocorpTheme.php, resources/views/filament/hooks/theme-seg.blade.php, app/Observers/InquiryObserver.php. Verified hash parity: 11/15 kit files SAME (Login.php, AvatarColumn, routes/ajocorp.php, hooks tabs/theme-seg/scene?, dashboard pages?, etc. — see list); 5 diffs remain for runtime only: Dashboard.php (DashboardData Rp math), dashboard.blade.php (Rp prefix + status labels), AuthFlowController.php (QR approve array-union bug), scene.blade.php (Vite port for strict CSP), login.blade.php (data-ajo-dive instead of inline onclick for CSP). Kit ajocorp.css untouched.
 - kit verbatim files also still byte-identical: tabs, theme-seg, AvatarColumn, routes, login.php class, qr-approve, Manage*.php modal pages.

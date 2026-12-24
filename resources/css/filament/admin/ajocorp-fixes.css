@@ -656,10 +656,37 @@
    clipped to a sliver. Stack the two icons vertically while collapsed, row when
    the rail expands on hover/focus. */
 @media (min-width: 1024px) {
+    /* Collapsed 56px rail: the kit's 76px pill toggle was clipped. Stack two
+       40px circles with the active theme filled so it fits the rail cleanly; on
+       hover the rail expands and the kit's original pill toggle returns. */
     .fi-sidebar:not(:hover):not(:focus-within) .ajo-tseg {
         flex-direction: column;
+        gap: 6px;
         width: fit-content;
-        margin-inline: auto;
+        margin: 8px auto 4px;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .fi-sidebar:not(:hover):not(:focus-within) .ajo-tseg button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50% !important;
+        background: transparent;
+        box-shadow: none;
+        color: var(--mut);
+    }
+
+    .fi-sidebar:not(:hover):not(:focus-within) .ajo-tseg button:hover {
+        background: var(--soft);
+        color: var(--ink);
+    }
+
+    .fi-sidebar:not(:hover):not(:focus-within) .ajo-tseg button.on {
+        background: linear-gradient(135deg, var(--acc), var(--acc2)) !important;
+        color: var(--onacc) !important;
+        box-shadow: 0 8px 18px -8px var(--glow);
     }
 
     .fi-sidebar:not(:hover):not(:focus-within) .fi-sidebar-item-btn {
