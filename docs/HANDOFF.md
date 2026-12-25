@@ -1,10 +1,15 @@
 # Ajocorp Redesign & Architecture Handoff
 
-> **Status**: Pass #4.8 complete (latest): fixed clipped theme toggle in the 56px collapsed rail (kit's 76px pill overflowed): collapsed state now stacks two 40px circles, active theme filled teal, neutral when inactive; hover restores the kit's pill toggle. Everything else stays kit files verbatim (11/15 same; 5 runtime diffs). Tests green: PHPUnit 103/369, JS 9, E2E 15, build; audit consoleErrors[].
+> **Status**: Pass #4.9 complete (latest): rail rebuilt from the user's reference screenshot — 56px capsule, 44px circular buttons: theme sun (active teal circle) / moon + divider, nav = grid (Overview), envelope (Inquiries), layers (Projects, Square3Stack3d), document (Services), sun/settings (Site Settings), users (Team Members), divider, help (?) + sign-out. Collapsed rail; hover expands to kit rows with labels. Tests green: PHPUnit 103/369, JS 9, E2E 15, build; audit clean.
 >
 > **Protocol**: `AGENTS.md` + `docs/PROTOCOL.md` are mandatory every session (update HANDOFF + TRACE + Memorix + verify). Repo is on `origin/main` (`https://github.com/ZahwaNovario/Ajocorp`), latest code commit `07fef08`; worktree clean. Worktree is detached HEAD (`main` held by `D:/playgrounds/Ajocorp`), push with `git push origin HEAD:main`. `AGENTS.md` is git-ignored; `.mimosa/` ignored.
 
-## Pass #4.8 (latest) - rail theme toggle fits 56px (2026-12-25)
+## Pass #4.9 (latest) - rail matches reference screenshot (2026-12-25)
+- Reference screenshot recovered from session (114x544): rail 56x477, 44px circles; theme sun (teal active) over moon; divider; grid (active teal circle), envelope, layers (square-3-stack-3d), document, sun-like settings, users; divider; question mark; sign-out; pitch 44px, dividers 26px wide.
+- Implemented: Dashboard nav icon OutlinedSquares2x2; Inquiries OutlinedEnvelope; Projects OutlinedSquare3Stack3d; Services OutlinedDocumentText; SiteSettings OutlinedSun (matches reference glyph); Team OutlinedUsers. AjocorpTheme: theme-seg at SIDEBAR_START + new SIDEBAR_FOOTER hook (sidebar-foot.blade.php: help mailto, sign-out POST). CSS in ajocorp-fixes.css: 44px circular buttons (active teal gradient circle), transparent top toggle, ::after divider, footer divider+buttons, hover expand rows with labels; mobile drawer with top toggle row and footer row.
+- Verified: rail crop storage/app/refrail/rail.png (44px circles, 44 pitch, dividers), hover2.png, mobile-drawer.png; all 6 nav clicks route; build/JS 9/PHPUnit 103-369/E2E 15; audit consoleErrors []; DB 16/16.
+
+## Pass #4.8 - rail theme toggle fits 56px (2026-12-25)
 - User screenshot: kit's bottom theme toggle clipped inside the collapsed 56px rail (active sun white oval + moon in a sliced pill).
 - Fix (ajocorp-fixes.css, desktop collapsed only): `.ajo-tseg` transparent, column, gap 6; buttons 40x40 circle; active (`.on`) teal gradient circle with onacc icon; hover keeps kit's original horizontal soft-pill toggle.
 - Verified crop: storage/app/kitrail/kit-rail2.png (seg 40x86, buttons 40x40, no clip), hover: kit-hover2.png; build/JS 9/PHPUnit 103-369/E2E 15; audit consoleErrors []; DB 16/16.

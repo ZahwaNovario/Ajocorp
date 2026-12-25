@@ -161,3 +161,6 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 
 ## Pass #4.8 - collapsed rail theme toggle fix (2026-12-25)
 - Screenshot showed kit toggle clipped in 56px rail; collapsed state restyled to two 40px stacked circles (active teal), hover restores kit pill. Verified crop/hover, tests green, audit clean.
+
+## Pass #4.9 - rail rebuilt from reference screenshot (2026-12-25)
+- Recovered reference image from session attachments, measured (rail 56, circles 44, pitch 44). Implemented icons + hooks + CSS; hover/mobile verified; tests green.
