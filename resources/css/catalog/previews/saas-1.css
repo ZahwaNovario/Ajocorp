@@ -1,0 +1,1071 @@
+.atur [hidden] {
+  display: none !important;
+}
+
+.atur {
+  min-height: 100dvh;
+  position: relative;
+}
+
+/*  === Global typography (tnum for numbers) ===  */
+.atur .tnum,.atur [style*="tabular-nums"] {
+  font-feature-settings: "tnum" 1, "lnum" 1, "ss01" 1;
+}
+
+/*  === Cover — SAMPUL ===  */
+.atur-sampul {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8rem 1.5rem 4rem;
+  border-bottom: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+}
+
+.atur-sampul__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .atur-sampul__grid {
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 4rem;
+}
+
+}
+
+.atur-sampul__main {
+  max-width: 60ch;
+  position: relative;
+  z-index: 2;
+}
+
+.atur-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tmpl-accent);
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+}
+
+.atur-eyebrow--center {
+  display: block;
+  text-align: center;
+}
+
+.atur-eyebrow--light {
+  color: var(--tmpl-surface);
+  border-bottom-color: color-mix(in oklch, var(--tmpl-surface) 25%, transparent);
+}
+
+.atur-h1 {
+  font-size: var(--tmpl-h1);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  font-variation-settings: "opsz" 96;
+  margin: 0 0 2rem;
+}
+
+.atur-h1__line {
+  display: block;
+}
+
+.atur-h1__line--italic {
+  font-style: italic;
+}
+
+.atur-h1__line--regular {
+  font-style: normal;
+}
+
+.atur-lede {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+  max-width: 50ch;
+  opacity: 0.78;
+  margin: 0 0 2rem;
+}
+
+.atur-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.atur-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  border: 1px solid transparent;
+  transition: background-color 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.atur-btn--primary {
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+}
+
+.atur-btn--primary:hover {
+  transform: translateY(-1px);
+}
+
+.atur-btn--ghost {
+  background: transparent;
+  color: var(--tmpl-fg);
+  border-color: color-mix(in oklch, currentColor 25%, transparent);
+}
+
+.atur-btn--ghost:hover {
+  background: color-mix(in oklch, currentColor 5%, transparent);
+  border-color: color-mix(in oklch, currentColor 40%, transparent);
+}
+
+.atur-byline {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  font-family: var(--tmpl-font-mono);
+}
+
+/*  Margin — the editorial signature  */
+.atur-sampul__margin {
+  position: relative;
+  border-left: 1px solid color-mix(in oklch, currentColor 12%, transparent);
+  padding-left: 1.5rem;
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+@media (min-width: 1024px) {
+  .atur-sampul__margin {
+  display: flex;
+}
+
+}
+
+.atur-sampul__page {
+  font-weight: 600;
+}
+
+.atur-sampul__line {
+  width: 100%;
+  height: 80px;
+  display: block;
+}
+
+.atur-sampul__meta {
+  font-size: 9px;
+  opacity: 0.6;
+}
+
+/*  === Lede — SPREAD 2 ===  */
+.atur-lede-section {
+  padding: 8rem 1.5rem;
+  border-bottom: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+}
+
+.atur-lede-wrap {
+  max-width: 36rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.atur-lede-large {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+/*  === Pull-quote — SPREAD 3 ===  */
+.atur-pullquote-section {
+  padding: 8rem 1.5rem;
+  text-align: center;
+  background: color-mix(in oklch, var(--tmpl-accent) 4%, var(--tmpl-bg));
+  border-bottom: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+}
+
+.atur-pullquote {
+  max-width: 50rem;
+  margin: 0 auto 1.5rem;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--tmpl-accent);
+  padding: 0;
+  border: 0;
+}
+
+.atur-pullquote-attr {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin: 0;
+}
+
+/*  === Section heads ===  */
+.atur-section-head {
+  max-width: 50rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.atur-section-head h2 {
+  font-size: var(--tmpl-h2);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+
+.atur-section-head h2 em {
+  font-style: italic;
+  color: var(--tmpl-accent);
+}
+
+.atur-section-sub {
+  font-size: 1rem;
+  opacity: 0.7;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/*  === Daftar Isi — SPREAD 4 ===  */
+.atur-toc-section {
+  padding: 8rem 1.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  border-bottom: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+}
+
+.atur-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+}
+
+@media (min-width: 768px) {
+  .atur-toc {
+  grid-template-columns: 1fr 1fr;
+}
+
+}
+
+.atur-toc__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem 0.5rem;
+  border-bottom: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  cursor: default;
+  transition: background-color 200ms ease;
+}
+
+.atur-toc__item:hover {
+  background: color-mix(in oklch, currentColor 3%, transparent);
+}
+
+.atur-toc__num {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: var(--tmpl-accent);
+  padding-top: 0.25rem;
+  min-width: 2rem;
+}
+
+.atur-toc__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.atur-toc__code {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+}
+
+.atur-toc__title {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.atur-toc__arrow {
+  color: var(--tmpl-accent);
+  font-size: 18px;
+  padding-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+/*  === Kolom — SPREAD 5 (Pricing) ===  */
+.atur-kolom-section {
+  padding: 8rem 1.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  border-bottom: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+}
+
+.atur-calc {
+  background: var(--tmpl-surface);
+  border: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 0 auto 3rem;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .atur-calc {
+  grid-template-columns: 2fr 1fr;
+}
+
+}
+
+.atur-calc__row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.atur-calc__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.atur-calc__label > span {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.atur-calc__label > span strong {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1;
+  font-weight: 700;
+  color: var(--tmpl-accent);
+  font-family: var(--tmpl-font-mono);
+}
+
+.atur-calc__select,.atur-calc__billing button + button {
+  font: inherit;
+  font-size: 14px;
+}
+
+.atur-calc__select {
+  padding: 0.625rem 0.75rem;
+  background: var(--tmpl-bg);
+  color: var(--tmpl-fg);
+  border: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+  border-radius: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.atur-calc__slider {
+  width: 100%;
+  accent-color: var(--tmpl-accent);
+  height: 4px;
+}
+
+.atur-calc__billing {
+  display: inline-flex;
+  border: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+  border-radius: 6px;
+  padding: 2px;
+  align-self: flex-start;
+}
+
+.atur-calc__billing button {
+  padding: 0.4rem 0.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+}
+
+.atur-calc__billing button.active {
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+}
+
+.atur-calc__save {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, currentColor 12%, transparent);
+}
+
+.atur-calc__billing button.active .atur-calc__save {
+  background: color-mix(in oklch, var(--tmpl-bg) 20%, transparent);
+}
+
+.atur-calc__total {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 0 0 1.5rem;
+  border-left: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+}
+
+@media (max-width: 767px) {
+  .atur-calc__total {
+  padding: 1.5rem 0 0;
+  border-left: 0;
+  border-top: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+}
+
+}
+
+.atur-calc__total-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0 0 0.5rem;
+}
+
+.atur-calc__total-value {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin: 0 0 0.5rem;
+  color: var(--tmpl-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.atur-calc__total-note {
+  font-size: 12px;
+  opacity: 0.65;
+  margin: 0;
+}
+
+/*  Tier cards  */
+.atur-tiers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .atur-tiers {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+}
+
+.atur-tier {
+  position: relative;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-radius: 8px;
+  background: var(--tmpl-surface);
+  cursor: pointer;
+  transition: all 200ms ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.atur-tier:hover {
+  border-color: color-mix(in oklch, currentColor 25%, transparent);
+  transform: translateY(-2px);
+}
+
+.atur-tier--featured {
+  border-color: var(--tmpl-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--tmpl-accent) 18%, transparent);
+}
+
+.atur-tier--active {
+  border-color: var(--tmpl-accent);
+}
+
+.atur-tier__ribbon {
+  position: absolute;
+  top: -0.65rem;
+  left: 1.25rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--tmpl-accent);
+  color: var(--tmpl-bg);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.atur-tier__name {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  opacity: 0.55;
+  margin: 0 0 0.5rem;
+}
+
+.atur-tier__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0 0 0.25rem;
+  flex-wrap: wrap;
+}
+
+.atur-tier__price > span:first-child {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--tmpl-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.atur-tier__price > span:last-child {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+
+.atur-tier__audience {
+  font-size: 12px;
+  opacity: 0.65;
+  margin: 0 0 1.25rem;
+  line-height: 1.4;
+}
+
+.atur-tier__features {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.atur-tier__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.atur-tier__features li svg {
+  color: var(--tmpl-accent);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.atur-tier__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in oklch, currentColor 20%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tmpl-fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.atur-tier__cta--primary {
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+  border-color: var(--tmpl-fg);
+}
+
+.atur-tier__cta:hover {
+  transform: translateY(-1px);
+}
+
+/*  === Ilustrasi — SPREAD 6 ===  */
+.atur-ilustrasi-section {
+  position: relative;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--tmpl-fg) 0%, oklch(0.15 0.02 8) 100%);
+  color: var(--tmpl-surface);
+  display: flex;
+  align-items: center;
+  padding: 6rem 1.5rem;
+  overflow: hidden;
+}
+
+.atur-ilustrasi__inner {
+  max-width: 50rem;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.atur-ilustrasi__caption {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0 0 2.5rem;
+  color: var(--tmpl-surface);
+}
+
+.atur-ilustrasi__caption em {
+  font-style: italic;
+  color: var(--tmpl-surface);
+  opacity: 0.7;
+}
+
+.atur-ilustrasi__cloud {
+  display: block;
+  width: 100%;
+  height: 320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.atur-ilustrasi__meta {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin: 1.5rem 0 0;
+}
+
+/*  === Kolofon — SPREAD 7 ===  */
+.atur-kolofon-section {
+  padding: 8rem 1.5rem 0;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.atur-faq {
+  list-style: none;
+  margin: 0 0 5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+}
+
+.atur-faq__item {
+  border-bottom: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+}
+
+.atur-faq__btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.5rem 0.5rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.atur-faq__num {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  opacity: 0.5;
+  min-width: 1.75rem;
+  padding-top: 0.4rem;
+}
+
+.atur-faq__q {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.4;
+}
+
+.atur-faq__icon {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  color: var(--tmpl-accent);
+}
+
+.atur-faq__a {
+  padding: 0 0.5rem 1.5rem 2.75rem;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.atur-about {
+  padding: 4rem 0;
+  text-align: center;
+  border-top: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+  margin: 0 0 4rem;
+}
+
+.atur-about__text {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  max-width: 40rem;
+  margin: 0 auto;
+  font-style: italic;
+}
+
+.atur-about__text em {
+  color: var(--tmpl-accent);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/*  === Klien marquee ===  */
+.atur-marquee-section {
+  margin: 0 -1.5rem 4rem;
+  padding: 2rem 0 0;
+}
+
+.atur-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.atur-marquee__track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: atur-marquee 40s linear infinite;
+  padding: 1rem 1.5rem;
+}
+
+.atur-marquee:hover .atur-marquee__track {
+  animation-play-state: paused;
+}
+
+.atur-marquee__item {
+  flex-shrink: 0;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid color-mix(in oklch, currentColor 12%, transparent);
+  border-radius: 8px;
+  min-width: 220px;
+  transition: border-color 200ms ease;
+}
+
+.atur-marquee__item:hover {
+  border-color: color-mix(in oklch, var(--tmpl-accent) 35%, transparent);
+}
+
+.atur-marquee__name {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.atur-marquee__city {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0 0 0.25rem;
+}
+
+.atur-marquee__note {
+  font-size: 11px;
+  opacity: 0.7;
+  margin: 0;
+  line-height: 1.4;
+}
+
+@keyframes atur-marquee {
+  to {
+  transform: translateX(-50%);
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atur-marquee__track {
+  animation: none;
+  flex-wrap: wrap;
+}
+
+}
+
+/*  === Referral ===  */
+.atur-referral {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border-top: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  margin: 0 -1.5rem 0;
+}
+
+.atur-referral__text {
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 0 0 1rem;
+}
+
+.atur-referral__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.25rem;
+  background: var(--tmpl-surface);
+  color: var(--tmpl-fg);
+  border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
+  border-radius: 8px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--tmpl-font-mono);
+  transition: all 200ms ease;
+}
+
+.atur-referral__code:hover {
+  border-color: var(--tmpl-accent);
+  background: var(--tmpl-bg);
+}
+
+/*  === Colophon ===  */
+.atur-colophon {
+  padding: 2.5rem 0 6rem;
+  text-align: center;
+}
+
+.atur-colophon p {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin: 0 0 0.5rem;
+}
+
+.atur-colophon__cookie {
+  font-size: 9px !important;
+  opacity: 0.35 !important;
+  letter-spacing: 0.14em !important;
+}
+
+/*  === Demo modal ===  */
+.atur-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.atur-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 95;
+  transform: translate(-50%, -50%);
+  width: min(480px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: var(--tmpl-bg);
+  color: var(--tmpl-fg);
+  border: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-radius: 10px;
+  padding: 2rem;
+}
+
+.atur-modal__close {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.atur-modal__close:hover {
+  background: color-mix(in oklch, currentColor 5%, transparent);
+}
+
+.atur-modal h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.5rem;
+}
+
+.atur-modal__sub {
+  font-size: 13px;
+  opacity: 0.7;
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+
+.atur-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.atur-modal__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.atur-modal__form label > span {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.atur-modal__form input,.atur-modal__form select {
+  padding: 0.65rem 0.75rem;
+  background: var(--tmpl-surface);
+  color: var(--tmpl-fg);
+  border: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.atur-modal__form input:focus,.atur-modal__form select:focus {
+  outline: 0;
+  border-color: var(--tmpl-accent);
+}
+
+.atur-modal__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  height: 44px;
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.atur-modal__submit:hover {
+  opacity: 0.9;
+}
+
+/*  === Toast ===  */
+.atur-toast {
+  position: fixed;
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 0.6rem 1.25rem;
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.atur-faq__item--open .atur-faq__icon-plus,
+.atur-faq__item:not(.atur-faq__item--open) .atur-faq__icon-minus {
+  display: none;
+}
+
+.tmpl-nav__theme .atur-theme-icon-moon {
+  display: none;
+}
+
+html.dark .tmpl-nav__theme .atur-theme-icon-sun {
+  display: none;
+}
+
+html.dark .tmpl-nav__theme .atur-theme-icon-moon {
+  display: inline-block;
+}
+

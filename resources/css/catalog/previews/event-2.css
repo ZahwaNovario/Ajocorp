@@ -1,0 +1,120 @@
+/* NadaFest 2026 - event-2 preview styles */
+
+:where([data-preview-root='event-2']) :is(h1, h2, h3, h4) {
+    font-family: inherit;
+    font-style: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    color: inherit;
+    text-wrap: inherit;
+}
+
+[data-preview-root='event-2'] .nad-h1 {
+    font-family: var(--tmpl-font-display);
+    font-size: var(--tmpl-h1);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    font-style: normal;
+    color: var(--tmpl-fg);
+}
+
+[data-preview-root='event-2'] .nad-h2 {
+    font-family: var(--tmpl-font-display);
+    font-size: var(--tmpl-h2);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-style: normal;
+    color: var(--tmpl-fg);
+}
+
+[data-preview-root='event-2'] .nad-night-pill {
+    background: color-mix(in srgb, var(--tmpl-fg) 6%, transparent);
+    color: var(--tmpl-muted);
+    border: 1px solid color-mix(in srgb, var(--tmpl-fg) 10%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-night-pill[aria-pressed='true'] {
+    background: var(--tmpl-accent);
+    color: var(--tmpl-accent-fg);
+    border-color: transparent;
+}
+
+[data-preview-root='event-2'] .nad-night-short {
+    background: color-mix(in srgb, var(--tmpl-fg) 5%, transparent);
+    color: var(--tmpl-muted);
+    border: 1px solid color-mix(in srgb, var(--tmpl-fg) 10%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-night-short[aria-pressed='true'] {
+    background: var(--tmpl-accent);
+    color: var(--tmpl-accent-fg);
+    border-color: transparent;
+}
+
+[data-preview-root='event-2'] .nad-act:hover {
+    background: color-mix(in srgb, var(--tmpl-accent) 5%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-slot {
+    background: color-mix(in srgb, var(--tmpl-fg) 2%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tmpl-fg) 5%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-slot--act {
+    background: color-mix(in srgb, var(--tmpl-fg) 6%, transparent);
+    border-color: color-mix(in srgb, var(--tmpl-fg) 8%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-slot--headliner {
+    background: color-mix(in srgb, var(--tmpl-accent) 15%, transparent);
+    border-color: color-mix(in srgb, var(--tmpl-accent) 30%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-slot__name {
+    color: var(--tmpl-fg);
+}
+
+[data-preview-root='event-2'] .nad-slot__name--headliner {
+    color: var(--tmpl-accent);
+}
+
+[data-preview-root='event-2'] .nad-tier {
+    background: var(--tmpl-surface);
+    border: 1px solid color-mix(in srgb, var(--tmpl-fg) 10%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-tier[data-selected='true'] {
+    background: color-mix(in srgb, var(--tmpl-accent) 8%, transparent);
+    border: 2px solid color-mix(in srgb, var(--tmpl-accent) 40%, transparent);
+    transform: scale(1.01);
+}
+
+[data-preview-root='event-2'] .nad-tier__name {
+    color: var(--tmpl-muted);
+}
+
+[data-preview-root='event-2'] .nad-tier[data-selected='true'] .nad-tier__name {
+    color: var(--tmpl-accent);
+}
+
+[data-preview-root='event-2'] .nad-tier__cta {
+    background: color-mix(in srgb, var(--tmpl-fg) 8%, transparent);
+    color: var(--tmpl-fg);
+    border: 1px solid color-mix(in srgb, var(--tmpl-fg) 15%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-tier[data-selected='true'] .nad-tier__cta {
+    background: var(--tmpl-accent);
+    color: var(--tmpl-accent-fg);
+    border-color: transparent;
+}
+
+[data-preview-root='event-2'] .nad-faq[data-open='true'] {
+    background: color-mix(in srgb, var(--tmpl-fg) 4%, transparent);
+}
+
+[data-preview-root='event-2'] .nad-faq[data-open='true'] .nad-faq__chev {
+    transform: rotate(180deg);
+}

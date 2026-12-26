@@ -1,0 +1,14 @@
+/* Sinau Koding uses Tailwind utilities in the markup; only preview-scoped resets live here. */
+
+[data-preview-root="membership-2"] :where(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: inherit;
+  color: inherit;
+  text-wrap: wrap;
+}
+
+[data-preview-root="membership-2"] [data-faq-answer][hidden] {
+  display: none;
+}

@@ -1,0 +1,64 @@
+.idx-page {
+    min-height: 100vh;
+}
+
+.idx-page [hidden] {
+    display: none !important;
+}
+
+/* Neutralise global heading rules so the template's own type scale wins. */
+.idx-page :where(h1, h2, h3, h4) {
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+}
+
+/* Brutalist: zero border radius everywhere */
+.idx-page,
+.idx-page *,
+.idx-page *::before,
+.idx-page *::after {
+    border-radius: 0 !important;
+}
+
+/* Glitch hover effect on case cards */
+.case-card:hover {
+    background: color-mix(in srgb, var(--idx-accent) 4%, transparent);
+}
+
+.case-card:hover h3 {
+    color: var(--idx-accent);
+    transition: color 150ms ease;
+}
+
+/* Glitch animation */
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 1px); }
+    40% { transform: translate(2px, -1px); }
+    60% { transform: translate(-1px, -1px); }
+    80% { transform: translate(1px, 2px); }
+    100% { transform: translate(0); }
+}
+
+.glitch-overlay {
+    animation: glitch 100ms steps(2) infinite;
+}
+
+/* Client hover */
+.client-item:hover {
+    color: var(--idx-accent) !important;
+    border-color: var(--idx-accent) !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+    .idx-page section {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}

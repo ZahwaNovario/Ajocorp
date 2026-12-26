@@ -2,11 +2,15 @@
 
 namespace Tests\Feature\Security;
 
+use App\Filament\Resources\CatalogCategories\CatalogCategoryResource;
+use App\Filament\Resources\CatalogItems\CatalogItemResource;
 use App\Filament\Resources\Inquiries\InquiryResource;
 use App\Filament\Resources\Projects\ProjectResource;
 use App\Filament\Resources\Services\ServiceResource;
 use App\Filament\Resources\SiteSettings\SiteSettingResource;
 use App\Filament\Resources\TeamMembers\TeamMemberResource;
+use App\Models\CatalogCategory;
+use App\Models\CatalogItem;
 use App\Models\Inquiry;
 use App\Models\Project;
 use App\Models\Service;
@@ -37,7 +41,24 @@ class AuthorizationPolicyTest extends TestCase
             'is_active' => true,
         ]);
 
+        $category = CatalogCategory::query()->create([
+            'name' => 'Company Website',
+            'slug' => 'company-website',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
         return [
+            'catalogCategory' => $category,
+            'catalogItem' => CatalogItem::query()->create([
+                'catalog_category_id' => $category->id,
+                'title' => 'Company Profile Starter',
+                'slug' => 'company-profile-starter',
+                'summary' => 'A starting point for company sites.',
+                'status' => 'published',
+                'is_featured' => false,
+                'sort_order' => 1,
+            ]),
             'project' => Project::query()->create([
                 'title' => 'Project',
                 'slug' => 'project',
@@ -78,6 +99,8 @@ class AuthorizationPolicyTest extends TestCase
         $this->assertTrue(Gate::forUser($admin)->allows('update', $records['siteSetting']));
         $this->assertTrue(Gate::forUser($admin)->allows('viewAny', TeamMember::class));
         $this->assertTrue(Gate::forUser($admin)->allows('delete', $records['teamMember']));
+        $this->assertTrue(Gate::forUser($admin)->allows('delete', $records['catalogItem']));
+        $this->assertTrue(Gate::forUser($admin)->allows('delete', $records['catalogCategory']));
     }
 
     public function test_editor_can_manage_content_but_cannot_delete_or_access_admin_only_resources(): void
@@ -102,6 +125,11 @@ class AuthorizationPolicyTest extends TestCase
         $this->assertFalse(Gate::forUser($editor)->allows('update', $records['siteSetting']));
         $this->assertFalse(Gate::forUser($editor)->allows('viewAny', TeamMember::class));
         $this->assertFalse(Gate::forUser($editor)->allows('update', $records['teamMember']));
+
+        $this->assertTrue(Gate::forUser($editor)->allows('update', $records['catalogItem']));
+        $this->assertTrue(Gate::forUser($editor)->allows('update', $records['catalogCategory']));
+        $this->assertFalse(Gate::forUser($editor)->allows('delete', $records['catalogItem']));
+        $this->assertFalse(Gate::forUser($editor)->allows('delete', $records['catalogCategory']));
     }
 
     public function test_member_has_no_admin_panel_permissions(): void
@@ -126,6 +154,8 @@ class AuthorizationPolicyTest extends TestCase
         $this->assertTrue(ProjectResource::canDelete($records['project']));
         $this->assertTrue(SiteSettingResource::canAccess());
         $this->assertTrue(TeamMemberResource::canAccess());
+        $this->assertTrue(CatalogItemResource::canAccess());
+        $this->assertTrue(CatalogCategoryResource::canAccess());
 
         $editor = $this->userWithRole(User::ROLE_EDITOR);
         $this->actingAs($editor);
@@ -136,5 +166,9 @@ class AuthorizationPolicyTest extends TestCase
         $this->assertTrue(InquiryResource::canEdit($records['inquiry']));
         $this->assertFalse(SiteSettingResource::canAccess());
         $this->assertFalse(TeamMemberResource::canAccess());
+        $this->assertTrue(CatalogItemResource::canAccess());
+        $this->assertTrue(CatalogCategoryResource::canAccess());
+        $this->assertFalse(CatalogItemResource::canDelete($records['catalogItem']));
+        $this->assertFalse(CatalogCategoryResource::canDelete($records['catalogCategory']));
     }
 }

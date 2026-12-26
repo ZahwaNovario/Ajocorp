@@ -13,6 +13,7 @@ $contactLocation = $settings['contact_location'] ?? 'Surabaya, Indonesia';
 
 $navLinks = [
     ['label' => 'Work', 'href' => route('projects.index'), 'active' => request()->routeIs('projects.*'), 'desc' => 'Selected projects'],
+    ['label' => 'Catalog', 'href' => route('catalog.index'), 'active' => request()->routeIs('catalog.*'), 'desc' => 'Ready-made starting points'],
     ['label' => 'Services', 'href' => route('services.index'), 'active' => request()->routeIs('services.*'), 'desc' => 'What we build'],
     ['label' => 'Process', 'href' => route('process.index'), 'active' => request()->routeIs('process.*'), 'desc' => 'How a project runs'],
     ['label' => 'Studio', 'href' => route('studio.index'), 'active' => request()->routeIs('studio.*'), 'desc' => 'Who you talk to'],

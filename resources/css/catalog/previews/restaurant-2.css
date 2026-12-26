@@ -1,0 +1,977 @@
+/* Kopi Rumah - restaurant-2 preview styles */
+
+[data-preview-root="restaurant-2"] :where(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: inherit;
+  color: inherit;
+  text-wrap: wrap;
+}
+
+.kopi {
+  min-height: 100dvh;
+  position: relative;
+}
+
+.kopi .skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  padding: 0.5rem 1rem;
+  background: var(--tmpl-accent);
+  color: var(--tmpl-accent-fg);
+  z-index: 100;
+  font-size: 14px;
+}
+
+.kopi .skip-link:focus {
+  top: 0;
+}
+
+/* ============================================================
+   NAV RIGHT (hours + cart)
+   ============================================================ */
+
+.kopi-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.kopi-nav-hours {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .kopi-nav-hours {
+    display: inline-flex;
+  }
+}
+
+.kopi-nav-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.kopi-nav-dot--open {
+  background: #4ade80;
+  animation: kopi-pulse 1.6s ease-in-out infinite;
+}
+
+.kopi-nav-dot--closed {
+  background: var(--tmpl-muted);
+}
+
+@keyframes kopi-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.kopi-nav-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--tmpl-border);
+  border-radius: 8px;
+  color: var(--tmpl-fg);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.kopi-nav-cart:hover {
+  background: var(--tmpl-surface);
+}
+
+.kopi-nav-cart__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tmpl-accent);
+  color: var(--tmpl-accent-fg);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.kopi-hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Ticker */
+.kopi-ticker {
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--tmpl-border);
+  padding: 0.625rem 0;
+  background: var(--tmpl-surface);
+}
+
+.kopi-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: kopi-ticker-scroll 40s linear infinite;
+  gap: 3rem;
+}
+
+.kopi-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tmpl-muted);
+}
+
+.kopi-ticker__dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--tmpl-accent);
+}
+
+@keyframes kopi-ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.kopi-hero__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: clamp(5rem, 10vh, 8rem) 2rem 3rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .kopi-hero__grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem;
+    padding: clamp(5rem, 10vh, 8rem) 3rem 3rem;
+  }
+}
+
+.kopi-hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+.kopi-hero__h1 {
+  font-family: var(--tmpl-font-display);
+  margin: 0 0 1.5rem;
+}
+
+.kopi-hero__sub {
+  font-family: var(--tmpl-font-body);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+  max-width: 38ch;
+  color: var(--tmpl-muted);
+  margin: 0 0 2rem;
+}
+
+.kopi-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.kopi-hero__meta {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.kopi-hero__cup-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.kopi-hero__cup-canvas {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 3/4;
+}
+
+.kopi-hero__cup-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.3;
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.kopi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 8px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 200ms ease, transform 180ms ease, box-shadow 200ms ease;
+}
+
+.kopi-btn--primary {
+  background: var(--tmpl-accent);
+  color: var(--tmpl-accent-fg);
+  border-color: var(--tmpl-accent);
+}
+
+.kopi-btn--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px oklch(72% 0.16 80 / 0.25);
+}
+
+.kopi-btn--primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.kopi-btn--ghost {
+  background: transparent;
+  color: var(--tmpl-fg);
+  border: 1px solid var(--tmpl-border);
+}
+
+.kopi-btn--ghost:hover {
+  background: var(--tmpl-surface);
+}
+
+.kopi-btn--sm {
+  padding: 0.625rem 1rem;
+  font-size: 12px;
+}
+
+.kopi-btn--full {
+  width: 100%;
+}
+
+/* ============================================================
+   SECTION HEADS
+   ============================================================ */
+
+.kopi-section-head {
+  max-width: 50rem;
+  margin: 0 0 2.5rem;
+  text-align: left;
+}
+
+.kopi-section-head h2 {
+  margin: 0 0 0.5rem;
+}
+
+.kopi-section-sub {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin: 0;
+}
+
+/* ============================================================
+   MENU
+   ============================================================ */
+
+.kopi-menu {
+  padding: clamp(3rem, 6vw, 6rem) 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  border-top: 1px solid var(--tmpl-border);
+}
+
+.kopi-menu__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+}
+
+.kopi-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--tmpl-border);
+  background: transparent;
+  color: var(--tmpl-muted);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.kopi-pill--active {
+  background: var(--tmpl-accent);
+  color: var(--tmpl-accent-fg);
+  border-color: var(--tmpl-accent);
+}
+
+.kopi-pill:hover:not(.kopi-pill--active) {
+  border-color: var(--tmpl-muted);
+  color: var(--tmpl-fg);
+}
+
+.kopi-menu__count {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.35;
+  margin: 0 0 2.5rem;
+}
+
+.kopi-menu__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .kopi-menu__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kopi-menu__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Menu card */
+.kopi-menu-card {
+  background: var(--tmpl-surface);
+  border: 1px solid var(--tmpl-border);
+  border-radius: 8px;
+  padding: clamp(20px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.kopi-menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px oklch(20% 0.02 60 / 0.06);
+}
+
+.kopi-menu-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kopi-menu-card__cat {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.kopi-menu-card__tag {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--tmpl-accent-soft);
+  color: var(--tmpl-accent);
+  font-weight: 600;
+}
+
+.kopi-menu-card__name {
+  font-family: var(--tmpl-font-display);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.kopi-menu-card__desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tmpl-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.kopi-menu-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--tmpl-border);
+}
+
+.kopi-menu-card__price {
+  font-family: var(--tmpl-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.kopi-menu-card__add {
+  padding: 0.4rem 0.875rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 200ms ease, transform 180ms ease;
+}
+
+.kopi-menu-card__add:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Menu transition */
+.kopi-menu-fade-enter-active {
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.kopi-menu-fade-leave-active {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.kopi-menu-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.kopi-menu-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.kopi-menu-fade-move {
+  transition: transform 280ms ease;
+}
+
+/* Cart bar */
+.kopi-menu__cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.5rem;
+  background: var(--tmpl-surface-elevated);
+  border-top: 1px solid var(--tmpl-border);
+  box-shadow: 0 -4px 20px oklch(0% 0 0 / 0.06);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   LINK
+   ============================================================ */
+
+.kopi-link {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tmpl-accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--tmpl-accent);
+  transition: border-color 200ms ease;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.kopi-link:hover {
+  border-color: transparent;
+}
+
+/* ============================================================
+   TENTANG
+   ============================================================ */
+
+.kopi-tentang {
+  padding: clamp(3rem, 6vw, 6rem) 2rem;
+  border-top: 1px solid var(--tmpl-border);
+}
+
+.kopi-tentang__grid {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .kopi-tentang__grid {
+    grid-template-columns: 7fr 4fr;
+    gap: 3rem;
+  }
+}
+
+.kopi-tentang__lead {
+  font-family: var(--tmpl-font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0 0 1rem;
+}
+
+.kopi-tentang__text p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tmpl-muted);
+  margin: 0 0 1rem;
+}
+
+.kopi-tentang__text p:last-child {
+  margin-bottom: 0;
+}
+
+.kopi-tentang__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-content: start;
+  padding-top: 0.5rem;
+}
+
+.kopi-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kopi-fact__num {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tmpl-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.kopi-fact__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   LOKASI
+   ============================================================ */
+
+.kopi-lokasi {
+  padding: clamp(3rem, 6vw, 6rem) 2rem;
+  border-top: 1px solid var(--tmpl-border);
+}
+
+.kopi-lokasi__grid {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .kopi-lokasi__grid {
+    grid-template-columns: 6fr 4fr;
+    gap: 3rem;
+  }
+}
+
+.kopi-lokasi__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kopi-lokasi__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kopi-lokasi__label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.kopi-lokasi__item p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.kopi-lokasi__hours-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   GALERI
+   ============================================================ */
+
+.kopi-galeri {
+  padding: clamp(3rem, 6vw, 6rem) 2rem;
+  border-top: 1px solid var(--tmpl-border);
+}
+
+.kopi-galeri__grid {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .kopi-galeri__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kopi-galeri__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kopi-galeri__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kopi-galeri__img {
+  aspect-ratio: 4/3;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.kopi-galeri__label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  background: var(--tmpl-surface-elevated);
+  padding: 0.25rem 0.625rem;
+  border-radius: 8px;
+}
+
+.kopi-galeri__caption {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--tmpl-muted);
+  margin: 0;
+  padding: 0 0.25rem;
+}
+
+.kopi-galeri__cta {
+  text-align: left;
+  margin-top: 2rem;
+}
+
+/* ============================================================
+   RESERVASI
+   ============================================================ */
+
+.kopi-reservasi {
+  padding: clamp(3rem, 6vw, 6rem) 2rem;
+  border-top: 1px solid var(--tmpl-border);
+}
+
+.kopi-reservasi__grid {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .kopi-reservasi__grid {
+    grid-template-columns: 3fr 2fr;
+    gap: 3rem;
+  }
+}
+
+.kopi-reservasi__note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kopi-reservasi__note p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--tmpl-muted);
+  margin: 0;
+}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+
+.kopi-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.kopi-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .kopi-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.kopi-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.kopi-form__label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.kopi-form__input {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  background: transparent;
+  border: 1px solid var(--tmpl-border);
+  border-radius: 8px;
+  color: var(--tmpl-fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  transition: border-color 200ms ease;
+  box-sizing: border-box;
+}
+
+.kopi-form__input:focus {
+  outline: none;
+  border-color: var(--tmpl-accent);
+}
+
+.kopi-form__input--textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* Chips */
+.kopi-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.kopi-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--tmpl-border);
+  background: transparent;
+  color: var(--tmpl-muted);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.kopi-chip--active {
+  background: var(--tmpl-accent);
+  color: var(--tmpl-accent-fg);
+  border-color: var(--tmpl-accent);
+}
+
+.kopi-chip:hover:not(.kopi-chip--active) {
+  border-color: var(--tmpl-muted);
+}
+
+/* Stepper */
+.kopi-form__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  align-self: flex-start;
+}
+
+.kopi-stepper__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--tmpl-border);
+  background: transparent;
+  color: var(--tmpl-fg);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.kopi-stepper__btn:hover:not(:disabled) {
+  background: var(--tmpl-surface);
+}
+
+.kopi-stepper__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.kopi-stepper__val {
+  font-family: var(--tmpl-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  min-width: 2ch;
+  text-align: center;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .kopi-ticker__track {
+    animation: none;
+  }
+
+  .kopi-nav-dot--open {
+    animation: none;
+  }
+
+  .kopi-menu-fade-enter-active,
+  .kopi-menu-fade-leave-active,
+  .kopi-menu-fade-move {
+    transition: none;
+  }
+}
+
+/* Readability fixes: darker accent ink on light paper surfaces */
+.kopi-link,
+.kopi-menu-card__tag,
+.kopi-fact__num,
+.tmpl-nav__brand-text,
+.tmpl-map__btn {
+    color: oklch(45% 0.12 70);
+}
+
+.kopi-link {
+    border-bottom-color: oklch(45% 0.12 70);
+}
+
+.kopi-link:hover {
+    color: oklch(35% 0.10 65);
+    border-bottom-color: oklch(35% 0.10 65);
+}
+
+.tmpl-map__btn {
+    border-color: currentColor;
+}
+
+.kopi-menu__count,
+.kopi-hero__cup-label,
+.kopi-fact__label {
+    opacity: 0.72;
+}
+
+/* Readability fixes: secondary metadata */
+.kopi-hero__meta,
+.kopi-section-sub,
+.kopi-menu-card__cat,
+.kopi-lokasi__label {
+    opacity: 0.7;
+}
+
+/* Readability fixes: disabled button */
+.kopi-btn--primary:disabled {
+    opacity: 0.55;
+}

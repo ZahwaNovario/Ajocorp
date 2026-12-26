@@ -1,2 +1,5 @@
 *
 !.gitignore
+!catalog/
+!catalog/thumbnails/
+!catalog/thumbnails/*.jpg

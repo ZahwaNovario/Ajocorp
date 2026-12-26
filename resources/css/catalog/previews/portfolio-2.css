@@ -1,0 +1,696 @@
+/* ============ BASE ============ */
+.daida-page {
+    min-height: 100vh;
+    font-family: var(--tmpl-font-body);
+    color: var(--tmpl-fg);
+    background: var(--tmpl-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+.daida-page [hidden] {
+    display: none !important;
+}
+
+/* Neutralise global heading rules so the template's own type scale wins. */
+.daida-page :where(h1, h2, h3, h4) {
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+}
+
+.daida-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 5vw, 96px);
+}
+
+.daida-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 1rem;
+}
+
+.daida-section {
+    padding: clamp(5rem, 10vw, 8rem) 0;
+}
+
+.daida-section__header {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.daida-section__title {
+    font-family: var(--tmpl-font-display);
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+/* ============ BUTTONS ============ */
+.daida-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 1.75rem;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: opacity 200ms ease, transform 200ms ease;
+    cursor: pointer;
+    border: 0;
+}
+
+.daida-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.daida-btn--primary {
+    color: #fff;
+}
+
+.daida-btn--ghost {
+    background: transparent;
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    color: inherit;
+}
+
+.daida-btn--ghost:hover {
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
+    opacity: 1;
+}
+
+/* ============ HERO ============ */
+.daida-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.daida-hero__canvas-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.18;
+}
+
+.daida-hero__canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.daida-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    padding: clamp(6rem, 12vw, 10rem) clamp(24px, 5vw, 96px) clamp(3rem, 6vw, 5rem);
+}
+
+.daida-hero__title {
+    margin: 0 0 1.5rem;
+}
+
+.daida-hero__sub {
+    font-size: clamp(1.05rem, 1.2vw, 1.15rem);
+    line-height: 1.65;
+    opacity: 0.7;
+    max-width: 520px;
+    margin: 0 0 0.75rem;
+}
+
+.daida-hero__tagline {
+    font-family: var(--tmpl-font-display);
+    font-style: italic;
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    opacity: 0.45;
+    margin: 0 0 2rem;
+    letter-spacing: -0.01em;
+}
+
+.daida-hero__ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Skeleton */
+.daida-hero__skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.daida-skel {
+    border-radius: 6px;
+    animation: pulse 1.8s ease-in-out infinite;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.daida-skel--label {
+    width: 140px;
+    height: 14px;
+}
+
+.daida-skel--h1 {
+    width: 80%;
+    height: 64px;
+}
+
+.daida-skel--body {
+    width: 100%;
+    height: 20px;
+}
+
+.daida-skel--short {
+    width: 60%;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* ============ FILTER ============ */
+.daida-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.daida-filter__btn {
+    padding: 0.5rem 1.1rem;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-family: var(--tmpl-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+.daida-filter__btn:hover {
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.daida-filter__btn--active {
+    color: #fff;
+}
+
+/* ============ CASES GRID ============ */
+.daida-cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 640px) {
+    .daida-cases-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .daida-cases-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 3rem;
+    }
+}
+
+.daida-case-card {
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 300ms ease, box-shadow 300ms ease;
+    cursor: pointer;
+    background: var(--tmpl-surface-elevated);
+}
+
+.daida-case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.daida-case-card__img {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.daida-case-card__img-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.4;
+}
+
+.daida-case-card__body {
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.daida-case-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.daida-case-card__tags {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.45;
+}
+
+.daida-case-card__year {
+    font-size: 11px;
+    opacity: 0.4;
+}
+
+.daida-case-card__title {
+    font-family: var(--tmpl-font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    line-height: 1.15;
+    margin: 0 0 0.35rem;
+    transition: color 200ms ease;
+}
+
+.daida-case-card:hover .daida-case-card__title {
+    color: var(--tmpl-accent);
+}
+
+.daida-case-card__client {
+    font-size: 13px;
+    opacity: 0.5;
+    margin: 0 0 0.6rem;
+}
+
+.daida-case-card__desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    opacity: 0.65;
+    margin: 0;
+}
+
+.daida-more {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+/* ============ SERVICES ============ */
+.daida-services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem 3rem;
+}
+
+@media (min-width: 640px) {
+    .daida-services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .daida-services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.daida-service {
+    padding: 1.75rem 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.daida-service__num {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    opacity: 0.35;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.daida-service__title {
+    font-family: var(--tmpl-font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.25rem;
+    margin: 0 0 0.6rem;
+    line-height: 1.2;
+}
+
+.daida-service__desc {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.6;
+    margin: 0;
+}
+
+/* ============ PROCESS ============ */
+.daida-process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+@media (min-width: 640px) {
+    .daida-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 4rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .daida-process-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.daida-step {
+    text-align: left;
+}
+
+.daida-step__num {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    opacity: 0.35;
+}
+
+.daida-step__line {
+    width: 32px;
+    height: 2px;
+    margin: 1rem 0;
+    border-radius: 1px;
+}
+
+.daida-step__title {
+    font-family: var(--tmpl-font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+}
+
+.daida-step__desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    opacity: 0.6;
+    margin: 0;
+}
+
+/* ============ CONVERSATIONS ============ */
+.daida-conversations-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .daida-conversations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.daida-conversation {
+    padding: 2rem;
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 6px;
+    background: var(--tmpl-surface-elevated);
+}
+
+.daida-conversation__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.daida-conversation__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.daida-conversation__name {
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0;
+}
+
+.daida-conversation__role {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin: 0.15rem 0 0;
+}
+
+.daida-conversation__topic {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.daida-conversation__excerpt {
+    font-family: var(--tmpl-font-display);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* ============ CLIENTS MARQUEE ============ */
+.daida-section--clients {
+    padding-bottom: 2rem;
+}
+
+/* ============ FAQ ============ */
+.daida-faq-list {
+    max-width: 720px;
+}
+
+.daida-faq-item {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.daida-faq-item__q {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    gap: 1rem;
+}
+
+.daida-faq-item__icon {
+    font-size: 20px;
+    font-weight: 300;
+    transition: transform 200ms ease;
+    flex-shrink: 0;
+    opacity: 0.4;
+}
+
+.daida-faq-item__icon--open {
+    transform: rotate(45deg);
+}
+
+.daida-faq-item__a {
+    overflow: hidden;
+}
+
+.daida-faq-item__a p {
+    font-size: 14px;
+    line-height: 1.65;
+    opacity: 0.65;
+    margin: 0 0 1.25rem;
+}
+
+/* ============ CONTACT ============ */
+.daida-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .daida-contact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.daida-contact__text {
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.65;
+    margin-bottom: 2rem;
+}
+
+.daida-contact__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.daida-contact__details strong {
+    font-family: var(--tmpl-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    font-weight: 600;
+}
+
+.daida-contact__details a {
+    text-decoration: none;
+}
+
+.daida-contact__details a:hover {
+    text-decoration: underline;
+}
+
+.daida-contact__form-wrap {
+    padding: 2rem;
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 6px;
+    background: var(--tmpl-surface-elevated);
+}
+
+/* ============ FAB ============ */
+.daida-fab {
+    position: fixed;
+    /* Sits above the shared WhatsApp FAB so both stay reachable. */
+    bottom: 5.25rem;
+    right: 1.25rem;
+    z-index: 50;
+}
+
+@media (max-width: 639px) {
+    .daida-fab {
+        right: 1rem;
+    }
+}
+
+.daida-fab__popup {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 12px;
+    width: 280px;
+    padding: 1.25rem;
+    background: var(--tmpl-surface-elevated);
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 6px;
+    box-shadow: 0 16px 48px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.daida-fab__title {
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 0 0.35rem;
+}
+
+.daida-fab__text {
+    font-size: 12px;
+    opacity: 0.6;
+    margin: 0 0 1rem;
+}
+
+.daida-fab__wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 200ms ease;
+}
+
+.daida-fab__wa:hover {
+    opacity: 0.9;
+}
+
+.daida-fab__btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px color-mix(in srgb, currentColor 15%, transparent);
+    transition: transform 200ms ease;
+}
+
+.daida-fab__btn:hover {
+    transform: scale(1.06);
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+    .daida-case-card:hover {
+        transform: none;
+    }
+
+    .daida-fab__btn:hover {
+        transform: none;
+    }
+
+    .daida-btn:hover {
+        transform: none;
+    }
+}
+
+/* Readability fixes for small placeholder metadata */
+.daida-service__num,
+.daida-step__num {
+    opacity: 0.52;
+}
+
+.daida-case-card__img-label {
+    opacity: 0.6;
+}
+
+/* Readability fixes: case metadata and tagline */
+.daida-case-card__year,
+.daida-case-card__tags,
+.daida-hero__tagline {
+    opacity: 0.72;
+}

@@ -1,0 +1,575 @@
+.db {
+  min-height: 100dvh;
+  position: relative;
+}
+
+.db .skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+  text-decoration: none;
+  transition: top 200ms ease;
+}
+
+.db .skip-link:focus {
+  top: 0;
+}
+
+.db-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.5;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.db-eyebrow--left {
+  text-align: left;
+}
+
+/* HERO - names + torus */
+.db-hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6.25rem 1.5rem 4rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in oklch, var(--tmpl-accent) 6%, transparent), transparent 55%),
+    var(--tmpl-bg);
+}
+
+.db-hero__torus {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.db-hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 36rem;
+}
+
+.db-hero__opening {
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.55;
+  margin: 0 0 0.6rem;
+}
+
+.db-hero__opening:last-of-type {
+  margin-bottom: 2.5rem;
+}
+
+.db-hero__names {
+  font-size: var(--tmpl-h1);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  margin: 0 0 2rem;
+  color: var(--tmpl-fg);
+}
+
+.db-hero__name {
+  display: block;
+}
+
+.db-hero__amp {
+  display: block;
+  font-size: 0.5em;
+  opacity: 0.35;
+  margin: 0.2em 0;
+  font-style: italic;
+}
+
+.db-hero__date {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.7;
+  margin: 0 0 0.4rem;
+}
+
+.db-hero__city {
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.4;
+  margin: 0 0 3rem;
+}
+
+.db-hero__countdown {
+  margin-top: 2rem;
+}
+
+/* CERITA - Timeline */
+.db-cerita {
+  padding: 6.25rem 1.5rem;
+  max-width: 38rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.db-cerita__title {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 3rem;
+  color: var(--tmpl-fg);
+}
+
+.db-cerita__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.db-cerita__item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.db-cerita__year {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  opacity: 0.5;
+  text-align: right;
+  padding-top: 0.4rem;
+}
+
+.db-cerita__text {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  margin: 0;
+  color: var(--tmpl-fg);
+  opacity: 0.8;
+}
+
+/* ACARA - 3 events */
+.db-acara {
+  padding: 6.25rem 1.5rem;
+  background: color-mix(in oklch, var(--tmpl-accent) 4%, var(--tmpl-bg));
+  text-align: left;
+}
+
+.db-acara__title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 3rem;
+  color: var(--tmpl-fg);
+  max-width: 32rem;
+}
+
+.db-acara__list {
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.db-acara__item {
+  position: relative;
+  padding: 2.5rem 0 2.5rem 3.5rem;
+  border-bottom: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+  text-align: left;
+}
+
+.db-acara__item:last-child {
+  border-bottom: 0;
+}
+
+.db-acara__num {
+  position: absolute;
+  left: 0;
+  top: 2.5rem;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  opacity: 0.4;
+}
+
+.db-acara__time {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.55;
+  margin: 0 0 0.5rem;
+}
+
+.db-acara__label {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.4rem;
+  color: var(--tmpl-fg);
+}
+
+.db-acara__location {
+  font-size: 13px;
+  opacity: 0.7;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* GALERI - Photos with lightbox */
+.db-galeri {
+  padding: 6.25rem 1.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.db-galeri__title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 4rem;
+  color: var(--tmpl-fg);
+}
+
+.db-galeri__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .db-galeri__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.db-galeri__item {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.db-galeri__photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(135deg, color-mix(in oklch, var(--tmpl-accent) 6%, var(--tmpl-bg)) 0%, color-mix(in oklch, var(--tmpl-fg) 3%, var(--tmpl-bg)) 100%);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 400ms ease;
+}
+
+.db-galeri__photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, color-mix(in oklch, white 5%, transparent), transparent 60%);
+}
+
+.db-galeri__item:hover .db-galeri__photo {
+  transform: scale(1.02);
+}
+
+.db-galeri__photo-label {
+  position: relative;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.45;
+  z-index: 1;
+}
+
+.db-galeri__caption {
+  font-size: 12px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  margin: 0;
+  opacity: 0.65;
+  padding: 0 0.25rem;
+}
+
+/* RSVP */
+.db-rsvp {
+  padding: 6.25rem 1.5rem;
+  max-width: 36rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.db-rsvp__title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  color: var(--tmpl-fg);
+}
+
+.db-rsvp__sub {
+  font-size: 13px;
+  opacity: 0.7;
+  margin: 0 0 3rem;
+  line-height: 1.5;
+}
+
+.db-rsvp__form {
+  text-align: left;
+}
+
+/* AMPLOP - Banks with copy */
+.db-amplop {
+  padding: 6.25rem 1.5rem;
+  background: color-mix(in oklch, var(--tmpl-accent) 4%, var(--tmpl-bg));
+  text-align: center;
+}
+
+.db-amplop__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  color: var(--tmpl-fg);
+  max-width: 30rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.db-amplop__sub {
+  font-size: 13px;
+  opacity: 0.7;
+  margin: 0 0 3rem;
+  line-height: 1.5;
+  max-width: 32rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.db-amplop__banks {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 32rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.db-bank {
+  padding: 1.5rem;
+  background: var(--tmpl-bg);
+  border: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-radius: 4px;
+  text-align: left;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.db-bank:hover {
+  border-color: color-mix(in oklch, var(--tmpl-accent) 35%, transparent);
+  transform: translateY(-1px);
+}
+
+.db-bank--copied {
+  border-color: color-mix(in oklch, #22c55e 50%, transparent);
+}
+
+.db-bank__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.db-bank__name {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.db-bank__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  background: transparent;
+  border: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.db-bank__copy:hover {
+  border-color: var(--tmpl-accent);
+  background: color-mix(in oklch, var(--tmpl-accent) 6%, transparent);
+}
+
+.db-bank--copied .db-bank__copy {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.db-bank__number {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.5rem;
+  color: var(--tmpl-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.db-bank__holder {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+  margin: 0;
+}
+
+/* ACTIONS - Add to calendar + live stream */
+.db-actions {
+  padding: 6.25rem 1.5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.db-actions__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .db-actions__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.db-action {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-radius: 4px;
+  background: var(--tmpl-surface);
+}
+
+.db-action__sub {
+  font-size: 13px;
+  opacity: 0.7;
+  line-height: 1.5;
+  margin: 0 0 1.25rem;
+  max-width: 32ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.db-action__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  background: transparent;
+  border: 1px solid color-mix(in oklch, currentColor 20%, transparent);
+  border-radius: 4px;
+  color: var(--tmpl-fg);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.db-action__btn:hover {
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+  border-color: var(--tmpl-fg);
+}
+
+/* SIGNOFF */
+.db-signoff {
+  padding: 10rem 1.5rem 8rem;
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.db-signoff__text {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+  color: var(--tmpl-fg);
+}
+
+.db-signoff__byline {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* Readability fixes: small meta labels */
+.db-hero__city,
+.db-acara__num {
+    opacity: 0.72;
+}

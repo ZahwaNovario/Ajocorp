@@ -1,7 +1,219 @@
 {
-  "_fonts-0Gm1mzwY.css": {
-    "file": "assets/fonts-0Gm1mzwY.css",
-    "src": "_fonts-0Gm1mzwY.css"
+  "_ScrollTrigger-CTQBqN-i.js": {
+    "file": "assets/ScrollTrigger-CTQBqN-i.js",
+    "name": "ScrollTrigger"
+  },
+  "_anton-400-normal-AUNGEG_V.woff": {
+    "file": "assets/anton-400-normal-AUNGEG_V.woff",
+    "src": "_anton-400-normal-AUNGEG_V.woff"
+  },
+  "_anton-400-normal-Byf51wtH.woff2": {
+    "file": "assets/anton-400-normal-Byf51wtH.woff2",
+    "src": "_anton-400-normal-Byf51wtH.woff2"
+  },
+  "_bebas-neue-400-normal-9mHNbWWO.woff2": {
+    "file": "assets/bebas-neue-400-normal-9mHNbWWO.woff2",
+    "src": "_bebas-neue-400-normal-9mHNbWWO.woff2"
+  },
+  "_bebas-neue-400-normal-Bi-ndsyu.woff": {
+    "file": "assets/bebas-neue-400-normal-Bi-ndsyu.woff",
+    "src": "_bebas-neue-400-normal-Bi-ndsyu.woff"
+  },
+  "_cardo-400-italic-4xrlgVMP.woff": {
+    "file": "assets/cardo-400-italic-4xrlgVMP.woff",
+    "src": "_cardo-400-italic-4xrlgVMP.woff"
+  },
+  "_cardo-400-italic-DS-zTz6l.woff2": {
+    "file": "assets/cardo-400-italic-DS-zTz6l.woff2",
+    "src": "_cardo-400-italic-DS-zTz6l.woff2"
+  },
+  "_cardo-400-normal-CFoX0N4J.woff2": {
+    "file": "assets/cardo-400-normal-CFoX0N4J.woff2",
+    "src": "_cardo-400-normal-CFoX0N4J.woff2"
+  },
+  "_cardo-400-normal-DBrrJcp6.woff": {
+    "file": "assets/cardo-400-normal-DBrrJcp6.woff",
+    "src": "_cardo-400-normal-DBrrJcp6.woff"
+  },
+  "_cormorant-garamond-300-italic-DRnsRYID.woff": {
+    "file": "assets/cormorant-garamond-300-italic-DRnsRYID.woff",
+    "src": "_cormorant-garamond-300-italic-DRnsRYID.woff"
+  },
+  "_cormorant-garamond-300-italic-qkwBXYHn.woff2": {
+    "file": "assets/cormorant-garamond-300-italic-qkwBXYHn.woff2",
+    "src": "_cormorant-garamond-300-italic-qkwBXYHn.woff2"
+  },
+  "_cormorant-garamond-300-normal-BuXLI6C0.woff": {
+    "file": "assets/cormorant-garamond-300-normal-BuXLI6C0.woff",
+    "src": "_cormorant-garamond-300-normal-BuXLI6C0.woff"
+  },
+  "_cormorant-garamond-300-normal-Cw-E_7L1.woff2": {
+    "file": "assets/cormorant-garamond-300-normal-Cw-E_7L1.woff2",
+    "src": "_cormorant-garamond-300-normal-Cw-E_7L1.woff2"
+  },
+  "_cormorant-garamond-400-italic-BLh7T8o8.woff": {
+    "file": "assets/cormorant-garamond-400-italic-BLh7T8o8.woff",
+    "src": "_cormorant-garamond-400-italic-BLh7T8o8.woff"
+  },
+  "_cormorant-garamond-400-italic-Dc_OZ8oc.woff2": {
+    "file": "assets/cormorant-garamond-400-italic-Dc_OZ8oc.woff2",
+    "src": "_cormorant-garamond-400-italic-Dc_OZ8oc.woff2"
+  },
+  "_cormorant-garamond-400-normal-B-1hWBU7.woff2": {
+    "file": "assets/cormorant-garamond-400-normal-B-1hWBU7.woff2",
+    "src": "_cormorant-garamond-400-normal-B-1hWBU7.woff2"
+  },
+  "_cormorant-garamond-400-normal-B7YtguxJ.woff": {
+    "file": "assets/cormorant-garamond-400-normal-B7YtguxJ.woff",
+    "src": "_cormorant-garamond-400-normal-B7YtguxJ.woff"
+  },
+  "_cormorant-garamond-500-italic-DhNIfkTX.woff": {
+    "file": "assets/cormorant-garamond-500-italic-DhNIfkTX.woff",
+    "src": "_cormorant-garamond-500-italic-DhNIfkTX.woff"
+  },
+  "_cormorant-garamond-500-italic-Y14P-dkT.woff2": {
+    "file": "assets/cormorant-garamond-500-italic-Y14P-dkT.woff2",
+    "src": "_cormorant-garamond-500-italic-Y14P-dkT.woff2"
+  },
+  "_cormorant-garamond-500-normal-BsRWmXhO.woff2": {
+    "file": "assets/cormorant-garamond-500-normal-BsRWmXhO.woff2",
+    "src": "_cormorant-garamond-500-normal-BsRWmXhO.woff2"
+  },
+  "_cormorant-garamond-500-normal-zIXX3Q-H.woff": {
+    "file": "assets/cormorant-garamond-500-normal-zIXX3Q-H.woff",
+    "src": "_cormorant-garamond-500-normal-zIXX3Q-H.woff"
+  },
+  "_cormorant-garamond-600-italic-BcJbkSJ4.woff": {
+    "file": "assets/cormorant-garamond-600-italic-BcJbkSJ4.woff",
+    "src": "_cormorant-garamond-600-italic-BcJbkSJ4.woff"
+  },
+  "_cormorant-garamond-600-italic-DCuhXWyK.woff2": {
+    "file": "assets/cormorant-garamond-600-italic-DCuhXWyK.woff2",
+    "src": "_cormorant-garamond-600-italic-DCuhXWyK.woff2"
+  },
+  "_cormorant-garamond-600-normal-2CBVLo0M.woff": {
+    "file": "assets/cormorant-garamond-600-normal-2CBVLo0M.woff",
+    "src": "_cormorant-garamond-600-normal-2CBVLo0M.woff"
+  },
+  "_cormorant-garamond-600-normal-Co1r35X9.woff2": {
+    "file": "assets/cormorant-garamond-600-normal-Co1r35X9.woff2",
+    "src": "_cormorant-garamond-600-normal-Co1r35X9.woff2"
+  },
+  "_cormorant-garamond-700-italic-1ifP4r4a.woff2": {
+    "file": "assets/cormorant-garamond-700-italic-1ifP4r4a.woff2",
+    "src": "_cormorant-garamond-700-italic-1ifP4r4a.woff2"
+  },
+  "_cormorant-garamond-700-italic-Bzi8PaWU.woff": {
+    "file": "assets/cormorant-garamond-700-italic-Bzi8PaWU.woff",
+    "src": "_cormorant-garamond-700-italic-Bzi8PaWU.woff"
+  },
+  "_cormorant-garamond-700-normal-DajfzrDU.woff2": {
+    "file": "assets/cormorant-garamond-700-normal-DajfzrDU.woff2",
+    "src": "_cormorant-garamond-700-normal-DajfzrDU.woff2"
+  },
+  "_cormorant-garamond-700-normal-O25Qpphb.woff": {
+    "file": "assets/cormorant-garamond-700-normal-O25Qpphb.woff",
+    "src": "_cormorant-garamond-700-normal-O25Qpphb.woff"
+  },
+  "_fonts-uKZrZvoq.css": {
+    "file": "assets/fonts-uKZrZvoq.css",
+    "src": "_fonts-uKZrZvoq.css"
+  },
+  "_fraunces-400-italic-DI4KATkY.woff2": {
+    "file": "assets/fraunces-400-italic-DI4KATkY.woff2",
+    "src": "_fraunces-400-italic-DI4KATkY.woff2"
+  },
+  "_fraunces-400-italic-DkltJYN7.woff": {
+    "file": "assets/fraunces-400-italic-DkltJYN7.woff",
+    "src": "_fraunces-400-italic-DkltJYN7.woff"
+  },
+  "_fraunces-400-normal-6IfK1voy.woff2": {
+    "file": "assets/fraunces-400-normal-6IfK1voy.woff2",
+    "src": "_fraunces-400-normal-6IfK1voy.woff2"
+  },
+  "_fraunces-400-normal-NUPT2cO8.woff": {
+    "file": "assets/fraunces-400-normal-NUPT2cO8.woff",
+    "src": "_fraunces-400-normal-NUPT2cO8.woff"
+  },
+  "_fraunces-500-italic-Bp1RWfBU.woff": {
+    "file": "assets/fraunces-500-italic-Bp1RWfBU.woff",
+    "src": "_fraunces-500-italic-Bp1RWfBU.woff"
+  },
+  "_fraunces-500-italic-CjxnbVsv.woff2": {
+    "file": "assets/fraunces-500-italic-CjxnbVsv.woff2",
+    "src": "_fraunces-500-italic-CjxnbVsv.woff2"
+  },
+  "_fraunces-500-normal-BTR4KCeb.woff": {
+    "file": "assets/fraunces-500-normal-BTR4KCeb.woff",
+    "src": "_fraunces-500-normal-BTR4KCeb.woff"
+  },
+  "_fraunces-500-normal-DnGCNyPD.woff2": {
+    "file": "assets/fraunces-500-normal-DnGCNyPD.woff2",
+    "src": "_fraunces-500-normal-DnGCNyPD.woff2"
+  },
+  "_fraunces-600-italic-BlP2rMdV.woff": {
+    "file": "assets/fraunces-600-italic-BlP2rMdV.woff",
+    "src": "_fraunces-600-italic-BlP2rMdV.woff"
+  },
+  "_fraunces-600-italic-O70d2LGK.woff2": {
+    "file": "assets/fraunces-600-italic-O70d2LGK.woff2",
+    "src": "_fraunces-600-italic-O70d2LGK.woff2"
+  },
+  "_fraunces-600-normal-3aH1UR1I.woff": {
+    "file": "assets/fraunces-600-normal-3aH1UR1I.woff",
+    "src": "_fraunces-600-normal-3aH1UR1I.woff"
+  },
+  "_fraunces-600-normal-BAyo8ngR.woff2": {
+    "file": "assets/fraunces-600-normal-BAyo8ngR.woff2",
+    "src": "_fraunces-600-normal-BAyo8ngR.woff2"
+  },
+  "_fraunces-700-italic-BTx51a-P.woff2": {
+    "file": "assets/fraunces-700-italic-BTx51a-P.woff2",
+    "src": "_fraunces-700-italic-BTx51a-P.woff2"
+  },
+  "_fraunces-700-italic-Bjyesmbf.woff": {
+    "file": "assets/fraunces-700-italic-Bjyesmbf.woff",
+    "src": "_fraunces-700-italic-Bjyesmbf.woff"
+  },
+  "_fraunces-700-normal-Bzln1y2v.woff2": {
+    "file": "assets/fraunces-700-normal-Bzln1y2v.woff2",
+    "src": "_fraunces-700-normal-Bzln1y2v.woff2"
+  },
+  "_fraunces-700-normal-LwLEK_lV.woff": {
+    "file": "assets/fraunces-700-normal-LwLEK_lV.woff",
+    "src": "_fraunces-700-normal-LwLEK_lV.woff"
+  },
+  "_fraunces-800-italic-B2AJ8p8J.woff2": {
+    "file": "assets/fraunces-800-italic-B2AJ8p8J.woff2",
+    "src": "_fraunces-800-italic-B2AJ8p8J.woff2"
+  },
+  "_fraunces-800-italic-BKjC5S1U.woff": {
+    "file": "assets/fraunces-800-italic-BKjC5S1U.woff",
+    "src": "_fraunces-800-italic-BKjC5S1U.woff"
+  },
+  "_fraunces-800-normal-5RM8DebB.woff2": {
+    "file": "assets/fraunces-800-normal-5RM8DebB.woff2",
+    "src": "_fraunces-800-normal-5RM8DebB.woff2"
+  },
+  "_fraunces-800-normal-B3oGScaA.woff": {
+    "file": "assets/fraunces-800-normal-B3oGScaA.woff",
+    "src": "_fraunces-800-normal-B3oGScaA.woff"
+  },
+  "_fraunces-900-italic-DF5cxJU8.woff": {
+    "file": "assets/fraunces-900-italic-DF5cxJU8.woff",
+    "src": "_fraunces-900-italic-DF5cxJU8.woff"
+  },
+  "_fraunces-900-italic-Dwc9PzaF.woff2": {
+    "file": "assets/fraunces-900-italic-Dwc9PzaF.woff2",
+    "src": "_fraunces-900-italic-Dwc9PzaF.woff2"
+  },
+  "_fraunces-900-normal-D67OkaMf.woff": {
+    "file": "assets/fraunces-900-normal-D67OkaMf.woff",
+    "src": "_fraunces-900-normal-D67OkaMf.woff"
+  },
+  "_fraunces-900-normal-DmBL83SS.woff2": {
+    "file": "assets/fraunces-900-normal-DmBL83SS.woff2",
+    "src": "_fraunces-900-normal-DmBL83SS.woff2"
   },
   "_instrument-sans-400-normal-D1W7dsQl.woff": {
     "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
@@ -27,6 +239,70 @@
     "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
+  "_instrument-serif-400-italic-DKMiL14s.woff2": {
+    "file": "assets/instrument-serif-400-italic-DKMiL14s.woff2",
+    "src": "_instrument-serif-400-italic-DKMiL14s.woff2"
+  },
+  "_instrument-serif-400-italic-u__WvvIK.woff": {
+    "file": "assets/instrument-serif-400-italic-u__WvvIK.woff",
+    "src": "_instrument-serif-400-italic-u__WvvIK.woff"
+  },
+  "_instrument-serif-400-normal-BVbkICAY.woff": {
+    "file": "assets/instrument-serif-400-normal-BVbkICAY.woff",
+    "src": "_instrument-serif-400-normal-BVbkICAY.woff"
+  },
+  "_instrument-serif-400-normal-DnYpCC2O.woff2": {
+    "file": "assets/instrument-serif-400-normal-DnYpCC2O.woff2",
+    "src": "_instrument-serif-400-normal-DnYpCC2O.woff2"
+  },
+  "_inter-400-normal-C38fXH4l.woff2": {
+    "file": "assets/inter-400-normal-C38fXH4l.woff2",
+    "src": "_inter-400-normal-C38fXH4l.woff2"
+  },
+  "_inter-400-normal-CyCys3Eg.woff": {
+    "file": "assets/inter-400-normal-CyCys3Eg.woff",
+    "src": "_inter-400-normal-CyCys3Eg.woff"
+  },
+  "_inter-500-normal-BL9OpVg8.woff": {
+    "file": "assets/inter-500-normal-BL9OpVg8.woff",
+    "src": "_inter-500-normal-BL9OpVg8.woff"
+  },
+  "_inter-500-normal-Cerq10X2.woff2": {
+    "file": "assets/inter-500-normal-Cerq10X2.woff2",
+    "src": "_inter-500-normal-Cerq10X2.woff2"
+  },
+  "_inter-600-normal-CiBQ2DWP.woff": {
+    "file": "assets/inter-600-normal-CiBQ2DWP.woff",
+    "src": "_inter-600-normal-CiBQ2DWP.woff"
+  },
+  "_inter-600-normal-LgqL8muc.woff2": {
+    "file": "assets/inter-600-normal-LgqL8muc.woff2",
+    "src": "_inter-600-normal-LgqL8muc.woff2"
+  },
+  "_inter-700-normal-BLAVimhd.woff": {
+    "file": "assets/inter-700-normal-BLAVimhd.woff",
+    "src": "_inter-700-normal-BLAVimhd.woff"
+  },
+  "_inter-700-normal-Yt3aPRUw.woff2": {
+    "file": "assets/inter-700-normal-Yt3aPRUw.woff2",
+    "src": "_inter-700-normal-Yt3aPRUw.woff2"
+  },
+  "_inter-800-normal-BYj_oED-.woff2": {
+    "file": "assets/inter-800-normal-BYj_oED-.woff2",
+    "src": "_inter-800-normal-BYj_oED-.woff2"
+  },
+  "_inter-800-normal-D1mf63XC.woff": {
+    "file": "assets/inter-800-normal-D1mf63XC.woff",
+    "src": "_inter-800-normal-D1mf63XC.woff"
+  },
+  "_inter-900-normal-D4nM5aha.woff2": {
+    "file": "assets/inter-900-normal-D4nM5aha.woff2",
+    "src": "_inter-900-normal-D4nM5aha.woff2"
+  },
+  "_inter-900-normal-EUCDUbiG.woff": {
+    "file": "assets/inter-900-normal-EUCDUbiG.woff",
+    "src": "_inter-900-normal-EUCDUbiG.woff"
+  },
   "_jetbrains-mono-400-normal-6-qcROiO.woff": {
     "file": "assets/jetbrains-mono-400-normal-6-qcROiO.woff",
     "src": "_jetbrains-mono-400-normal-6-qcROiO.woff"
@@ -42,6 +318,254 @@
   "_jetbrains-mono-500-normal-CJOVTJB7.woff": {
     "file": "assets/jetbrains-mono-500-normal-CJOVTJB7.woff",
     "src": "_jetbrains-mono-500-normal-CJOVTJB7.woff"
+  },
+  "_jetbrains-mono-600-normal-BfsvjouI.woff": {
+    "file": "assets/jetbrains-mono-600-normal-BfsvjouI.woff",
+    "src": "_jetbrains-mono-600-normal-BfsvjouI.woff"
+  },
+  "_jetbrains-mono-600-normal-C8RAYTDA.woff2": {
+    "file": "assets/jetbrains-mono-600-normal-C8RAYTDA.woff2",
+    "src": "_jetbrains-mono-600-normal-C8RAYTDA.woff2"
+  },
+  "_lora-400-italic-DYjZp4sZ.woff2": {
+    "file": "assets/lora-400-italic-DYjZp4sZ.woff2",
+    "src": "_lora-400-italic-DYjZp4sZ.woff2"
+  },
+  "_lora-400-italic-wRLkZNVE.woff": {
+    "file": "assets/lora-400-italic-wRLkZNVE.woff",
+    "src": "_lora-400-italic-wRLkZNVE.woff"
+  },
+  "_lora-400-normal-DBJS-Hc6.woff": {
+    "file": "assets/lora-400-normal-DBJS-Hc6.woff",
+    "src": "_lora-400-normal-DBJS-Hc6.woff"
+  },
+  "_lora-400-normal-DnxXpLNu.woff2": {
+    "file": "assets/lora-400-normal-DnxXpLNu.woff2",
+    "src": "_lora-400-normal-DnxXpLNu.woff2"
+  },
+  "_lora-500-italic-D1ptFfg7.woff2": {
+    "file": "assets/lora-500-italic-D1ptFfg7.woff2",
+    "src": "_lora-500-italic-D1ptFfg7.woff2"
+  },
+  "_lora-500-italic-DaWhScir.woff": {
+    "file": "assets/lora-500-italic-DaWhScir.woff",
+    "src": "_lora-500-italic-DaWhScir.woff"
+  },
+  "_lora-500-normal-Dbc_1yrl.woff": {
+    "file": "assets/lora-500-normal-Dbc_1yrl.woff",
+    "src": "_lora-500-normal-Dbc_1yrl.woff"
+  },
+  "_lora-500-normal-Dh16O2IA.woff2": {
+    "file": "assets/lora-500-normal-Dh16O2IA.woff2",
+    "src": "_lora-500-normal-Dh16O2IA.woff2"
+  },
+  "_lora-600-italic-Dk3lFrtG.woff2": {
+    "file": "assets/lora-600-italic-Dk3lFrtG.woff2",
+    "src": "_lora-600-italic-Dk3lFrtG.woff2"
+  },
+  "_lora-600-italic-qgPYrSqo.woff": {
+    "file": "assets/lora-600-italic-qgPYrSqo.woff",
+    "src": "_lora-600-italic-qgPYrSqo.woff"
+  },
+  "_lora-600-normal-B-3RcLOQ.woff2": {
+    "file": "assets/lora-600-normal-B-3RcLOQ.woff2",
+    "src": "_lora-600-normal-B-3RcLOQ.woff2"
+  },
+  "_lora-600-normal-Dc3EneHn.woff": {
+    "file": "assets/lora-600-normal-Dc3EneHn.woff",
+    "src": "_lora-600-normal-Dc3EneHn.woff"
+  },
+  "_lora-700-italic-BzqHDNuv.woff2": {
+    "file": "assets/lora-700-italic-BzqHDNuv.woff2",
+    "src": "_lora-700-italic-BzqHDNuv.woff2"
+  },
+  "_lora-700-italic-Du5k-c-L.woff": {
+    "file": "assets/lora-700-italic-Du5k-c-L.woff",
+    "src": "_lora-700-italic-Du5k-c-L.woff"
+  },
+  "_lora-700-normal-BHK4Pzk4.woff2": {
+    "file": "assets/lora-700-normal-BHK4Pzk4.woff2",
+    "src": "_lora-700-normal-BHK4Pzk4.woff2"
+  },
+  "_lora-700-normal-Yfa97ytg.woff": {
+    "file": "assets/lora-700-normal-Yfa97ytg.woff",
+    "src": "_lora-700-normal-Yfa97ytg.woff"
+  },
+  "_newsreader-400-italic-CEihAR-f.woff2": {
+    "file": "assets/newsreader-400-italic-CEihAR-f.woff2",
+    "src": "_newsreader-400-italic-CEihAR-f.woff2"
+  },
+  "_newsreader-400-italic-CNZoH1hn.woff": {
+    "file": "assets/newsreader-400-italic-CNZoH1hn.woff",
+    "src": "_newsreader-400-italic-CNZoH1hn.woff"
+  },
+  "_newsreader-400-normal-BFBkh4jY.woff2": {
+    "file": "assets/newsreader-400-normal-BFBkh4jY.woff2",
+    "src": "_newsreader-400-normal-BFBkh4jY.woff2"
+  },
+  "_newsreader-400-normal-gRTjlS2D.woff": {
+    "file": "assets/newsreader-400-normal-gRTjlS2D.woff",
+    "src": "_newsreader-400-normal-gRTjlS2D.woff"
+  },
+  "_newsreader-500-italic-Bsgye1qA.woff2": {
+    "file": "assets/newsreader-500-italic-Bsgye1qA.woff2",
+    "src": "_newsreader-500-italic-Bsgye1qA.woff2"
+  },
+  "_newsreader-500-italic-m-xI0GeS.woff": {
+    "file": "assets/newsreader-500-italic-m-xI0GeS.woff",
+    "src": "_newsreader-500-italic-m-xI0GeS.woff"
+  },
+  "_newsreader-500-normal-B66TYsaK.woff2": {
+    "file": "assets/newsreader-500-normal-B66TYsaK.woff2",
+    "src": "_newsreader-500-normal-B66TYsaK.woff2"
+  },
+  "_newsreader-500-normal-DFwuUcdu.woff": {
+    "file": "assets/newsreader-500-normal-DFwuUcdu.woff",
+    "src": "_newsreader-500-normal-DFwuUcdu.woff"
+  },
+  "_newsreader-600-italic-Ceb2KrIE.woff2": {
+    "file": "assets/newsreader-600-italic-Ceb2KrIE.woff2",
+    "src": "_newsreader-600-italic-Ceb2KrIE.woff2"
+  },
+  "_newsreader-600-italic-QBRrDGPr.woff": {
+    "file": "assets/newsreader-600-italic-QBRrDGPr.woff",
+    "src": "_newsreader-600-italic-QBRrDGPr.woff"
+  },
+  "_newsreader-600-normal-30OJ_TG_.woff2": {
+    "file": "assets/newsreader-600-normal-30OJ_TG_.woff2",
+    "src": "_newsreader-600-normal-30OJ_TG_.woff2"
+  },
+  "_newsreader-600-normal-DUnT2r2g.woff": {
+    "file": "assets/newsreader-600-normal-DUnT2r2g.woff",
+    "src": "_newsreader-600-normal-DUnT2r2g.woff"
+  },
+  "_newsreader-700-italic-Dhwut3G7.woff": {
+    "file": "assets/newsreader-700-italic-Dhwut3G7.woff",
+    "src": "_newsreader-700-italic-Dhwut3G7.woff"
+  },
+  "_newsreader-700-italic-Hha76oyf.woff2": {
+    "file": "assets/newsreader-700-italic-Hha76oyf.woff2",
+    "src": "_newsreader-700-italic-Hha76oyf.woff2"
+  },
+  "_newsreader-700-normal-CluIqIw6.woff": {
+    "file": "assets/newsreader-700-normal-CluIqIw6.woff",
+    "src": "_newsreader-700-normal-CluIqIw6.woff"
+  },
+  "_newsreader-700-normal-rIgV_oaK.woff2": {
+    "file": "assets/newsreader-700-normal-rIgV_oaK.woff2",
+    "src": "_newsreader-700-normal-rIgV_oaK.woff2"
+  },
+  "_newsreader-800-italic-DDxc6RUF.woff": {
+    "file": "assets/newsreader-800-italic-DDxc6RUF.woff",
+    "src": "_newsreader-800-italic-DDxc6RUF.woff"
+  },
+  "_newsreader-800-italic-DE6q9FgU.woff2": {
+    "file": "assets/newsreader-800-italic-DE6q9FgU.woff2",
+    "src": "_newsreader-800-italic-DE6q9FgU.woff2"
+  },
+  "_newsreader-800-normal-COT4ygp8.woff": {
+    "file": "assets/newsreader-800-normal-COT4ygp8.woff",
+    "src": "_newsreader-800-normal-COT4ygp8.woff"
+  },
+  "_newsreader-800-normal-CeohZmjp.woff2": {
+    "file": "assets/newsreader-800-normal-CeohZmjp.woff2",
+    "src": "_newsreader-800-normal-CeohZmjp.woff2"
+  },
+  "_playfair-display-400-italic-LeeEXsx5.woff2": {
+    "file": "assets/playfair-display-400-italic-LeeEXsx5.woff2",
+    "src": "_playfair-display-400-italic-LeeEXsx5.woff2"
+  },
+  "_playfair-display-400-italic-hIeePEuE.woff": {
+    "file": "assets/playfair-display-400-italic-hIeePEuE.woff",
+    "src": "_playfair-display-400-italic-hIeePEuE.woff"
+  },
+  "_playfair-display-400-normal-CFtfchNt.woff2": {
+    "file": "assets/playfair-display-400-normal-CFtfchNt.woff2",
+    "src": "_playfair-display-400-normal-CFtfchNt.woff2"
+  },
+  "_playfair-display-400-normal-DHYHbkg3.woff": {
+    "file": "assets/playfair-display-400-normal-DHYHbkg3.woff",
+    "src": "_playfair-display-400-normal-DHYHbkg3.woff"
+  },
+  "_playfair-display-500-italic-BFrGFGAj.woff2": {
+    "file": "assets/playfair-display-500-italic-BFrGFGAj.woff2",
+    "src": "_playfair-display-500-italic-BFrGFGAj.woff2"
+  },
+  "_playfair-display-500-italic-CRSb1Pyp.woff": {
+    "file": "assets/playfair-display-500-italic-CRSb1Pyp.woff",
+    "src": "_playfair-display-500-italic-CRSb1Pyp.woff"
+  },
+  "_playfair-display-500-normal-BScSeVwi.woff": {
+    "file": "assets/playfair-display-500-normal-BScSeVwi.woff",
+    "src": "_playfair-display-500-normal-BScSeVwi.woff"
+  },
+  "_playfair-display-500-normal-DIxvyhka.woff2": {
+    "file": "assets/playfair-display-500-normal-DIxvyhka.woff2",
+    "src": "_playfair-display-500-normal-DIxvyhka.woff2"
+  },
+  "_playfair-display-600-italic-BFV_U8S6.woff": {
+    "file": "assets/playfair-display-600-italic-BFV_U8S6.woff",
+    "src": "_playfair-display-600-italic-BFV_U8S6.woff"
+  },
+  "_playfair-display-600-italic-Bvp5b4iR.woff2": {
+    "file": "assets/playfair-display-600-italic-Bvp5b4iR.woff2",
+    "src": "_playfair-display-600-italic-Bvp5b4iR.woff2"
+  },
+  "_playfair-display-600-normal-CZLGqjJe.woff2": {
+    "file": "assets/playfair-display-600-normal-CZLGqjJe.woff2",
+    "src": "_playfair-display-600-normal-CZLGqjJe.woff2"
+  },
+  "_playfair-display-600-normal-CxxueQ0Z.woff": {
+    "file": "assets/playfair-display-600-normal-CxxueQ0Z.woff",
+    "src": "_playfair-display-600-normal-CxxueQ0Z.woff"
+  },
+  "_playfair-display-700-italic-CB566L-e.woff2": {
+    "file": "assets/playfair-display-700-italic-CB566L-e.woff2",
+    "src": "_playfair-display-700-italic-CB566L-e.woff2"
+  },
+  "_playfair-display-700-italic-DgrU7w_p.woff": {
+    "file": "assets/playfair-display-700-italic-DgrU7w_p.woff",
+    "src": "_playfair-display-700-italic-DgrU7w_p.woff"
+  },
+  "_playfair-display-700-normal-Bc_1Q1cG.woff": {
+    "file": "assets/playfair-display-700-normal-Bc_1Q1cG.woff",
+    "src": "_playfair-display-700-normal-Bc_1Q1cG.woff"
+  },
+  "_playfair-display-700-normal-CuDiGg7c.woff2": {
+    "file": "assets/playfair-display-700-normal-CuDiGg7c.woff2",
+    "src": "_playfair-display-700-normal-CuDiGg7c.woff2"
+  },
+  "_playfair-display-800-italic-DSU1FyLp.woff2": {
+    "file": "assets/playfair-display-800-italic-DSU1FyLp.woff2",
+    "src": "_playfair-display-800-italic-DSU1FyLp.woff2"
+  },
+  "_playfair-display-800-italic-DZrJsAKa.woff": {
+    "file": "assets/playfair-display-800-italic-DZrJsAKa.woff",
+    "src": "_playfair-display-800-italic-DZrJsAKa.woff"
+  },
+  "_playfair-display-800-normal-D0Xz4t1K.woff": {
+    "file": "assets/playfair-display-800-normal-D0Xz4t1K.woff",
+    "src": "_playfair-display-800-normal-D0Xz4t1K.woff"
+  },
+  "_playfair-display-800-normal-lwhkvH_6.woff2": {
+    "file": "assets/playfair-display-800-normal-lwhkvH_6.woff2",
+    "src": "_playfair-display-800-normal-lwhkvH_6.woff2"
+  },
+  "_playfair-display-900-italic-Coa6X-ET.woff": {
+    "file": "assets/playfair-display-900-italic-Coa6X-ET.woff",
+    "src": "_playfair-display-900-italic-Coa6X-ET.woff"
+  },
+  "_playfair-display-900-italic-DZvaZDOm.woff2": {
+    "file": "assets/playfair-display-900-italic-DZvaZDOm.woff2",
+    "src": "_playfair-display-900-italic-DZvaZDOm.woff2"
+  },
+  "_playfair-display-900-normal-DypQvTWf.woff": {
+    "file": "assets/playfair-display-900-normal-DypQvTWf.woff",
+    "src": "_playfair-display-900-normal-DypQvTWf.woff"
+  },
+  "_playfair-display-900-normal-oSb7_CWx.woff2": {
+    "file": "assets/playfair-display-900-normal-oSb7_CWx.woff2",
+    "src": "_playfair-display-900-normal-oSb7_CWx.woff2"
   },
   "_plus-jakarta-sans-400-normal-BDKaGhyp.woff": {
     "file": "assets/plus-jakarta-sans-400-normal-BDKaGhyp.woff",
@@ -75,6 +599,62 @@
     "file": "assets/plus-jakarta-sans-700-normal-DqEcQeE5.woff",
     "src": "_plus-jakarta-sans-700-normal-DqEcQeE5.woff"
   },
+  "_plus-jakarta-sans-800-normal-BRNHt2w0.woff": {
+    "file": "assets/plus-jakarta-sans-800-normal-BRNHt2w0.woff",
+    "src": "_plus-jakarta-sans-800-normal-BRNHt2w0.woff"
+  },
+  "_plus-jakarta-sans-800-normal-CusIZhrK.woff2": {
+    "file": "assets/plus-jakarta-sans-800-normal-CusIZhrK.woff2",
+    "src": "_plus-jakarta-sans-800-normal-CusIZhrK.woff2"
+  },
+  "_space-grotesk-400-normal-BnQMeOim.woff": {
+    "file": "assets/space-grotesk-400-normal-BnQMeOim.woff",
+    "src": "_space-grotesk-400-normal-BnQMeOim.woff"
+  },
+  "_space-grotesk-400-normal-CJ-V5oYT.woff2": {
+    "file": "assets/space-grotesk-400-normal-CJ-V5oYT.woff2",
+    "src": "_space-grotesk-400-normal-CJ-V5oYT.woff2"
+  },
+  "_space-grotesk-500-normal-CNSSEhBt.woff": {
+    "file": "assets/space-grotesk-500-normal-CNSSEhBt.woff",
+    "src": "_space-grotesk-500-normal-CNSSEhBt.woff"
+  },
+  "_space-grotesk-500-normal-lFbtlQH6.woff2": {
+    "file": "assets/space-grotesk-500-normal-lFbtlQH6.woff2",
+    "src": "_space-grotesk-500-normal-lFbtlQH6.woff2"
+  },
+  "_space-grotesk-600-normal-BflQw4A9.woff": {
+    "file": "assets/space-grotesk-600-normal-BflQw4A9.woff",
+    "src": "_space-grotesk-600-normal-BflQw4A9.woff"
+  },
+  "_space-grotesk-600-normal-DjKNqYRj.woff2": {
+    "file": "assets/space-grotesk-600-normal-DjKNqYRj.woff2",
+    "src": "_space-grotesk-600-normal-DjKNqYRj.woff2"
+  },
+  "_space-grotesk-700-normal-CwsQ-cCU.woff": {
+    "file": "assets/space-grotesk-700-normal-CwsQ-cCU.woff",
+    "src": "_space-grotesk-700-normal-CwsQ-cCU.woff"
+  },
+  "_space-grotesk-700-normal-RjhwGPKo.woff2": {
+    "file": "assets/space-grotesk-700-normal-RjhwGPKo.woff2",
+    "src": "_space-grotesk-700-normal-RjhwGPKo.woff2"
+  },
+  "_space-mono-400-normal-Rg4St2Dn.woff2": {
+    "file": "assets/space-mono-400-normal-Rg4St2Dn.woff2",
+    "src": "_space-mono-400-normal-Rg4St2Dn.woff2"
+  },
+  "_space-mono-400-normal-_3DlpgIW.woff": {
+    "file": "assets/space-mono-400-normal-_3DlpgIW.woff",
+    "src": "_space-mono-400-normal-_3DlpgIW.woff"
+  },
+  "_space-mono-700-normal-D7A851RN.woff": {
+    "file": "assets/space-mono-700-normal-D7A851RN.woff",
+    "src": "_space-mono-700-normal-D7A851RN.woff"
+  },
+  "_space-mono-700-normal-mWgeinG7.woff2": {
+    "file": "assets/space-mono-700-normal-mWgeinG7.woff2",
+    "src": "_space-mono-700-normal-mWgeinG7.woff2"
+  },
   "_syne-600-normal-BiwQbQXw.woff2": {
     "file": "assets/syne-600-normal-BiwQbQXw.woff2",
     "src": "_syne-600-normal-BiwQbQXw.woff2"
@@ -99,13 +679,242 @@
     "file": "assets/syne-800-normal-EehdNYzx.woff2",
     "src": "_syne-800-normal-EehdNYzx.woff2"
   },
+  "_three.module-lPJpSeYc.js": {
+    "file": "assets/three.module-lPJpSeYc.js",
+    "name": "three.module"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-CXWySLV8.css",
+    "file": "assets/app-QpU6p5Z7.css",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/catalog-preview.css": {
+    "file": "assets/catalog-preview-C0D7irTe.css",
+    "name": "catalog-preview",
+    "names": [
+      "catalog-preview.css"
+    ],
+    "src": "resources/css/catalog-preview.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/architecture-1.css": {
+    "file": "assets/architecture-1-DSQ9-b6H.css",
+    "name": "architecture-1",
+    "names": [
+      "architecture-1.css"
+    ],
+    "src": "resources/css/catalog/previews/architecture-1.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/architecture-2.css": {
+    "file": "assets/architecture-2-DGQ2qRbi.css",
+    "name": "architecture-2",
+    "names": [
+      "architecture-2.css"
+    ],
+    "src": "resources/css/catalog/previews/architecture-2.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/architecture-3.css": {
+    "file": "assets/architecture-3-Dwj6I_pI.css",
+    "name": "architecture-3",
+    "names": [
+      "architecture-3.css"
+    ],
+    "src": "resources/css/catalog/previews/architecture-3.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/ecommerce-1.css": {
+    "file": "assets/ecommerce-1-BOImBgSp.css",
+    "name": "ecommerce-1",
+    "names": [
+      "ecommerce-1.css"
+    ],
+    "src": "resources/css/catalog/previews/ecommerce-1.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/ecommerce-2.css": {
+    "file": "assets/ecommerce-2-drf2HrNm.css",
+    "name": "ecommerce-2",
+    "names": [
+      "ecommerce-2.css"
+    ],
+    "src": "resources/css/catalog/previews/ecommerce-2.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/ecommerce-3.css": {
+    "file": "assets/ecommerce-3-CGObk_64.css",
+    "name": "ecommerce-3",
+    "names": [
+      "ecommerce-3.css"
+    ],
+    "src": "resources/css/catalog/previews/ecommerce-3.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/event-1.css": {
+    "file": "assets/event-1-BzLtw-nY.css",
+    "name": "event-1",
+    "names": [
+      "event-1.css"
+    ],
+    "src": "resources/css/catalog/previews/event-1.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/event-2.css": {
+    "file": "assets/event-2-CX0wA3Is.css",
+    "name": "event-2",
+    "names": [
+      "event-2.css"
+    ],
+    "src": "resources/css/catalog/previews/event-2.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/event-3.css": {
+    "file": "assets/event-3-DI7U5ld3.css",
+    "name": "event-3",
+    "names": [
+      "event-3.css"
+    ],
+    "src": "resources/css/catalog/previews/event-3.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/membership-1.css": {
+    "file": "assets/membership-1-FbnjlRT7.css",
+    "name": "membership-1",
+    "names": [
+      "membership-1.css"
+    ],
+    "src": "resources/css/catalog/previews/membership-1.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/membership-2.css": {
+    "file": "assets/membership-2-zxu3OMLy.css",
+    "name": "membership-2",
+    "names": [
+      "membership-2.css"
+    ],
+    "src": "resources/css/catalog/previews/membership-2.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/membership-3.css": {
+    "file": "assets/membership-3-DLxSvl1g.css",
+    "name": "membership-3",
+    "names": [
+      "membership-3.css"
+    ],
+    "src": "resources/css/catalog/previews/membership-3.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/portfolio-1.css": {
+    "file": "assets/portfolio-1-BLo8-KkC.css",
+    "name": "portfolio-1",
+    "names": [
+      "portfolio-1.css"
+    ],
+    "src": "resources/css/catalog/previews/portfolio-1.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/portfolio-2.css": {
+    "file": "assets/portfolio-2-Bz-Ngzoe.css",
+    "name": "portfolio-2",
+    "names": [
+      "portfolio-2.css"
+    ],
+    "src": "resources/css/catalog/previews/portfolio-2.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/portfolio-3.css": {
+    "file": "assets/portfolio-3-CNy2DBhD.css",
+    "name": "portfolio-3",
+    "names": [
+      "portfolio-3.css"
+    ],
+    "src": "resources/css/catalog/previews/portfolio-3.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/restaurant-1.css": {
+    "file": "assets/restaurant-1-CB3nPOuU.css",
+    "name": "restaurant-1",
+    "names": [
+      "restaurant-1.css"
+    ],
+    "src": "resources/css/catalog/previews/restaurant-1.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/restaurant-2.css": {
+    "file": "assets/restaurant-2-Bvb6WNti.css",
+    "name": "restaurant-2",
+    "names": [
+      "restaurant-2.css"
+    ],
+    "src": "resources/css/catalog/previews/restaurant-2.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/restaurant-3.css": {
+    "file": "assets/restaurant-3-BymjomN-.css",
+    "name": "restaurant-3",
+    "names": [
+      "restaurant-3.css"
+    ],
+    "src": "resources/css/catalog/previews/restaurant-3.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/saas-1.css": {
+    "file": "assets/saas-1-D_Xs81si.css",
+    "name": "saas-1",
+    "names": [
+      "saas-1.css"
+    ],
+    "src": "resources/css/catalog/previews/saas-1.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/saas-2.css": {
+    "file": "assets/saas-2-D7LdGjzH.css",
+    "name": "saas-2",
+    "names": [
+      "saas-2.css"
+    ],
+    "src": "resources/css/catalog/previews/saas-2.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/saas-3.css": {
+    "file": "assets/saas-3-C6cSMJRr.css",
+    "name": "saas-3",
+    "names": [
+      "saas-3.css"
+    ],
+    "src": "resources/css/catalog/previews/saas-3.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/wedding-1.css": {
+    "file": "assets/wedding-1-DDV9coql.css",
+    "name": "wedding-1",
+    "names": [
+      "wedding-1.css"
+    ],
+    "src": "resources/css/catalog/previews/wedding-1.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/wedding-2.css": {
+    "file": "assets/wedding-2-y3ZZRtJV.css",
+    "name": "wedding-2",
+    "names": [
+      "wedding-2.css"
+    ],
+    "src": "resources/css/catalog/previews/wedding-2.css",
+    "isEntry": true
+  },
+  "resources/css/catalog/previews/wedding-3.css": {
+    "file": "assets/wedding-3-BNv78rZc.css",
+    "name": "wedding-3",
+    "names": [
+      "wedding-3.css"
+    ],
+    "src": "resources/css/catalog/previews/wedding-3.css",
     "isEntry": true
   },
   "resources/css/filament/admin/theme.css": {
@@ -118,15 +927,178 @@
     "isEntry": true
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-CWn0uRV1.js",
+    "file": "assets/admin-lYIN4ink.js",
     "name": "admin",
     "src": "resources/js/admin.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_three.module-lPJpSeYc.js"
+    ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DcKwB94R.js",
+    "file": "assets/app-BY4dG0CT.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_ScrollTrigger-CTQBqN-i.js"
+    ]
+  },
+  "resources/js/catalog-preview.js": {
+    "file": "assets/catalog-preview-C5LK89y5.js",
+    "name": "catalog-preview",
+    "src": "resources/js/catalog-preview.js",
+    "isEntry": true,
+    "imports": [
+      "_three.module-lPJpSeYc.js",
+      "_ScrollTrigger-CTQBqN-i.js"
+    ]
+  },
+  "resources/js/catalog/previews/architecture-1.js": {
+    "file": "assets/architecture-1-C_Vsn10X.js",
+    "name": "architecture-1",
+    "src": "resources/js/catalog/previews/architecture-1.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/architecture-2.js": {
+    "file": "assets/architecture-2-3EvM1QNB.js",
+    "name": "architecture-2",
+    "src": "resources/js/catalog/previews/architecture-2.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/architecture-3.js": {
+    "file": "assets/architecture-3-CqdqWezY.js",
+    "name": "architecture-3",
+    "src": "resources/js/catalog/previews/architecture-3.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/ecommerce-1.js": {
+    "file": "assets/ecommerce-1-VxxamK5E.js",
+    "name": "ecommerce-1",
+    "src": "resources/js/catalog/previews/ecommerce-1.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/ecommerce-2.js": {
+    "file": "assets/ecommerce-2-D5NqVm5X.js",
+    "name": "ecommerce-2",
+    "src": "resources/js/catalog/previews/ecommerce-2.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/ecommerce-3.js": {
+    "file": "assets/ecommerce-3-guJbps94.js",
+    "name": "ecommerce-3",
+    "src": "resources/js/catalog/previews/ecommerce-3.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/event-1.js": {
+    "file": "assets/event-1-CqZ4KFSN.js",
+    "name": "event-1",
+    "src": "resources/js/catalog/previews/event-1.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/event-2.js": {
+    "file": "assets/event-2-D1Gi2mxG.js",
+    "name": "event-2",
+    "src": "resources/js/catalog/previews/event-2.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/event-3.js": {
+    "file": "assets/event-3-BH_BVFMQ.js",
+    "name": "event-3",
+    "src": "resources/js/catalog/previews/event-3.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/membership-1.js": {
+    "file": "assets/membership-1-s-bOvpI-.js",
+    "name": "membership-1",
+    "src": "resources/js/catalog/previews/membership-1.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/membership-2.js": {
+    "file": "assets/membership-2-Dy3jQyLm.js",
+    "name": "membership-2",
+    "src": "resources/js/catalog/previews/membership-2.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/membership-3.js": {
+    "file": "assets/membership-3-DAVRfMdD.js",
+    "name": "membership-3",
+    "src": "resources/js/catalog/previews/membership-3.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/portfolio-1.js": {
+    "file": "assets/portfolio-1-Oqx5RfF3.js",
+    "name": "portfolio-1",
+    "src": "resources/js/catalog/previews/portfolio-1.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/portfolio-2.js": {
+    "file": "assets/portfolio-2-DLSA8dM8.js",
+    "name": "portfolio-2",
+    "src": "resources/js/catalog/previews/portfolio-2.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/portfolio-3.js": {
+    "file": "assets/portfolio-3-DrtN6maI.js",
+    "name": "portfolio-3",
+    "src": "resources/js/catalog/previews/portfolio-3.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "_three.module-lPJpSeYc.js"
+    ]
+  },
+  "resources/js/catalog/previews/restaurant-1.js": {
+    "file": "assets/restaurant-1-BSSkXPUG.js",
+    "name": "restaurant-1",
+    "src": "resources/js/catalog/previews/restaurant-1.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/restaurant-2.js": {
+    "file": "assets/restaurant-2-DjPM7agb.js",
+    "name": "restaurant-2",
+    "src": "resources/js/catalog/previews/restaurant-2.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/restaurant-3.js": {
+    "file": "assets/restaurant-3-B5B0IDiu.js",
+    "name": "restaurant-3",
+    "src": "resources/js/catalog/previews/restaurant-3.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/saas-1.js": {
+    "file": "assets/saas-1-C47jJ6XO.js",
+    "name": "saas-1",
+    "src": "resources/js/catalog/previews/saas-1.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/saas-2.js": {
+    "file": "assets/saas-2-CJGcnDzF.js",
+    "name": "saas-2",
+    "src": "resources/js/catalog/previews/saas-2.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/saas-3.js": {
+    "file": "assets/saas-3-C9YBPmkL.js",
+    "name": "saas-3",
+    "src": "resources/js/catalog/previews/saas-3.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/wedding-1.js": {
+    "file": "assets/wedding-1-DeT2yCi6.js",
+    "name": "wedding-1",
+    "src": "resources/js/catalog/previews/wedding-1.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/wedding-2.js": {
+    "file": "assets/wedding-2-CQ-zXqPR.js",
+    "name": "wedding-2",
+    "src": "resources/js/catalog/previews/wedding-2.js",
+    "isEntry": true
+  },
+  "resources/js/catalog/previews/wedding-3.js": {
+    "file": "assets/wedding-3-DpN16xP5.js",
+    "name": "wedding-3",
+    "src": "resources/js/catalog/previews/wedding-3.js",
     "isEntry": true
   }
 }

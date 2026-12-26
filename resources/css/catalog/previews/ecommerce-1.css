@@ -1,0 +1,619 @@
+/* ============================================================
+   Erigo Goods - ecommerce-1 preview styles
+   ============================================================ */
+
+@layer base {
+    [data-preview-root="ecommerce-1"] :where(h1, h2, h3, h4, h5, h6) {
+        font-family: inherit;
+        font-style: normal;
+        letter-spacing: normal;
+        line-height: inherit;
+        color: inherit;
+        text-wrap: wrap;
+    }
+}
+
+[data-preview-root="ecommerce-1"] [hidden] {
+    display: none !important;
+}
+
+.erigo {
+    min-height: 100dvh;
+    position: relative;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--tmpl-accent);
+    color: var(--tmpl-accent-fg);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+    font-size: 13px;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* === Eyebrow === */
+.erigo-eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--tmpl-accent);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+/* === H1 === */
+.erigo-h1 {
+    font-size: var(--tmpl-h1);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+    margin: 0 0 1.5rem;
+}
+
+.erigo-h1__line {
+    display: block;
+    font-style: italic;
+}
+
+.erigo-h1__line--sub {
+    font-size: 0.45em;
+    font-style: normal;
+    letter-spacing: -0.01em;
+    opacity: 0.7;
+    margin-top: 0.5em;
+    font-family: var(--tmpl-font-body);
+}
+
+/* === Lede === */
+.erigo-lede {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.55;
+    max-width: 42ch;
+    opacity: 0.75;
+    margin: 0 0 2rem;
+}
+
+/* === CTA === */
+.erigo-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.erigo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1px solid transparent;
+    transition: background-color 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.erigo-btn--primary {
+    background: var(--tmpl-fg);
+    color: var(--tmpl-bg);
+}
+
+.erigo-btn--primary:hover {
+    transform: translateY(-1px);
+}
+
+.erigo-btn--ghost {
+    background: transparent;
+    color: var(--tmpl-fg);
+    border-color: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.erigo-btn--ghost:hover {
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/* === HERO === */
+.erigo-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10rem 1.5rem 6rem;
+    overflow: hidden;
+}
+
+.erigo-hero__3d {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.25;
+}
+
+.erigo-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 50rem;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.erigo-hero__content--loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === SECTIONS === */
+.erigo-section {
+    padding: 6rem 1.5rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.erigo-section-head {
+    max-width: 50rem;
+    margin: 0 auto 3rem;
+    text-align: left;
+}
+
+.erigo-section-head h2 {
+    font-size: var(--tmpl-h2);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0 0 1rem;
+}
+
+.erigo-section-head h2 em {
+    font-style: italic;
+    color: var(--tmpl-accent);
+}
+
+/* === CATEGORY CHIPS === */
+.erigo-categories {
+    padding-bottom: 2rem;
+}
+
+.erigo-chips {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.erigo-chip {
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+.erigo-chip:hover {
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
+    background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.erigo-chip--active {
+    background: var(--tmpl-fg);
+    color: var(--tmpl-bg);
+    border-color: var(--tmpl-fg);
+}
+
+/* === PRODUCT GRID === */
+.erigo-product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .erigo-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .erigo-product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* === PRODUCT CARD === */
+.erigo-product-card {
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--tmpl-surface);
+    cursor: pointer;
+    transition: all 250ms ease;
+}
+
+.erigo-product-card:hover {
+    border-color: color-mix(in srgb, currentColor 20%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.erigo-product-card__img {
+    aspect-ratio: 4 / 5;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem;
+}
+
+.erigo-product-card__tag {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tmpl-bg) 85%, transparent);
+    color: var(--tmpl-fg);
+}
+
+.erigo-product-card__body {
+    padding: 1.25rem 1.5rem;
+}
+
+.erigo-product-card__name {
+    font-family: var(--tmpl-font-display);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0 0 0.35rem;
+    letter-spacing: -0.01em;
+}
+
+.erigo-product-card__price {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+    margin: 0;
+}
+
+/* === PRODUCT DETAIL (inline expansion) === */
+.erigo-product-detail {
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.erigo-product-detail__desc {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.75;
+    margin: 1rem 0 0;
+}
+
+.erigo-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.erigo-detail-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.5;
+    min-width: 3rem;
+}
+
+/* === COLOR PICKER === */
+.erigo-color-picker {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.erigo-color-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background: var(--swatch-bg);
+    cursor: pointer;
+    position: relative;
+    transition: border-color 200ms ease, transform 200ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.erigo-color-swatch:hover {
+    transform: scale(1.1);
+}
+
+.erigo-color-swatch--active {
+    border-color: var(--tmpl-fg);
+    box-shadow: 0 0 0 2px var(--tmpl-bg);
+}
+
+.erigo-color-swatch__check {
+    color: var(--tmpl-bg);
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
+}
+
+.erigo-color-name {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+/* === SIZE PICKER === */
+.erigo-size-picker {
+    display: flex;
+    gap: 0.375rem;
+}
+
+.erigo-size-btn {
+    width: 36px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+.erigo-size-btn:hover {
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.erigo-size-btn--active {
+    background: var(--tmpl-fg);
+    color: var(--tmpl-bg);
+    border-color: var(--tmpl-fg);
+}
+
+/* === ADD TO CART BUTTON === */
+.erigo-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    background: var(--tmpl-accent);
+    color: var(--tmpl-accent-fg);
+    border: 0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 200ms ease, transform 200ms ease;
+    width: 100%;
+}
+
+.erigo-add-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* === TESTIMONIALS === */
+.erigo-testimonials {
+    border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.erigo-testimonial-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .erigo-testimonial-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.erigo-testimonial {
+    padding: 2rem;
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 8px;
+    background: var(--tmpl-surface);
+    margin: 0;
+}
+
+.erigo-testimonial__text {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.erigo-testimonial__footer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.erigo-testimonial__name {
+    font-size: 14px;
+    font-weight: 600;
+    font-style: normal;
+    display: block;
+}
+
+.erigo-testimonial__loc {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin: 0.15rem 0 0;
+}
+
+/* === FAQ === */
+.erigo-faq {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 50rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.erigo-faq__item {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.erigo-faq__h {
+    margin: 0;
+}
+
+.erigo-faq__btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.25rem 0.5rem;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.erigo-faq__q {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.4;
+}
+
+.erigo-faq__icon {
+    flex-shrink: 0;
+    color: var(--tmpl-accent);
+}
+
+.erigo-faq__item:not(.erigo-faq__item--open) [data-faq-icon-minus],
+.erigo-faq__item--open [data-faq-icon-plus] {
+    display: none;
+}
+
+.erigo-faq__a {
+    padding: 0 0.5rem 1.5rem;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.75;
+}
+
+/* === MODAL === */
+.erigo-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.erigo-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 95;
+    width: min(520px, calc(100vw - 2rem));
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    background: var(--tmpl-bg);
+    color: var(--tmpl-fg);
+    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.erigo-modal__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+}
+
+.erigo-modal__close:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.erigo-modal__title {
+    margin: 0 0 0.5rem;
+}
+
+.erigo-modal__sub {
+    font-size: 14px;
+    opacity: 0.7;
+    margin: 0 0 1.5rem;
+}
+
+/* === TOAST === */
+.erigo-toast {
+    position: fixed;
+    bottom: 6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    background: var(--tmpl-fg);
+    color: var(--tmpl-bg);
+    padding: 0.625rem 1.25rem;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .erigo-hero__content {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

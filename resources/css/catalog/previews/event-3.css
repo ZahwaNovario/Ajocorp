@@ -1,0 +1,77 @@
+/* ForumID 2026 - event-3 preview styles */
+
+:where([data-preview-root='event-3']) :is(h1, h2, h3, h4) {
+    font-family: inherit;
+    font-style: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    color: inherit;
+    text-wrap: inherit;
+}
+
+.forum-h2 {
+    font-family: var(--tmpl-font-display);
+    font-size: var(--tmpl-h2);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-style: italic;
+}
+
+.forum-day-pill {
+    background: transparent;
+    color: var(--tmpl-muted);
+    border: 1px solid var(--tmpl-border);
+}
+
+.forum-day-pill[data-active='true'] {
+    background: var(--tmpl-accent);
+    color: var(--tmpl-accent-fg);
+    border-color: var(--tmpl-accent);
+}
+
+.forum-track-pill {
+    background: transparent;
+    color: var(--tmpl-muted);
+    border: 1px solid var(--tmpl-border);
+}
+
+.forum-track-pill[data-active='true'] {
+    background: var(--tmpl-accent-soft);
+    color: var(--tmpl-accent);
+    border-color: var(--tmpl-accent);
+}
+
+.forum-day-tab {
+    background: transparent;
+    color: var(--tmpl-muted);
+}
+
+.forum-day-tab[data-active='true'] {
+    background: var(--tmpl-accent);
+    color: var(--tmpl-accent-fg);
+}
+
+.forum-faq[data-open='true'] .forum-faq__plus {
+    transform: rotate(45deg);
+}
+
+@media (min-width: 640px) {
+    .forum-speaker--featured {
+        grid-column: span 2 / span 2;
+    }
+}
+
+/* Readability fixes: active day tab and track pills */
+.forum-day-tab[data-active='true'] {
+    color: var(--tmpl-accent-fg);
+}
+
+.forum-track-pill {
+    color: oklch(42% 0.16 25);
+}
+
+/* Readability fix for active track pills and speaker track labels */
+.forum-track-pill[data-active='true'] {
+    color: oklch(42% 0.16 25);
+}

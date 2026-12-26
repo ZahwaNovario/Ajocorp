@@ -68,6 +68,7 @@ if ($contactNumber !== '') {
                 <div class="border-t border-[var(--obsidian-rule)] pt-4">
                     <p class="font-mono text-[10px] tracking-[0.16em] text-[var(--obsidian-muted)] uppercase">Pages</p>
                     <div class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--obsidian-soft)]">
+                        <a href="{{ route('catalog.index') }}" class="transition hover:text-[var(--obsidian-ink)]">Catalog</a>
                         <a href="{{ route('services.index') }}" class="transition hover:text-[var(--obsidian-ink)]">Services</a>
                         <a href="{{ route('process.index') }}" class="transition hover:text-[var(--obsidian-ink)]">Process</a>
                         <a href="{{ route('studio.index') }}" class="transition hover:text-[var(--obsidian-ink)]">Studio</a>

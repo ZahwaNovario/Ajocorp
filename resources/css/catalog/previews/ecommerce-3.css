@@ -1,0 +1,26 @@
+/* Bazaar uses Tailwind utilities in the markup; only preview-scoped resets live here. */
+
+@layer base {
+    [data-preview-root="ecommerce-3"] :where(h1, h2, h3, h4, h5, h6) {
+        font-family: inherit;
+        font-style: normal;
+        letter-spacing: normal;
+        line-height: inherit;
+        color: inherit;
+        text-wrap: wrap;
+    }
+}
+
+[data-preview-root="ecommerce-3"] [hidden] {
+    display: none !important;
+}
+
+[data-preview-root="ecommerce-3"] .bazaar-cat {
+    background: var(--tmpl-surface);
+    border-color: var(--tmpl-border);
+}
+
+[data-preview-root="ecommerce-3"] .bazaar-cat[aria-pressed="true"] {
+    background: var(--tmpl-accent-soft);
+    border-color: var(--tmpl-accent);
+}

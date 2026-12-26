@@ -1,0 +1,844 @@
+/* ============================================================
+   Archiry - architecture-1 preview styles
+   ============================================================ */
+
+[data-preview-root="architecture-1"] [hidden] {
+    display: none !important;
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES (archiry palette overrides)
+   ============================================================ */
+.archiry {
+    --archiry-green: oklch(58% 0.10 145);
+    --archiry-brass: oklch(72% 0.11 80);
+    --archiry-paper-2: oklch(95% 0.008 90);
+    --archiry-paper-3: oklch(91% 0.01 88);
+    --archiry-ink-soft: oklch(38% 0.012 250);
+    --archiry-ink-mute: oklch(58% 0.01 250);
+    --archiry-border: oklch(18% 0.012 250 / 0.12);
+    min-height: 100dvh;
+    position: relative;
+}
+
+/* ============================================================
+   TYPOGRAPHY BASE
+   ============================================================ */
+.archiry p {
+    max-width: 70ch;
+}
+
+.archiry a {
+    color: inherit;
+}
+
+.archiry a.archiry-btn--primary {
+    color: var(--tmpl-bg);
+}
+
+/* ============================================================
+   MONO LABELS (top-left/right in hero)
+   ============================================================ */
+.archiry-mono-top {
+    position: absolute;
+    top: 5.5rem;
+    left: 2rem;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+    z-index: 2;
+}
+
+.archiry-mono-top--right {
+    left: auto;
+    right: 2rem;
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .archiry-mono-top--right {
+        display: block;
+    }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.archiry-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+}
+
+.archiry-hero [data-hero-reveal] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 700ms ease-out, transform 700ms ease-out;
+}
+
+.archiry-hero.is-loaded [data-hero-reveal] {
+    opacity: 1;
+    transform: none;
+}
+
+.archiry-hero__3d {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+}
+
+.archiry-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 65vw;
+}
+
+@media (max-width: 767px) {
+    .archiry-hero__content {
+        max-width: 100%;
+    }
+}
+
+.archiry-h1 {
+    font-style: italic;
+    margin: 0 0 2.5rem;
+}
+
+.archiry-hero__sub {
+    font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+    line-height: 1.6;
+    max-width: 32ch;
+    margin: 0 0 1.5rem;
+    opacity: 0.78;
+}
+
+.archiry-hero__tags {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+    margin-bottom: 2rem;
+}
+
+.archiry-hero__cta {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* Scroll cue */
+.archiry-scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+.archiry-scroll-cue__line {
+    width: 1px;
+    height: 40px;
+    background: var(--archiry-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.archiry-scroll-cue__line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--tmpl-accent);
+    animation: scroll-line 2.5s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+    0% {
+        top: -100%;
+    }
+    50% {
+        top: 100%;
+    }
+    100% {
+        top: 100%;
+    }
+}
+
+.archiry-scroll-cue__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--tmpl-accent);
+}
+
+.archiry-scroll-cue__label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.archiry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1px solid transparent;
+    transition: background-color 350ms ease, border-color 350ms ease;
+}
+
+.archiry-btn--primary {
+    background: var(--tmpl-fg);
+    color: var(--tmpl-bg);
+}
+
+.archiry-btn--primary:hover {
+    background: var(--archiry-brass);
+}
+
+.archiry-btn--ghost {
+    background: transparent;
+    color: var(--tmpl-fg);
+    border-color: var(--archiry-border);
+}
+
+.archiry-btn--ghost:hover {
+    border-color: var(--tmpl-accent);
+    color: var(--tmpl-accent);
+}
+
+/* ============================================================
+   SECTION LABELS + HEADINGS
+   ============================================================ */
+.archiry-section-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+    margin-bottom: 1.5rem;
+}
+
+.archiry-section-h2 {
+    font-style: italic;
+    margin: 0 0 3rem;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.archiry-about {
+    padding: 8rem 8vw;
+    max-width: 65%;
+}
+
+@media (max-width: 767px) {
+    .archiry-about {
+        max-width: 100%;
+        padding: 5rem 1.5rem;
+    }
+}
+
+.archiry-about__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.archiry-about__body p {
+    font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+    line-height: 1.6;
+    max-width: 70ch;
+    margin: 0;
+}
+
+.archiry-about__interrupt {
+    margin-top: 3rem;
+    font-style: italic;
+    font-size: 1rem;
+    max-width: 40ch;
+    text-align: left;
+    opacity: 0.75;
+}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+.archiry-projects {
+    padding: 5rem 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+/* Filters */
+.archiry-filters {
+    margin-bottom: 1.5rem;
+}
+
+.archiry-filter-group {
+    margin-bottom: 1rem;
+}
+
+.archiry-filter-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+    margin-bottom: 0.5rem;
+}
+
+.archiry-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.archiry-chip {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--archiry-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--tmpl-fg);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+.archiry-chip:hover {
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.archiry-chip--active {
+    background: var(--tmpl-fg);
+    color: var(--tmpl-bg);
+    border-color: var(--tmpl-fg);
+}
+
+.archiry-filter-meta {
+    font-size: 11px;
+    color: var(--archiry-ink-mute);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.archiry-filter-clear {
+    background: none;
+    border: none;
+    color: var(--tmpl-accent);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.archiry-counter {
+    font-size: 11px;
+    color: var(--archiry-ink-mute);
+    margin-bottom: 2rem;
+}
+
+/* Project grid */
+.archiry-project-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--archiry-border);
+    border: 1px solid var(--archiry-border);
+}
+
+@media (min-width: 768px) {
+    .archiry-project-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.archiry-project-card {
+    padding: 2rem;
+    background: var(--tmpl-bg);
+    transition: background-color 350ms ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.archiry-project-card--hovered {
+    background: var(--archiry-paper-2);
+}
+
+.archiry-project-card__meta {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+    margin-bottom: 0.75rem;
+}
+
+.archiry-project-card__name {
+    font-family: var(--tmpl-font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.75rem;
+    color: var(--archiry-ink-soft);
+    transition: color 350ms ease;
+}
+
+.archiry-project-card--hovered .archiry-project-card__name {
+    color: var(--tmpl-fg);
+}
+
+.archiry-project-card__desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.7;
+    margin: 0 0 1rem;
+    max-width: 50ch;
+}
+
+.archiry-project-card__divider {
+    height: 1px;
+    background: var(--archiry-border);
+    margin-bottom: 0.75rem;
+}
+
+.archiry-project-card__info {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+    margin: 0;
+}
+
+.archiry-project-card__cta {
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-size: 0.875rem;
+    color: var(--tmpl-accent);
+}
+
+/* Empty state */
+.archiry-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    opacity: 0.6;
+}
+
+.archiry-empty p {
+    margin: 0 0 1rem;
+    max-width: 100%;
+}
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+.archiry-process {
+    padding: 5rem 2rem;
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.archiry-process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-left: 1px solid var(--archiry-border);
+    margin-left: 1.5rem;
+}
+
+.archiry-process-stage {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem 0 2rem 1.5rem;
+    position: relative;
+    transition: background-color 350ms ease;
+}
+
+.archiry-process-stage--hovered {
+    background: color-mix(in srgb, var(--tmpl-accent) 3%, transparent);
+}
+
+.archiry-process-stage__num {
+    font-family: var(--tmpl-font-display);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 3rem;
+}
+
+.archiry-process-stage__body {
+    flex: 1;
+}
+
+.archiry-process-stage__title {
+    font-family: var(--tmpl-font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+    margin: 0 0 0.25rem;
+}
+
+.archiry-process-stage__weeks {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+    margin: 0 0 0.75rem;
+}
+
+.archiry-process-stage__desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 55ch;
+    margin: 0;
+    opacity: 0.75;
+}
+
+.archiry-process-stage__deliverables {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.archiry-process-stage__deliverables li {
+    font-size: 11px;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--archiry-border);
+    border-radius: 6px;
+    color: var(--archiry-ink-mute);
+}
+
+.archiry-process-footer {
+    font-size: 11px;
+    text-align: left;
+    color: var(--archiry-ink-mute);
+    margin: 3rem 0 1rem;
+    max-width: 60ch;
+    letter-spacing: 0.04em;
+}
+
+.archiry-process-note {
+    font-style: italic;
+    font-size: 0.875rem;
+    text-align: left;
+    max-width: 50ch;
+    opacity: 0.65;
+}
+
+/* ============================================================
+   TEAM
+   ============================================================ */
+.archiry-team {
+    padding: 5rem 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.archiry-team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--archiry-border);
+    border: 1px solid var(--archiry-border);
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .archiry-team-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.archiry-team-card {
+    padding: 1.5rem;
+    background: var(--tmpl-bg);
+    text-align: center;
+    transition: background-color 350ms ease;
+    cursor: default;
+}
+
+.archiry-team-card--hovered {
+    background: var(--archiry-paper-2);
+}
+
+.archiry-team-card__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+}
+
+.archiry-team-card__name {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+}
+
+.archiry-team-card__role {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--tmpl-accent);
+    margin: 0;
+}
+
+.archiry-team-card__bio {
+    font-style: italic;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    max-width: 28ch;
+    margin: 0.5rem auto 0;
+    opacity: 0.7;
+}
+
+.archiry-team-footer {
+    font-style: italic;
+    font-size: 0.875rem;
+    text-align: left;
+    max-width: 50ch;
+    opacity: 0.65;
+}
+
+/* ============================================================
+   RECOGNITION
+   ============================================================ */
+.archiry-recognition {
+    padding: 5rem 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.archiry-recog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--archiry-border);
+    border: 1px solid var(--archiry-border);
+}
+
+@media (min-width: 768px) {
+    .archiry-recog-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.archiry-recog-tile {
+    padding: 1.25rem;
+    background: var(--tmpl-bg);
+    transition: background-color 350ms ease;
+    cursor: default;
+}
+
+.archiry-recog-tile--hovered {
+    background: var(--archiry-paper-2);
+}
+
+.archiry-recog-tile__pub {
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin: 0 0 0.25rem;
+    transition: color 350ms ease;
+}
+
+.archiry-recog-tile--hovered .archiry-recog-tile__pub {
+    color: var(--tmpl-fg);
+}
+
+.archiry-recog-tile__award {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tmpl-accent);
+    margin: 0 0 0.15rem;
+}
+
+.archiry-recog-tile__year {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--archiry-ink-mute);
+    margin: 0 0 0.5rem;
+}
+
+.archiry-recog-tile__project {
+    font-style: italic;
+    font-size: 0.875rem;
+    opacity: 0.7;
+    margin: 0;
+}
+
+/* ============================================================
+   PRESS
+   ============================================================ */
+.archiry-press {
+    padding: 5rem 2rem;
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.archiry-press-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--archiry-border);
+}
+
+.archiry-press-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 60px;
+    gap: 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--archiry-border);
+    align-items: baseline;
+    transition: color 250ms ease;
+}
+
+@media (max-width: 767px) {
+    .archiry-press-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}
+
+.archiry-press-row:hover {
+    color: var(--tmpl-fg);
+}
+
+.archiry-press-row__pub {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+}
+
+.archiry-press-row__headline {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.archiry-press-row__year {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--archiry-ink-mute);
+    text-align: right;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.archiry-contact {
+    padding: 5rem 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.archiry-contact__sub {
+    font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+    line-height: 1.6;
+    max-width: 32ch;
+    margin: -1.5rem 0 3rem;
+    opacity: 0.7;
+}
+
+.archiry-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .archiry-contact-grid {
+        grid-template-columns: 7fr 5fr;
+    }
+}
+
+.archiry-budget {
+    margin-top: 1.5rem;
+}
+
+.archiry-budget__label {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+}
+
+.archiry-budget__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.archiry-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.archiry-contact-info__label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--archiry-ink-mute);
+    margin: 0 0 0.25rem;
+}
+
+.archiry-contact-info__value {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ============================================================
+   SKIP LINK
+   ============================================================ */
+.skip-link:focus {
+    position: fixed !important;
+    top: 1rem !important;
+    left: 1rem !important;
+    z-index: 9999;
+    padding: 0.75rem 1rem;
+    background: var(--tmpl-fg);
+    color: var(--tmpl-bg);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .archiry-hero [data-hero-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .archiry-scroll-cue__line::after {
+        animation: none;
+    }
+}

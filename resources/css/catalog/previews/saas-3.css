@@ -1,0 +1,560 @@
+.lintas [hidden] {
+  display: none !important;
+}
+
+.lintas {
+  min-height: 100dvh;
+  position: relative;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+  font-size: 13px;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* === Labels === */
+.lintas-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tmpl-accent);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+}
+.lintas-label--center {
+  display: block;
+  text-align: center;
+}
+
+/* === Section heads === */
+.lintas-section-head {
+  max-width: 42rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+.lintas-section-head h2 {
+  margin: 0 0 1rem;
+}
+.lintas-section-head h2 em {
+  font-style: italic;
+  color: var(--tmpl-accent);
+}
+.lintas-section-sub {
+  font-size: 1rem;
+  opacity: 0.7;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* === H1 === */
+.lintas-h1 {
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.5rem;
+}
+.lintas-h1 span {
+  display: block;
+}
+
+/* === Lede === */
+.lintas-lede {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.6;
+  max-width: 44ch;
+  opacity: 0.75;
+  margin: 0 0 2rem;
+}
+
+/* === CTA row === */
+.lintas-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.lintas-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  border: 1px solid transparent;
+  transition: background-color 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+.lintas-btn--primary {
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+}
+.lintas-btn--primary:hover {
+  transform: translateY(-1px);
+}
+.lintas-btn--ghost {
+  background: transparent;
+  color: var(--tmpl-fg);
+  border-color: color-mix(in oklch, currentColor 25%, transparent);
+}
+.lintas-btn--ghost:hover {
+  background: color-mix(in oklch, currentColor 5%, transparent);
+  border-color: color-mix(in oklch, currentColor 40%, transparent);
+}
+
+/* ============================== */
+/* HERO                           */
+/* ============================== */
+.lintas-hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 1.5rem 4rem;
+  overflow: hidden;
+}
+.lintas-hero__blob {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.lintas-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 48rem;
+  text-align: center;
+}
+
+/* ============================== */
+/* MARQUEE                        */
+/* ============================== */
+.lintas-marquee-section {
+  padding: 3.5rem 0;
+  border-top: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, currentColor 8%, transparent);
+}
+
+/* ============================== */
+/* FEATURES                       */
+/* ============================== */
+.lintas-features {
+  padding: 6rem 1.5rem;
+}
+.lintas-features__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .lintas-features__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .lintas-features__grid { grid-template-columns: repeat(3, 1fr); }
+}
+.lintas-feature-card {
+  padding: 1.75rem;
+  border: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--section-bg, white) 60%, white);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.lintas-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklch, var(--tmpl-accent) 30%, transparent);
+  box-shadow: 0 8px 32px color-mix(in oklch, var(--tmpl-accent) 8%, transparent);
+}
+.lintas-feature-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--tmpl-accent) 12%, transparent);
+  color: var(--tmpl-accent);
+  margin-bottom: 1rem;
+}
+.lintas-feature-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+.lintas-feature-card__desc {
+  font-size: 13px;
+  line-height: 1.55;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* ============================== */
+/* PRICING                        */
+/* ============================== */
+.lintas-pricing {
+  padding: 6rem 1.5rem;
+}
+.lintas-billing {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 0 auto 3rem;
+  border: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+  border-radius: 8px;
+  padding: 3px;
+  width: fit-content;
+  background: color-mix(in oklch, currentColor 4%, transparent);
+}
+.lintas-billing button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+.lintas-billing button.active {
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+}
+.lintas-billing__save {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, currentColor 12%, transparent);
+}
+.lintas-billing button.active .lintas-billing__save {
+  background: color-mix(in oklch, var(--tmpl-bg) 20%, transparent);
+}
+
+.lintas-tiers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .lintas-tiers { grid-template-columns: repeat(3, 1fr); }
+}
+.lintas-tier {
+  position: relative;
+  padding: 2rem 1.5rem;
+  border: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--section-bg, white) 60%, white);
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+.lintas-tier:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklch, currentColor 25%, transparent);
+}
+.lintas-tier--featured {
+  border-color: var(--tmpl-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--tmpl-accent) 18%, transparent);
+}
+.lintas-tier__ribbon {
+  position: absolute;
+  top: -0.65rem;
+  left: 1.25rem;
+  padding: 0.2rem 0.65rem;
+  background: var(--tmpl-accent);
+  color: var(--tmpl-accent-fg);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  border-radius: 999px;
+}
+.lintas-tier__name {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  opacity: 0.55;
+  margin: 0 0 0.75rem;
+}
+.lintas-tier__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0 0 1.5rem;
+}
+.lintas-tier__price-value {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  font-family: var(--tmpl-font-display);
+  font-variant-numeric: tabular-nums;
+}
+.lintas-tier__price-period {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+.lintas-tier__features {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+.lintas-tier__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.lintas-tier__features li svg {
+  color: var(--tmpl-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.lintas-tier__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in oklch, currentColor 20%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tmpl-fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+.lintas-tier__cta:hover {
+  transform: translateY(-1px);
+}
+.lintas-tier__cta--primary {
+  background: var(--tmpl-fg);
+  color: var(--tmpl-bg);
+  border-color: var(--tmpl-fg);
+}
+
+/* ============================== */
+/* TESTIMONIALS                   */
+/* ============================== */
+.lintas-testimonials {
+  padding: 6rem 1.5rem;
+}
+.lintas-testimonials__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .lintas-testimonials__grid { grid-template-columns: repeat(3, 1fr); }
+}
+.lintas-testimonial {
+  padding: 1.75rem;
+  border: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--section-bg, white) 60%, white);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+.lintas-testimonial:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklch, var(--tmpl-accent) 25%, transparent);
+}
+.lintas-testimonial__quote {
+  font-size: 14px;
+  line-height: 1.6;
+  font-style: italic;
+  margin: 0;
+  flex: 1;
+}
+.lintas-testimonial__footer {
+  border-top: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+  padding-top: 1rem;
+}
+.lintas-testimonial__name {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 0.15rem;
+}
+.lintas-testimonial__role {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* ============================== */
+/* FAQ                            */
+/* ============================== */
+.lintas-faq-section {
+  padding: 6rem 1.5rem;
+}
+.lintas-faq {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 42rem;
+  border-top: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+}
+.lintas-faq__item {
+  border-bottom: 1px solid color-mix(in oklch, currentColor 10%, transparent);
+}
+.lintas-faq__btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem 0.5rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lintas-faq__num {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  opacity: 0.5;
+  min-width: 1.75rem;
+  padding-top: 0.35rem;
+}
+.lintas-faq__q {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.4;
+}
+.lintas-faq__icon {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  color: var(--tmpl-accent);
+}
+.lintas-faq__a {
+  padding: 0 0.5rem 1.5rem 2.75rem;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* ============================== */
+/* CTA                            */
+/* ============================== */
+.lintas-cta-section {
+  padding: 8rem 1.5rem;
+  text-align: center;
+}
+.lintas-cta__h1 {
+  margin: 0 0 1rem;
+}
+.lintas-cta__sub {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  opacity: 0.7;
+  line-height: 1.55;
+  margin: 0 auto 2.5rem;
+  max-width: 36ch;
+}
+.lintas-cta-section .lintas-cta-row {
+  justify-content: center;
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  .lintas-hero__blob {
+    display: none;
+  }
+}
+
+/* === Color wash transitions � smooth fade between sections === */
+.lintas-hero::after,
+.lintas-features::after,
+.lintas-pricing::after,
+.lintas-testimonials::after,
+.lintas-faq-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--section-bg));
+  pointer-events: none;
+  z-index: 1;
+}
+.lintas-hero,
+.lintas-features,
+.lintas-pricing,
+.lintas-testimonials,
+.lintas-faq-section {
+  position: relative;
+  overflow: hidden;
+}
+/* Top fade for sections after hero */
+.lintas-marquee-section::before,
+.lintas-features::before,
+.lintas-pricing::before,
+.lintas-testimonials::before,
+.lintas-faq-section::before,
+.lintas-cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to top, transparent, var(--section-bg));
+  pointer-events: none;
+  z-index: 1;
+}
+.lintas-marquee-section,
+.lintas-cta-section {
+  position: relative;
+  overflow: hidden;
+}
+.lintas-faq__item--open .lintas-faq__icon-plus,
+.lintas-faq__item:not(.lintas-faq__item--open) .lintas-faq__icon-minus {
+  display: none;
+}
