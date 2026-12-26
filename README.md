@@ -1,58 +1,90 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AjoClub / Ajocorp
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website studio web Ajocorp dan catalog template siap pakai. Aplikasi ini dibangun dengan Laravel 13, Filament 5, Tailwind CSS v4, Vite, dan vanilla JavaScript.
 
-## About Laravel
+## Dokumentasi Penting
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Baca dokumen ini sebelum mulai coding:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- [docs/DEVELOPMENT-GUIDE.md](docs/DEVELOPMENT-GUIDE.md) - state terbaru, aturan kerja, arsitektur catalog, cara menambah preview, setup lokal, dan command production.
+- [docs/PROTOCOL.md](docs/PROTOCOL.md) - protokol handoff, verifikasi, dan aturan wajib.
+- [docs/HANDOFF.md](docs/HANDOFF.md) - state terkini dan riwayat pass.
+- [docs/TRACE-PASS3.md](docs/TRACE-PASS3.md) - kronologis keputusan dan bug fix.
+- [docs/spec/HLD-TDD-Architecture.md](docs/spec/HLD-TDD-Architecture.md) - arsitektur dan ADR.
+- [docs/spec/PRD-SRS-Ajocorp-Redesign.md](docs/spec/PRD-SRS-Ajocorp-Redesign.md) - kebutuhan produk.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Ringkasan Fitur
 
-## Learning Laravel
+- Public site: Home, Work/Projects, Services, Process, Studio, Inquiries.
+- Catalog: `/catalog`, `/catalog/{slug}`, `/catalog/{slug}/preview`.
+- 24 template preview full-page hasil migrasi Nuxt ke Blade + CSS + vanilla JS.
+- Admin panel Filament untuk Projects, Services, Team Members, Site Settings, Inquiries, Catalog Items, dan Catalog Categories.
+- Inquiry form dengan validasi, rate limit, Turnstile opsional, dan penyimpanan server-side.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Menjalankan Lokal
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+npm install
+npm run build
+php artisan storage:link
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Isi `.env` lokal minimal:
 
-## Contributing
+```env
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=sqlite
+ADMIN_EMAIL=admin@ajocorp.local
+ADMIN_PASSWORD=password
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Jalankan:
 
-## Code of Conduct
+```bash
+php artisan serve --host=127.0.0.1 --port=8000
+npm run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+URL lokal:
 
-## Security Vulnerabilities
+- Home: http://127.0.0.1:8000
+- Catalog: http://127.0.0.1:8000/catalog
+- Admin: http://127.0.0.1:8000/admin/login
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Verifikasi
 
-## License
+```bash
+npm run build
+npm run test:js
+vendor/bin/phpunit
+php artisan test --compact tests/Feature/CatalogTest.php
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Jalankan test secara berurutan, jangan paralel dengan build atau test lain.
+
+## Production
+
+Command deploy lengkap ada di [docs/DEVELOPMENT-GUIDE.md](docs/DEVELOPMENT-GUIDE.md) bagian 6. Ringkasnya:
+
+```bash
+cd ~/ajocorp.com
+git pull origin main
+composer install --no-dev --optimize-autoloader --no-interaction
+php artisan optimize:clear
+php artisan migrate --force --no-interaction
+php artisan db:seed --class='Database\Seeders\CatalogCategorySeeder' --force --no-interaction
+php artisan db:seed --class='Database\Seeders\CatalogItemSeeder' --force --no-interaction
+npm ci --include=dev --no-audit --no-fund
+npm run build
+rm -rf ~/public_html/build
+cp -a ~/ajocorp.com/public/build ~/public_html/build
+[ -e ~/public_html/storage ] || ln -s ../ajocorp.com/storage/app/public ~/public_html/storage
+php artisan optimize
+```
+
+Catatan: file font `.woff`/`.woff2` tidak dilacak Git, jadi build harus dijalankan di server atau upload folder `public/build` lengkap.

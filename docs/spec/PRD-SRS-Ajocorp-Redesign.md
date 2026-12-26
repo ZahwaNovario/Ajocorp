@@ -98,3 +98,14 @@ Every design and motion pattern is extracted from five audited production sites 
 - Playwright E2E tests pass across desktop (`1440×900`) and mobile (`320`, `375`, `414`, `768`) with zero console errors and zero failed network requests.
 - Production Vite bundle (`npm run build`) builds cleanly and `public/build` stays synced.
 - Self-audit passes `ponytail-review` and Hallmark v1.1.0 slop gates.
+
+## 7. Template Catalog Addendum (Pass #5)
+
+- **FR-07 (Catalog Archive & Filters)**: `/catalog` lists publicly visible catalog items (`published`, `coming_soon`) with category filter by active category slug; drafts are excluded. Card shows thumbnail/cover, category, title, summary, features, and status.
+- **FR-08 (Catalog Detail)**: `/catalog/{slug}` shows category, status, summary, description, features, starting price (optional), related service, tech stack, cover/plate, related items, and a link to open the full-page live preview. Draft returns 404.
+- **FR-09 (Full-page Preview)**: `/catalog/{slug}/preview` renders a curated Blade template preview registered in `config/catalog.php`. Preview is full-page, standalone, `noindex`, has a Back button, and never embeds iframe or raw admin HTML. Draft or missing preview returns 404.
+- **FR-10 (Catalog Admin)**: Filament resources manage categories and items with role policies (admin/editor manage, admin-only delete). Preview template selection is restricted to registered config keys.
+- **FR-11 (Catalog Media)**: Thumbnail uploads accept JPEG/PNG/WebP max 2 MB on public disk; seeded templates ship 16:10 JPG thumbnails in `storage/app/public/catalog/thumbnails/`.
+- **FR-12 (Catalog Seed Data)**: Seeder provides 8 categories and 24 migrated templates (`saas-1` to `architecture-3`) and removes legacy sample entries idempotently.
+- **NFR-CAT-01**: All 24 previews must load at desktop and mobile widths with zero page overflow, zero console errors, readable contrast, and reduced-motion fallback.
+- **NFR-CAT-02**: Preview assets are self-hosted; no external CDN/Google Fonts and no iframe.

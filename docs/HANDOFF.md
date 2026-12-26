@@ -1,8 +1,39 @@
 # Ajocorp Redesign & Architecture Handoff
 
-> **Status**: Pass #4.10 complete (latest): public frontend audit fixes after Pass #4.9 admin rail rebuild. Fixed dwell scroll pin timing, reduced-motion process panels, `/projects` h1 hierarchy, page titles, and visual-audit capture timing. Tests green: PHPUnit 103/369, JS 9, build green; visual-audit reviewed.
+> **Status**: Pass #5 complete (latest): Template Catalog added with 24 Blade previews migrated from the old Nuxt project, 8 categories, Filament resources/policies, seeders, thumbnails, visual/contrast fixes, and production deployment commands. Code commit `830a8b9` on `origin/main`; docs sync follows. Tests: PHPUnit 115/510, build green, browser audit 24 previews desktop/mobile clean. JS 9/9 and E2E 15/15 are Pass #4.10 baseline and were not rerun after catalog.
 >
-> **Protocol**: `AGENTS.md` + `docs/PROTOCOL.md` are mandatory every session (update HANDOFF + TRACE + Memorix + verify). Repo is on `origin/main` (`https://github.com/ZahwaNovario/Ajocorp`), latest code commit `07fef08`; worktree clean. Worktree is detached HEAD (`main` held by `D:/playgrounds/Ajocorp`), push with `git push origin HEAD:main`. `AGENTS.md` is git-ignored; `.mimosa/` ignored.
+> **Protocol**: Read `docs/DEVELOPMENT-GUIDE.md` first, then `docs/PROTOCOL.md`, `docs/HANDOFF.md`, and `docs/TRACE-PASS3.md` before editing. Repo is on `origin/main` (`https://github.com/ZahwaNovario/Ajocorp`); worktree clean. `AGENTS.md` is git-ignored locally, so shared rules live in `docs/DEVELOPMENT-GUIDE.md` and `docs/PROTOCOL.md`. `.mimosa/` ignored.
+
+## Pass #5 (2026-12-26) - Template Catalog + 24 migrated previews + docs sync
+
+- **Catalog domain and data**
+  - Added `catalog_categories` and `catalog_items` migrations; models `CatalogCategory`, `CatalogItem`; `CatalogStatus` (`draft`, `published`, `coming_soon`); `CatalogVisibilitySpecification`.
+  - Added repositories (`CatalogCategoryRepository` cached + observer, `CatalogItemRepository`), queries, handlers (`ListCatalogHandler`, `ShowCatalogHandler`, `ShowCatalogPreviewHandler`), controllers (`CatalogController`, `CatalogPreviewController`), and service provider bindings.
+  - Public routes: `GET /catalog`, `GET /catalog/{slug}`, `GET /catalog/{slug}/preview`. Draft returns 404; public statuses are `published` and `coming_soon`.
+  - Added Filament resources `CatalogItems` and `CatalogCategories`; policies allow admin/editor manage and admin-only delete.
+  - Replaced old sample catalog: `CatalogCategorySeeder` has 8 categories (SaaS, Restaurant, Event, Membership, Portfolio, E-Commerce, Wedding, Architecture) and deletes old sample categories; `CatalogItemSeeder` has 24 items (`saas-1` through `architecture-3`), deletes old `company-profile-starter`/`online-store-starter`, and fills `thumbnail_path`.
+- **Template previews migrated from old Nuxt project**
+  - Old source: `D:\Project\ajoclub\apps\web` (Nuxt 3/Vue 3 + @nuxt/ui + Three.js/GSAP). Ported to Laravel Blade + CSS + vanilla JS; no Vue/Nuxt runtime added.
+  - 24 Blade files `resources/views/catalog/previews/{slug}.blade.php`, 24 CSS files `resources/css/catalog/previews/*.css`, 24 JS files `resources/js/catalog/previews/*.js`.
+  - Shared preview runtime: `resources/views/layouts/preview.blade.php`, 12 Blade components under `resources/views/components/catalog/tmpl-*`, shared CSS `resources/css/catalog-preview.css`, shared JS `resources/js/catalog-preview.js` + modules in `resources/js/catalog/` (reveal, navbar, form, cart, lightbox, map, marquee, countdown, audio, FAB, Three.js canvas).
+  - `config/catalog.php` registers 24 preview keys with labels and views. Preview views are full-page, have `data-preview-root`, use Back button fixed bottom-left, and do not use iframes. Detail page no longer embeds iframe (`embed` param removed); CSP `frame-src` stays Cloudflare-only.
+  - Added self-hosted Bunny fonts for template typography in `vite.config.js`; Vite scans `resources/css/catalog/previews` and `resources/js/catalog/previews` automatically. `CatalogItem::thumbnailUrl()` works with `storage/app/public/catalog/thumbnails/{slug}.jpg`.
+- **Thumbnails**
+  - 24 JPG screenshots 1440x900 generated from real preview pages (Back hidden) in `storage/app/public/catalog/thumbnails/`.
+  - Updated `storage/app/public/.gitignore` to allow only `catalog/thumbnails/*.jpg` so files are tracked in Git; `public/storage` symlink serves them.
+- **Visual and contrast audit fixes**
+  - Event-1: ticket prices were overflowing 4-column tier cards due `.tpl-h1` size; overridden inside `.devtalk-tier__price` with responsive clamp + nowrap.
+  - SaaS-2: dark theme headings were nearly invisible because global `h1-h4 { color: var(--ink) }` overrode inheritance; added `[data-preview-root] :where(h1,h2,h3,h4) { color: inherit; }` in shared preview CSS. Also fixed accent foreground for light accents and mobile feature grid to single column.
+  - Adjusted accent foreground contrast for SaaS-2, Event-2, Event-3, Membership-1/2, Portfolio-1; replaced hardcoded white text on accent backgrounds; fixed footer CTA/signoff/meta contrast; darkened Restaurant-2 gold links, Membership-3 butter eyebrow, Portfolio-1 case tag, Event-3 active pills/tabs; fixed E-Commerce-2 placeholder text, Architecture-3/Wedding/Portfolio-2 metadata, form note, disabled buttons.
+  - Replaced Architecture-1 hero button color override; fixed Back button overlap by moving layout Back to bottom-left.
+  - Regenerated all 24 thumbnails after visual fixes.
+- **Verification**
+  - `npm run build` green; `php artisan view:cache` green; PHPUnit 115 tests / 510 assertions passed (CatalogTest 12 / 129).
+  - Browser audit desktop 1440 and mobile 390 for 24 previews: all 200, `data-preview-root` matches, zero console/page errors, zero page horizontal overflow. Remaining horizontal elements are intentional scroll containers (SaaS-2 dashboard table, Event-2 schedule). Contrast scan remaining flags are intentional decorative/placeholder opacity or disabled states.
+- **Docs/protocol sync**
+  - Added `docs/DEVELOPMENT-GUIDE.md` (shared tracked onboarding: state, rules, catalog architecture, adding previews, local setup, production deploy commands, key files).
+  - Updated `docs/PROTOCOL.md`, `README.md`, `docs/HANDOFF.md`, `docs/TRACE-PASS3.md`, and added catalog sections to `docs/spec/HLD-TDD-Architecture.md` / `docs/spec/PRD-SRS-Ajocorp-Redesign.md`.
+  - Code push: `830a8b9 feat: add catalog with migrated template previews` to `origin/main`.
 
 ## Pass #4.10 (2026-12-26) - public frontend audit fixes
 - Fixed ScrollTrigger dwell pin misalignment on the home page: the pinned process band started ~900px late (stale start after font/layout changes), causing the section to scroll away, leave a large blank dark gap, and snap back. Now refreshes after `document.fonts.ready`, `window.load`, `ajo:intro-done`, and a debounced `ResizeObserver` on `body`; pin starts at the section top and cycles 01 / 02 / 03 correctly.

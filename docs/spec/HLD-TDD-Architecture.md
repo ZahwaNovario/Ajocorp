@@ -161,3 +161,45 @@ Pure, deterministic, unit-testable functions (zero DOM dependency so `node --tes
 ### ADR-004: Automated Architecture, Query-Budget & Anti-Slop Gates in CI/PHPUnit
 - **Decision**: Encode Clean Architecture rules, SQL query budgets, SSRF protections, and editorial anti-slop rules as executable PHPUnit tests (`tests/Architecture/` and `tests/Feature/`).
 - **Rationale**: Prevents regressions automatically rather than relying on manual review memory.
+
+## 7. Template Catalog (Pass #5)
+
+The Template Catalog is separate from the client Projects showcase. It manages ready-made website templates and full-page live previews.
+
+### Bounded context
+
+| Context | Models / Concepts | Invariants |
+| :--- | :--- | :--- |
+| **Template Catalog** (`Catalog`) | `CatalogCategory`, `CatalogItem`, `CatalogStatus`, `CatalogVisibilitySpecification`, `preview_key` | Public statuses are `published` and `coming_soon`; `draft` returns 404. Preview view comes from `config/catalog.php` and must exist on disk. No raw HTML upload from admin. |
+
+### Schema
+
+- `catalog_categories`: `id`, `name`, `slug` unique, `description` nullable, `sort_order`, `is_active`, timestamps; index `(is_active, sort_order)`.
+- `catalog_items`: `id`, `catalog_category_id` nullable FK (`nullOnDelete`), `service_id` nullable FK (`nullOnDelete`), `title`, `slug` unique, `summary`, `description` nullable, `features` JSON, `tech_stack` JSON, `starting_price` nullable, `demo_url` nullable, `thumbnail_path` nullable, `preview_key` nullable, `status` default `draft`, `is_featured`, `sort_order`, timestamps; indexes on public category/featured queries.
+
+### Application flow
+
+- `CatalogController@index` uses `ListCatalogHandler`: cached active categories + public items, optional validated category slug.
+- `CatalogController@show` uses `ShowCatalogHandler`: checks visibility, eager-loads category/service, returns related public items.
+- `CatalogPreviewController` uses `ShowCatalogPreviewHandler`: checks visibility and registered view, renders standalone `catalog.previews.{key}` Blade with `X-Robots-Tag: noindex, nofollow`.
+- `CatalogCategoryRepository` is cached and invalidated by `CatalogCategoryObserver`; `CatalogItemRepository` uses eager-loading and public scopes.
+
+### Preview architecture
+
+- Layout: `resources/views/layouts/preview.blade.php` loads shared preview CSS/JS, yields per-template Vite stacks, and renders a fixed bottom-left Back button.
+- Shared components: `resources/views/components/catalog/tmpl-*.blade.php`.
+- Shared runtime: `resources/css/catalog-preview.css`, `resources/js/catalog-preview.js`, modules under `resources/js/catalog/`. Uses GSAP ScrollTrigger reveals, Three.js canvas presets, cart/localStorage API, lightbox, form validation, countdown, audio toggle, WhatsApp FAB.
+- Per template: `resources/views/catalog/previews/{slug}.blade.php`, `resources/css/catalog/previews/{slug}.css`, `resources/js/catalog/previews/{slug}.js`.
+- Vite config scans preview folders; fonts are self-hosted via `laravel-vite-plugin` Bunny provider. No remote CDN, no iframe, CSP nonce preserved.
+- Thumbnails: `storage/app/public/catalog/thumbnails/{slug}.jpg`; tracked with explicit allowlist in `storage/app/public/.gitignore`; served through `public/storage` symlink.
+
+### ADR-005: Curated Blade Previews over Admin HTML Upload or Iframe
+
+- **Decision**: Each catalog preview is a developer-authored Blade view with its own CSS/JS bundled by Vite. Admin selects a registered `preview_key` from a validated dropdown; the preview opens as a full page.
+- **Rationale**: Keeps strict CSP, removes same-origin iframe risk, avoids stored-XSS from raw admin HTML, and keeps previews reviewable/rollbackable through Git.
+- **Consequence**: New templates require code deployment plus one preview key registration. Raw HTML/JS upload is intentionally unsupported.
+
+### ADR-006: Three.js Used Only for Catalog Preview Canvas
+
+- **Decision**: The public site shell uses the lightweight GSAP/Lenis/canvas motion system; the 12 catalog previews that need 3D use the existing `three` dependency through the shared preview canvas component. Three.js is lazy-loaded only on preview pages.
+- **Rationale**: Preserves template fidelity without increasing the public site's initial JS payload.

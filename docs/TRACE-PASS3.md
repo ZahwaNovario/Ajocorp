@@ -172,3 +172,42 @@ Verification: build green; JS 7; PHPUnit 103 tests / 369 assertions; E2E 12 pass
 
 ## Pass #4.9 - rail rebuilt from reference screenshot (2026-12-25)
 - Recovered reference image from session attachments, measured (rail 56, circles 44, pitch 44). Implemented icons + hooks + CSS; hover/mobile verified; tests green.
+
+## Pass #5 - Template Catalog + 24 migrated previews + docs sync (2026-12-26)
+
+### Inputs and decisions
+- User requested moving all 24 Nuxt templates from `D:\Project\ajoclub\apps\web` into Ajocorp catalog and replacing the old sample templates. Approved approach: port Nuxt/Vue into Laravel Blade + per-template CSS + vanilla JS; do not add Nuxt/Vue runtime.
+- Old sample items (`company-profile-starter`, `online-store-starter`) removed from preview files, config, seeders, and local DB. New taxonomy: 8 categories x 3 templates (SaaS, Restaurant, Event, Membership, Portfolio, E-Commerce, Wedding, Architecture).
+- Preview is a standalone full-page Blade view with a Back button. Detail page shows cover/plate and opens preview in full page; no iframe. `frame-src` stays Cloudflare-only.
+
+### Backend delivered
+- Migrations `2026_12_26_091718_create_catalog_categories_table.php` and `2026_12_26_091719_create_catalog_items_table.php`.
+- Models `CatalogCategory` (cached active list + observer) and `CatalogItem`; domain `CatalogStatus`, `CatalogVisibilitySpecification`.
+- Repositories `CachingCatalogCategoryRepository`, `EloquentCatalogItemRepository`; handlers `ListCatalogHandler`, `ShowCatalogHandler`, `ShowCatalogPreviewHandler`; queries `ListCatalogQuery`, `ShowCatalogQuery`; controllers `CatalogController`, `CatalogPreviewController`.
+- Filament resources `CatalogCategories`, `CatalogItems`; policies allow admin/editor CRUD and admin-only delete.
+- Seeders `CatalogCategorySeeder` (8 categories) and `CatalogItemSeeder` (24 items, preview key, thumbnail path); wired in `DatabaseSeeder`.
+- `config/catalog.php` registers 24 preview keys. Routes: `/catalog`, `/catalog/{slug}`, `/catalog/{slug}/preview`.
+
+### Preview runtime and migration
+- `layouts/preview.blade.php` full-page layout, Back button fixed bottom-left, Vite stacks for per-template CSS/JS. Shared components in `resources/views/components/catalog/tmpl-*.blade.php` (navbar, footer, form, cart, FAB, lightbox, map, marquee, countdown, audio, canvas, icon). Shared CSS `resources/css/catalog-preview.css`; shared JS `resources/js/catalog-preview.js` plus modules in `resources/js/catalog/*`.
+- 24 templates ported to `resources/views/catalog/previews/*.blade.php`, `resources/css/catalog/previews/*.css`, `resources/js/catalog/previews/*.js`. Shared runtime exposes reveal via GSAP, navbar, form validation/WhatsApp, cart via `window.AjoTemplateCart`, lightbox event, countdown/audio/FAB/Three.js canvas. No Vue/Nuxt code or remote CDN in previews.
+- Self-hosted Bunny fonts added for template typography. Vite config scans preview CSS/JS folders automatically.
+- Thumbnail screenshots generated from real previews (1440x900 JPG, Back hidden) to `storage/app/public/catalog/thumbnails/`; tracked by allowlisting path in `storage/app/public/.gitignore`; seeder fills `catalog/thumbnails/{slug}.jpg`.
+
+### Bugs found and fixed during visual audit
+- Event-1 ticket prices used `.tpl-h1` (up to 7.5rem) and overflowed cards. Fixed with higher-specificity rule for `.devtalk-tier__price .tpl-h1`: clamp 1.35-2.15rem + nowrap.
+- SaaS-2 dark headings were nearly invisible because public global `h1-h4 { color: var(--ink) }` overrode inheritance. Fixed for all previews with `[data-preview-root] :where(h1,h2,h3,h4) { color: inherit; }`.
+- SaaS-2 mobile feature grid used 2 columns; added one-column media query at max-width 767px.
+- Contrast fixes: accent foreground for light accents (SaaS-2, Event-2, Event-3, Membership-1/2, Portfolio-1), hardcoded white on accent removed, Restaurant-2 gold links darkened, Membership-3 butter labels darkened, Portfolio-1 case tag, Event-3 active pills/tabs, E-Commerce-2 placeholder, footer/signoff/countdown/form note, Wedding/Architecture-3/Portfolio-2 metadata, disabled buttons. Architecture-1 hero button color fixed.
+- Back button moved from top-left to bottom-left because it overlapped left-aligned template logos/nav (E-Commerce-1, Event-1).
+- Architecture-2 OpenStreetMap iframe replaced with shared local SVG map component.
+- Regenerated all 24 thumbnails after visual fixes.
+
+### Verification
+- `npm run build` green; `php artisan view:cache` green; PHPUnit 115 tests / 510 assertions passed (CatalogTest 12 / 129).
+- Browser audit 24 previews at 1440 and 390: all 200, root marker matches, zero console/page errors, zero horizontal page overflow; remaining wide elements are intentional internal scrollers (SaaS-2 table, Event-2 schedule). Contrast scan remaining flags are decorative/placeholder/low-priority or disabled states.
+- Code commit `830a8b9 feat: add catalog with migrated template previews` pushed to origin/main.
+
+### Docs sync
+- Added tracked `docs/DEVELOPMENT-GUIDE.md` with current state, rules, catalog architecture, adding preview keys, local setup, production commands, key files.
+- Updated `docs/PROTOCOL.md`, `docs/HANDOFF.md`, `README.md`, and spec docs for catalog and current baseline. Root `AGENTS.md` remains gitignored; shared rules are now in tracked docs.
