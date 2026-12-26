@@ -74,22 +74,52 @@ export function initSubTabs(reducedMotion = false) {
             }
         };
 
+        let activeTab = null;
+
+        const setUnderThumb = (tab) => {
+            tabs.forEach((t) => t.classList.toggle('is-under-thumb', t === tab));
+        };
+
         const select = (tab, instant = false) => {
+            activeTab = tab;
             tabs.forEach((t) => {
                 const on = t === tab;
                 t.setAttribute('aria-selected', on ? 'true' : 'false');
                 if (on) t.setAttribute('aria-current', 'true');
                 else t.removeAttribute('aria-current');
             });
+            setUnderThumb(tab);
             place(tab, instant);
         };
 
+        const preview = (tab) => {
+            if (!tab) {
+                setUnderThumb(activeTab);
+                place(activeTab);
+                return;
+            }
+            setUnderThumb(tab);
+            place(tab);
+        };
+
         const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
+        activeTab = initial;
         requestAnimationFrame(() => select(initial, true));
 
         tabs.forEach((tab) => {
             tab.addEventListener('click', () => select(tab));
-            tab.addEventListener('focus', () => justifyActive(tab));
+            tab.addEventListener('pointerenter', () => preview(tab));
+            tab.addEventListener('focus', () => {
+                preview(tab);
+                justifyActive(tab);
+            });
+        });
+
+        bar.addEventListener('pointerleave', () => preview(null));
+        bar.addEventListener('focusout', (event) => {
+            if (!bar.contains(event.relatedTarget)) {
+                preview(null);
+            }
         });
 
         const justifyActive = (tab) => {
@@ -104,8 +134,7 @@ export function initSubTabs(reducedMotion = false) {
         window.addEventListener('resize', () => {
             window.clearTimeout(resizeTimer);
             resizeTimer = window.setTimeout(() => {
-                const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
-                place(current, true);
+                place(activeTab ?? tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0], true);
             }, 120);
         });
     });

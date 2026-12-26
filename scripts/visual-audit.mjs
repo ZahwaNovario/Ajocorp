@@ -40,6 +40,15 @@ const shots = [];
 
 async function settle(page) {
     await page.evaluate(() => document.fonts?.ready);
+    await page
+        .waitForFunction(
+            () => {
+                const words = Array.from(document.querySelectorAll('.ajo-word-rise'));
+                return words.length === 0 || words.every((word) => Number(getComputedStyle(word).opacity) >= 0.99);
+            },
+            { timeout: 2500 },
+        )
+        .catch(() => {});
     await page.waitForTimeout(220);
 }
 
@@ -73,10 +82,12 @@ try {
         await capture(page, `desktop-${name}`);
     }
 
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(300);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+    await settle(page);
     await page.screenshot({ path: path.join(OUT_DIR, 'desktop-full.png'), fullPage: true });
     shots.push(path.join(OUT_DIR, 'desktop-full.png'));
+    await page.emulateMedia({ reducedMotion: null });
 
     await page.goto(`${BASE_URL}/projects`, { waitUntil: 'domcontentloaded' });
     await settle(page);

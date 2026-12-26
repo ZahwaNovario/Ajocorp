@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Start a project · AjoClub')
+
 @section('content')
     @php
         $brandName = ($settings['brand_name'] ?? 'AjoClub') === 'Ajocorp' ? 'AjoClub' : ($settings['brand_name'] ?? 'AjoClub');

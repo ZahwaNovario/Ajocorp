@@ -1287,8 +1287,14 @@
     min-height: 100svh;
 }
 
+.ajo-dwell-stack {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.25rem);
+}
+
 .ajo-dwell-viewport[data-dwell-mode='pinned'] .ajo-dwell-stack {
     display: grid;
+    gap: 0;
 }
 
 .ajo-dwell-viewport[data-dwell-mode='pinned'] .ajo-dwell-panel {
@@ -1582,9 +1588,10 @@
 
 .ajo-footer-word {
     font-family: var(--font-display);
+    font-size: clamp(2rem, 11vw, 9.5rem);
     font-weight: 800;
     letter-spacing: -0.05em;
-    line-height: 0.78;
+    line-height: 0.8;
     color: oklch(1 0 0 / 0.07);
     user-select: none;
     white-space: nowrap;
@@ -1663,9 +1670,12 @@
     transition: color 260ms var(--ease-out-land);
 }
 
-.ajo-subtab:hover,
-.ajo-subtab[aria-selected='true'] {
+.ajo-subtab.is-under-thumb {
     color: var(--ink-on-accent);
+}
+
+.ajo-subtab:not(.is-under-thumb):hover {
+    color: var(--ink);
 }
 
 .ajo-subtab-thumb {

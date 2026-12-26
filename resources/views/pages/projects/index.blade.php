@@ -1,9 +1,12 @@
 @extends('layouts.app')
 
+@section('title', 'Selected work · AjoClub')
+
 @section('content')
     <section class="py-14 sm:py-20">
         <div class="mx-auto max-w-[var(--container-max)] px-[var(--gutter)]">
             <x-ajocorp.section-header
+                heading-tag="h1"
                 title="Selected work."
                 description="Systems for operations, membership, and archives."
             >

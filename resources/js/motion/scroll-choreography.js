@@ -18,13 +18,9 @@ export function initScrollChoreography(reducedMotion) {
         onScroll();
     }
 
-    if (reducedMotion) {
-        return;
-    }
-
     let lenis = null;
 
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         lenis = new Lenis({
             duration: 1.15,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -41,6 +37,25 @@ export function initScrollChoreography(reducedMotion) {
     }
 
     initDwell();
+
+    const refresh = () => ScrollTrigger.refresh();
+
+    if (document.fonts) {
+        document.fonts.ready.then(refresh).catch(() => {});
+    }
+
+    window.addEventListener('load', refresh, { once: true });
+    document.addEventListener('ajo:intro-done', refresh);
+
+    if ('ResizeObserver' in window) {
+        let refreshTimer = null;
+        const observer = new ResizeObserver(() => {
+            window.clearTimeout(refreshTimer);
+            refreshTimer = window.setTimeout(refresh, 150);
+        });
+
+        observer.observe(document.body);
+    }
 
     return lenis;
 }

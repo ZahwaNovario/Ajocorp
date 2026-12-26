@@ -2,6 +2,7 @@
     'eyebrow' => null,
     'title',
     'description' => null,
+    'headingTag' => 'h2',
 ])
 
 <div {{ $attributes->merge(['class' => 'flex flex-col gap-5 md:flex-row md:items-end md:justify-between']) }}>
@@ -12,9 +13,9 @@
             </p>
         @endif
 
-        <h2 class="mt-2 text-[clamp(1.8rem,3.4vw,3.05rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
+        <{{ $headingTag }} class="mt-2 text-[clamp(1.8rem,3.4vw,3.05rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
             {{ $title }}
-        </h2>
+        </{{ $headingTag }}>
 
         @if ($description)
             <p class="mt-4 max-w-[58ch] text-base leading-relaxed text-[var(--ink-soft)]">

@@ -79,7 +79,7 @@ if ($contactNumber !== '') {
         </div>
 
         <div class="mt-16">
-            <p class="ajo-footer-word text-[clamp(4rem,17.5vw,15rem)]" aria-hidden="true">{{ strtoupper($brandName) }}</p>
+            <p class="ajo-footer-word" aria-hidden="true">{{ strtoupper($brandName) }}</p>
             <div class="mt-4 border-t border-[var(--obsidian-rule)] pt-5 font-mono text-[11px] text-[var(--obsidian-muted)]">
                 <span>&copy; {{ date('Y') }} {{ $brandName }} · {{ $contactLocation }}</span>
             </div>

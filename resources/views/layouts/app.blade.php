@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2efe8">
     @php($brandName = ($settings['brand_name'] ?? 'AjoClub') === 'Ajocorp' ? 'AjoClub' : ($settings['brand_name'] ?? 'AjoClub'))
-    <title>{{ $title ?? ($brandName.' · Web studio') }}</title>
+    <title>@yield('title', $title ?? ($brandName.' · Web studio'))</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{ \Illuminate\Support\Facades\Vite::fonts() }}
 </head>
